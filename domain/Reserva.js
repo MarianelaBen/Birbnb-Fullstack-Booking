@@ -8,16 +8,20 @@ class Reserva {
     this.precioPorNoche = precioPorNoche;
     }
 
-    actualizarEstado(estadoReserva,usuario) {
+    actualizarEstado(estadoReserva, usuario) {
         this.estado = estadoReserva;
-        new CambioEstadoReserva({
-            fecha: new Date(),
-            estado: estadoReserva,
-            reserva: this,
-            motivo: " ", //todavia no se
-            usuario: usuario
-        });
+        new CambioEstadoReserva(
+            new Date(),
+            estadoReserva,
+            this,
+            motivo, //todavia no se
+            usuario
+        );
+
+        this.mandarMensaje();
+    }
+
+    mandarMensaje(){
         new FactoryNotificacion().crearSegunReserva(this);
-        
     }
 }

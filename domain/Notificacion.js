@@ -1,13 +1,17 @@
 class Notificacion {
-    constructor(mensaje, usuario, fechaAlta, leida, fechaLeida) {
+    leida
+    fechaLeida
+
+    constructor(mensaje, usuario, fechaAlta) {
     this.mensaje = mensaje;
     this.usuario = usuario;
     this.fechaAlta = fechaAlta;
-    this.leida = leida;
-    this.fechaLeida = fechaLeida;
     }
 
     marcarComoLeida() {
-        this.leida = true;
+        if(!this.leida){
+            this.fechaLeida = new Date()
+            this.leida = true
+        }
     }
 }

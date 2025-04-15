@@ -1,39 +1,20 @@
+const EstadoReserva = require('./EstadoReserva', './Usuario')
 class FactoryNotificacion {
     crearSegunReserva(reserva) {
-        reserva.estado.crearYMAndarNotificacion(reserva);
+        const notificacion = new Notificacion( 
+            reserva.estado.MENSAJE,
+            reserva.estado.RECEPTOR,
+            new Date(),
+        );
+        reserva.estado.RECEPTOR.recibirNotificacion(notificacion);
+        return notificacion
     }
 }
 
-
-const PENDIENTE = {
-    crearYMAndarNotificacion(reserva) {
-        const notificacion = new Notificacion({ 
-            mensaje: `Nueva reserva de ${reserva.huesped.nombre}`,
-            usuario: reserva.alojamiento.anfitrion  //no se a que usuario se refiere, si al que le llega o el que hace la notificacion
-        });
-        reserva.alojamiento.anfitrion.recibirNotificacion(notificacion);
-    }
-    
-}
-
-const ACEPTADA = {
-    crearYMAndarNotificacion(reserva) {
-        const notificacion = new Notificacion({
-            mensaje: `Reserva aceptada`,
-            usuario: reserva.huesped
-        });
-
-        reserva.huesped.recibirNotificacion(notificacion);
-    }
-};
-
-const CANCELADA = {
-    crearYMAndarNotificacion(reserva) {
-        const notificacion = new Notificacion({
-            mensaje: `El huésped canceló la reserva`,
-            usuario: reserva.alojamiento.anfitrion
-        });
-
-        reserva.alojamiento.anfitrion.recibirNotificacion(notificacion);
-    }
-}
+/*OPCION QUE FUNCIONA
+const receptor = reserva.estado.receptor(reserva);
+const notificacion = new Notificacion(
+    reserva.estado.MENSAJE,
+    receptor
+);
+receptor.recibirNotificacion(notificacion); */
