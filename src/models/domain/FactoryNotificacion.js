@@ -1,5 +1,5 @@
-import { EstadoReserva } from "../../enums/EstadoReserva";
-import { Notificacion } from "./Notificacion";
+import { EstadoReserva } from "../../enums/EstadoReserva.js";
+import { Notificacion } from "./Notificacion.js";
 
 export class FactoryNotificacion {
     static crearSegunReserva(reserva) {
