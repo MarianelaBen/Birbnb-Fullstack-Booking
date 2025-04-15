@@ -1,4 +1,4 @@
-const Caracteristica = {
+export const Caracteristica = {
     WIFI: 'WIFI',
     PISCINA: 'PISCINA',
     MASCOTAS_PERMITIDAS: 'MASCOTAS_PERMITIDAS',

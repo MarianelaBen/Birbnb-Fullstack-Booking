@@ -1,11 +1,11 @@
-class FactoryNotificacion {
+export class FactoryNotificacion {
     crearSegunReserva(reserva) {
         reserva.estado.crearYMAndarNotificacion(reserva);
     }
 }
 
 
-const PENDIENTE = {
+export const PENDIENTE = {
     crearYMAndarNotificacion(reserva) {
         const notificacion = new Notificacion({ 
             mensaje: `Nueva reserva de ${reserva.huesped.nombre}`,
@@ -16,7 +16,7 @@ const PENDIENTE = {
     
 }
 
-const ACEPTADA = {
+export const ACEPTADA = {
     crearYMAndarNotificacion(reserva) {
         const notificacion = new Notificacion({
             mensaje: `Reserva aceptada`,
@@ -27,7 +27,7 @@ const ACEPTADA = {
     }
 };
 
-const CANCELADA = {
+export const CANCELADA = {
     crearYMAndarNotificacion(reserva) {
         const notificacion = new Notificacion({
             mensaje: `El huésped canceló la reserva`,

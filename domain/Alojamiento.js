@@ -1,4 +1,4 @@
-class Alojamiento {
+export class Alojamiento {
     constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas = [], reservas = [], fotos = []) {
     this.anfitrion = anfitrion;
     this.nombre = nombre;

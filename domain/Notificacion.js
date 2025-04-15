@@ -1,4 +1,4 @@
-class Notificacion {
+export class Notificacion {
     constructor(mensaje, usuario, fechaAlta, leida, fechaLeida) {
     this.mensaje = mensaje;
     this.usuario = usuario;
