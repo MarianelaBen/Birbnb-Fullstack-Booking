@@ -1,4 +1,4 @@
-class Direccion {
+export class Direccion {
     constructor(calle, altura, ciudad, lat, long) {
     this.calle = calle;
     this.altura = altura;
