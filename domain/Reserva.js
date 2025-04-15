@@ -1,4 +1,4 @@
-class Reserva {
+export class Reserva {
     constructor(fechaAlta, huesped, alojamiento, rangoFechas, estado, precioPorNoche) {
     this.fechaAlta = fechaAlta;
     this.huesped = huesped;
