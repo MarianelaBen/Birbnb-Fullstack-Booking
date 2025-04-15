@@ -1,5 +1,5 @@
 export class Pais {
     constructor(nombre) {
-    this.nombre = nombre;
+        this.nombre = nombre;
     }
 }

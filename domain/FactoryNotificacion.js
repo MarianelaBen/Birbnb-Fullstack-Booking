@@ -1,7 +1,7 @@
 const EstadoReserva = require('./EstadoReserva', './Usuario')
 class FactoryNotificacion {
     crearSegunReserva(reserva) {
-        const notificacion = new Notificacion( 
+        const notificacion = new Notificacion(
             reserva.estado.MENSAJE,
             reserva.estado.RECEPTOR,
             new Date(),

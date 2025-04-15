@@ -24,7 +24,7 @@ const PENDIENTE = {
 const ACEPTADA = {
     MENSAJE: `Reserva aceptada`,
     RECEPTOR: HUESPED
-    
+
 }
 
 const CANCELADA = {

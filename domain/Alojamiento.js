@@ -11,7 +11,7 @@ class Alojamiento {
     cantHuespedesMax,
     caracteristicas,
     fotos
-    ){
+  ) {
     this.anfitrion = anfitrion;
     this.nombre = nombre;
     this.descripcion = descripcion;
@@ -24,7 +24,7 @@ class Alojamiento {
     this.caracteristicas = caracteristicas;
     this.fotos = fotos;
     this.reservas = [];
-    }
+  }
 
   estasDisponibleEn(rangoDeFechas) {
     return this.reservas.every(
@@ -47,30 +47,30 @@ class Alojamiento {
   }
 
   agregarReserva(reserva) {
-     this.reservas.push(reserva)   
+    this.reservas.push(reserva)
   }
 
 }
 
-  /*
-  hacerReserva(huesped, cantHuespedes, rangoFechas) {
-    if (this.puedeAlojarse(cantHuespedes, rangoFechas)) {
-        const nuevaReserva = new Reserva(
-        new Date(),
-        huesped,
-        this,
-        rangoFechas, 
-        EstadoReserva.PENDIENTE,
-        this.precioPorNoche
-      );
+/*
+hacerReserva(huesped, cantHuespedes, rangoFechas) {
+  if (this.puedeAlojarse(cantHuespedes, rangoFechas)) {
+      const nuevaReserva = new Reserva(
+      new Date(),
+      huesped,
+      this,
+      rangoFechas, 
+      EstadoReserva.PENDIENTE,
+      this.precioPorNoche
+    );
 
-      this.reservas.push(nuevaReserva);
-     // nuevaReserva.actualizarEstado(EstadoReserva.PENDIENTE, huesped)
-      nuevaReserva.mandarMensaje();
-    }
-    
-    else {
-      console.log("No puede alojarse");
-    }
+    this.reservas.push(nuevaReserva);
+   // nuevaReserva.actualizarEstado(EstadoReserva.PENDIENTE, huesped)
+    nuevaReserva.mandarMensaje();
   }
+  
+  else {
+    console.log("No puede alojarse");
+  }
+}
 } */
