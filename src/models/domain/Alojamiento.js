@@ -1,4 +1,6 @@
-class Alojamiento {
+import { EstadoReserva } from "../../enums/EstadoReserva.js";
+
+export class Alojamiento {
   constructor(
     anfitrion,
     nombre,
@@ -28,22 +30,35 @@ class Alojamiento {
 
   estasDisponibleEn(rangoDeFechas) {
     return this.reservas.every(
-      (reserva) => !reserva.rangoDeFechas.seSuperponeCon(rangoDeFechas)
+      (reserva) => (
+        !(reserva.estado === EstadoReserva.CONFIRMADA &&         // Verifico si está confirmada
+          reserva.rangoFechas.seSuperponeCon(rangoDeFechas))     // Verifico si se superponen las fechas
+      )
     );
   }
 
   tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
-    return (
-      this.precioPorNoche > valorMaximo && this.precioPorNoche < valorMaximo
-    );
+    return this.precioPorNoche >= valorMinimo && this.precioPorNoche <= valorMaximo
   }
 
   tenesCaracteristica(caracteristica) {
     return this.caracteristicas.includes(caracteristica);
   }
 
-  puedenAlojarse(cantHuespedes, rangoFechas) {
-    return cantHuespedes <= this.cantHuespedesMax && this.estasDisponibleEn(rangoFechas)
+  puedenAlojarse(cantHuespedes) {
+    return cantHuespedes <= this.cantHuespedesMax
+  }
+
+  getCantHuespedesMax() {
+    return this.cantHuespedesMax
+  }
+
+  getNombre() {
+    return this.precioPorNoche
+  }
+
+  getPrecioPorNoche() {
+    return this.precioPorNoche
   }
 
   agregarReserva(reserva) {
@@ -52,25 +67,3 @@ class Alojamiento {
 
 }
 
-/*
-hacerReserva(huesped, cantHuespedes, rangoFechas) {
-  if (this.puedeAlojarse(cantHuespedes, rangoFechas)) {
-      const nuevaReserva = new Reserva(
-      new Date(),
-      huesped,
-      this,
-      rangoFechas, 
-      EstadoReserva.PENDIENTE,
-      this.precioPorNoche
-    );
-
-    this.reservas.push(nuevaReserva);
-   // nuevaReserva.actualizarEstado(EstadoReserva.PENDIENTE, huesped)
-    nuevaReserva.mandarMensaje();
-  }
-  
-  else {
-    console.log("No puede alojarse");
-  }
-}
-} */
