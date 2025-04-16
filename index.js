@@ -1,8 +1,8 @@
-import { Caracteristica } from "./src/enums/Caracteristica.js";
-import { TipoUsuario } from "./src/enums/TipoUsuario.js";
-import { Alojamiento } from "./src/models/domain/Alojamiento.js";
-import { RangoFechas } from "./src/models/domain/RangoFechas.js";
-import { Usuario } from "./src/models/domain/Usuario.js";
+import { Caracteristica } from "./src/domain/enums/Caracteristica.js";
+import { TipoUsuario } from "./src/domain/enums/TipoUsuario.js";
+import { Alojamiento } from "./src/domain/models/Alojamiento.js";
+import { RangoFechas } from "./src/domain/models/RangoFechas.js";
+import { Usuario } from "./src/domain/models/Usuario.js";
 
 const huesped1 = new Usuario("Lucas", "luc@gmail.com", TipoUsuario.HUESPED);
 const huesped2 = new Usuario("Valen", "Valen@gmail.com", TipoUsuario.HUESPED);
