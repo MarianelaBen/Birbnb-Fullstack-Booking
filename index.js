@@ -3,6 +3,9 @@ import { TipoUsuario } from "./src/domain/enums/TipoUsuario.js";
 import { Alojamiento } from "./src/domain/models/Alojamiento.js";
 import { RangoFechas } from "./src/domain/models/RangoFechas.js";
 import { Usuario } from "./src/domain/models/Usuario.js";
+import express from "express"
+import "dotenv/config"
+import { z } from "zod"
 
 const huesped1 = new Usuario("Lucas", "luc@gmail.com", TipoUsuario.HUESPED);
 const huesped2 = new Usuario("Valen", "Valen@gmail.com", TipoUsuario.HUESPED);
@@ -32,6 +35,19 @@ try {
 } catch (error) {
     console.error(error)
 }
+
+const app = express()
+
+app.get("/healthcheck", (req, res) =>{
+    res.json({
+        "status" : "ok"
+    })
+})
+
+const port = process.env.SERVER_PORT ?? 3000
+app.listen(port, () => {
+    console.log("El servidor arrancó correctamente en el puerto " + port)
+})
 
 
 
