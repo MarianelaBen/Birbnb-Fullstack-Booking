@@ -54,7 +54,7 @@ export class Alojamiento {
   }
 
   getNombre() {
-    return this.precioPorNoche
+    return this.nombre
   }
 
   getPrecioPorNoche() {

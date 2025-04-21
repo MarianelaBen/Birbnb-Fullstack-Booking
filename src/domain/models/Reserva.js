@@ -14,19 +14,7 @@ export class Reserva {
 
     actualizarEstado(estadoReserva) {
         this.estado = estadoReserva;
-        // new CambioEstadoReserva(
-        //     new Date(),
-        //     estadoReserva,
-        //     this,
-        //     motivo, //todavia no se
-        //     usuario
-        // );
         FactoryNotificacion.crearSegunReserva(this)
-
-        // this.mandarMensaje();
     }
 
-    // mandarMensaje() {
-    //     new FactoryNotificacion().crearSegunReserva(this);
-    // }
 }

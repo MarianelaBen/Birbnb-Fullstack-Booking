@@ -29,37 +29,10 @@ export class Usuario {
     );
 
     alojamiento.agregarReserva(reserva);
-    // FactoryNotificacion.crearSegunReserva(reserva);
 
     return reserva;
   }
 }
 
 
-// const ANFITRION = {
-
-//   aceptarReserva(reserva) {
-//     //aca llama a reserva.actualizarEstado()
-//   },
-//   recibirNotificacion(notificacion) {
-
-//   }
-// };
-
-// const HUESPED = {
-
-//   cancelarReserva: function () {
-//     //aca llama a reserva.actualizarEstado()
-//   },
-//   recibirNotificacion(notificacion) {
-
-//   }
-// };
-
-// Quien se fija si el huesped puede reservar? El anfitrion decide si la
-//
-
-//DUDA: con que criterio el anfitrion acepta o rechaza una reserva?
-//el anfitrion le pregunta al alojamiento si puede o no ?
-//criterio mas personales del anfitrion, que no se pueden publicar en la plataforma?
 
