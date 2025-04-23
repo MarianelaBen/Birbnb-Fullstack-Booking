@@ -22,10 +22,10 @@ A partir de esta entrega, nuestro flujo de trabajo seguirá la siguiente estrate
 
 1. **Rama principal (****`main`****)**: siempre contiene el código estable y listo para producción. Cada entrega se mergea en esta rama una vez revisada.
 
-2. **Ramas de funcionalidad (****`feature/…`****)**: cada nueva característica parte de `main` en una rama descriptiva, por ejemplo `feature/reservas-crud`. En esta rama:
+2. **Ramas de funcionalidad (****`feature/…`****)**: cada nueva característica parte de `main` en una rama descriptiva, por ejemplo `feature/reservas`. En esta rama:
 
    - Desarrollamos la funcionalidad de forma aislada.
-   - Realizamos commits claros y atómicos (cambios pequeños, con mensajes semánticos).
+   - Realizamos commits claros.
    - Al completar la tarea, abrimos un Pull Request para fusionar en `main` tras la revisión.
 
 3. **Ramas de corrección urgente (****`hotfix/…`****)**: si surge un error en producción, creamos directamente desde `main` una rama `hotfix/corregir-XXX`, corregimos y mergeamos rápido en `main`, seguido de un nuevo despliegue.
