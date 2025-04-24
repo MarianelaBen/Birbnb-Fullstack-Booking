@@ -3,6 +3,7 @@ import { FactoryNotificacion } from "./FactoryNotificacion.js";
 
 export class Reserva {
     constructor(huespedReservador, alojamiento, rangoFechas) {
+        // TODO: Podríamos tener un listado de reservas dentro de la reserva.
         this.fechaAlta = new Date();
         this.estado = EstadoReserva.PENDIENTE;
 
@@ -14,6 +15,7 @@ export class Reserva {
 
     actualizarEstado(estadoReserva) {
         this.estado = estadoReserva;
+        // TODO: Revisar para que van a ser las notificaciones.
         FactoryNotificacion.crearSegunReserva(this)
     }
 

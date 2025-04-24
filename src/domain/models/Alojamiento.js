@@ -31,6 +31,7 @@ export class Alojamiento {
   estasDisponibleEn(rangoDeFechas) {
     return this.reservas.every(
       (reserva) => (
+        // TODO: Desacoplar la lógica y pasarla a Reserva
         !(reserva.estado === EstadoReserva.CONFIRMADA &&         // Verifico si está confirmada
           reserva.rangoFechas.seSuperponeCon(rangoDeFechas))     // Verifico si se superponen las fechas
       )

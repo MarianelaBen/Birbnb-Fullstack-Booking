@@ -15,4 +15,6 @@ export class FactoryNotificacion {
     }
 }
 
-// Si es una factory solo por nombre lo dejaría así. Si hay que implementar el patrón de diseño de Factory Method, habría que crear las subclases que heredan de notification, pero no está representado en el diagrama de clases propuesto
+// Si es una factory solo por nombre lo dejaría así. Si hay que implementar el
+// patrón de diseño de Factory Method, habría que crear las subclases que heredan de notification,
+// pero no está representado en el diagrama de clases propuesto

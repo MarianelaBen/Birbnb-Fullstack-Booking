@@ -1,11 +1,4 @@
 export class Notificacion {
-    mensaje
-    usuario
-    reservaAsociada
-    fechaAlta
-    leida
-    fechaLeida
-
     constructor(mensaje, usuario, reservaAsociada) {
         this.mensaje = mensaje;
         this.usuario = usuario;
@@ -20,5 +13,6 @@ export class Notificacion {
             this.fechaLeida = new Date()
             this.leida = true
         }
+        // TODO: ¿Y si está leída qué pasa? Levantemos nua exception je.
     }
 }

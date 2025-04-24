@@ -38,9 +38,10 @@ try {
 
 const app = express()
 
-app.get("/healthcheck", (req, res) =>{
+app.get("/healthcheck", (req, res) => {
     res.json({
-        "status" : "ok"
+        "status": "ok",
+        "version": "1.0.0"
     })
 })
 
