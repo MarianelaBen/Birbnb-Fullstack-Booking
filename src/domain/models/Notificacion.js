@@ -13,6 +13,8 @@ export class Notificacion {
             this.fechaLeida = new Date()
             this.leida = true
         }
-        // TODO: ¿Y si está leída qué pasa? Levantemos nua exception je.
+        else{
+            throw new Error("La notificacion ya fue leida");
+        }
     }
 }

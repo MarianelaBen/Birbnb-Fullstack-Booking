@@ -16,21 +16,7 @@ export class Usuario {
       throw new Error("Solo los huéspedes pueden hacer reservas");
     }
 
-    if (!alojamiento.puedenAlojarse(cantidadHuespedes)) {
-      throw new Error(`Este alojamiento admite ${alojamiento.getCantHuespedesMax()} como máximo. Usted solicitó ${cantidadHuespedes} huespedes`);
-    }
-
-    if (!alojamiento.estasDisponibleEn(rangoFechas)) {
-      throw new Error("Este alojamiento está ocupado en las fechas seleccionadas");
-    }
-
-    const reserva = new Reserva(
-      this,
-      alojamiento,
-      rangoFechas
-    );
-
-    alojamiento.agregarReserva(reserva);
+  alojamiento.agregarReserva(reserva, rangoFechas, cantidadHuespedes, this);
 
     return reserva;
   }

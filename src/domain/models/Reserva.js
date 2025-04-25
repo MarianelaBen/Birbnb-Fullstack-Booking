@@ -19,4 +19,8 @@ export class Reserva {
         FactoryNotificacion.crearSegunReserva(this)
     }
 
+    reservaValida(rangoDeFechas) {
+        return !(this.estado == EstadoReserva.CONFIRMADA &&
+        this.rangoFechas.seSuperponeCon(rangoDeFechas))
+    }
 }
