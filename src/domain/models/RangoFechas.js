@@ -12,12 +12,4 @@ export class RangoFechas {
         );
     }
 
-    // TODO: Sacar getters y setters
-    getFechaInicio() {
-        return this.fechaInicio
-    }
-
-    getFechaFin() {
-        return this.fechaFin
-    }
 }
