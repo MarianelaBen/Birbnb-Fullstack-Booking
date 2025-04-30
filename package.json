@@ -16,8 +16,10 @@
   "author": "grupo-03",
   "license": "ISC",
   "dependencies": {
+    "dayjs": "^1.11.13",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
+    "lodash": "^4.17.21",
     "zod": "^3.24.3"
   }
 }
