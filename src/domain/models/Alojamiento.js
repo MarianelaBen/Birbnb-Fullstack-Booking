@@ -1,4 +1,5 @@
 import { EstadoReserva } from "../enums/EstadoReserva.js";
+import { Reserva } from "./Reserva.js";
 
 export class Alojamiento {
   constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax,caracteristicas,fotos) 
@@ -22,7 +23,6 @@ export class Alojamiento {
       (reserva) => (reserva.reservaValida(rangoDeFechas))
     );
   }
-
 
   tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
     return this.precioPorNoche >= valorMinimo && this.precioPorNoche <= valorMaximo
@@ -48,8 +48,12 @@ export class Alojamiento {
     return this.precioPorNoche
   }
 
-  agregarReserva(reserva, rangoFechas, cantidadHuespedes, huespedReservador) {
+  agregarReserva(rangoFechas, cantidadHuespedes, huespedReservador) {
     
+    if (huesped.tipo !== TipoUsuario.HUESPED) {
+      throw new Error("Solo los huéspedes pueden hacer reservas");
+    }
+
     if (!this.puedenAlojarse(cantidadHuespedes)) {
       throw new Error(`Este alojamiento admite ${this.getCantHuespedesMax()} como máximo. Usted solicitó ${cantidadHuespedes} huespedes`);
     }
@@ -60,11 +64,12 @@ export class Alojamiento {
 
     const reserva = new Reserva(
       huespedReservador,
-      alojamiento,
+      this,
       rangoFechas
     );
 
-    this.reservas.push(reserva)
+    this.reservas.push(reserva);
+    return reserva;
   }
 
 }
