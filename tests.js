@@ -21,14 +21,14 @@ const alojamiento3 = new Alojamiento(anfitrion2, "Alojamiento 1", "DEscripcion",
 const reservas = []
 
 try {
-    const reserva1 = huesped1.solicitarReserva(alojamiento1, new RangoFechas(new Date('2025-06-01'), new Date('2025-06-10')), 4)
+    const reserva1 = alojamiento1.agregarReserva(new RangoFechas(new Date('2025-06-01'), new Date('2025-06-10')), 4, huesped1)
     reservas.push(reserva1)
 } catch (error) {
     console.error(error)
 }
 
 try {
-    const reserva2 = huesped2.solicitarReserva(alojamiento1, new RangoFechas(new Date('2025-06-08'), new Date('2025-06-15')), 2)
+    const reserva2 = alojamiento2.agregarReserva(new RangoFechas(new Date('2025-06-08'), new Date('2025-06-15')), 2, huesped2)
     reservas.push(reserva2)
 } catch (error) {
     console.error(error)
