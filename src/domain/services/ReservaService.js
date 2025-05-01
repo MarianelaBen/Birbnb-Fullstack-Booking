@@ -1,4 +1,4 @@
-import { Reserva } from "../models/entities/Reserva";
+import { Reserva } from "../models/entities/Reserva.js";
 
 export class ReservaService{
 

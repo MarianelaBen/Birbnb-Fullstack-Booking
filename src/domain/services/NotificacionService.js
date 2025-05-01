@@ -1,4 +1,4 @@
-import { Notificacion } from "../models/entities/Notificacion";
+import { Notificacion } from "../models/entities/Notificacion.js";
 
 export class NotificacionService{
     
