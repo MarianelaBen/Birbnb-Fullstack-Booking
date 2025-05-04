@@ -28,6 +28,7 @@
     "eslint": "^9.26.0",
     "globals": "^16.0.0",
     "jest": "^29.7.0",
-    "superset": "^2.0.1"
+    "superset": "^2.0.1",
+    "supertest": "^7.1.0"
   }
 }
