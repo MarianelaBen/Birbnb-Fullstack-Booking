@@ -18,11 +18,16 @@ export class ReservaService{
         const existente = this.reservaRepository.findById(id);
         if (existente) return null;
 
-        const nuevo = new Reserva(huesped, alojamiento, rangoFechas);
+        const disponible = alojamiento.estasDisponibleEn(rangoFechas);
+        if (!disponible) return false;
+    
+        const nuevaReserva = new Reserva(huesped, alojamiento, rangoFechas);
+        alojamiento.reservas.push(nuevaReserva);
 
-        this.reservaRepository.save(nuevo);
-        return this.toDTO(nuevo)
-    }
+        this.reservaRepository.save(nuevaReserva);
+
+        return this.toDTO(nuevaReserva);
+      }
 
     delete(id){
         return this.reservaRepository.deleteById(id);
@@ -30,14 +35,20 @@ export class ReservaService{
 
     toDTO(reserva) {
         return {
-          id: reserva.id,
-          huesped: reserva.huesped,
-          alojamiento: reserva.alojamiento,
-          rangoFechas: reserva.rangoFechas
+        id: reserva.id,
+        huesped: reserva.huesped,
+        alojamiento: reserva.alojamiento,
+        rangoFechas: reserva.rangoFechas
+        }
         };
-      }
 
-    async findAllByUser(user) {
-        this.reservaRepository.
+    async findAll(user = null) {
+        const reservas = this.reservaRepository.findAll()
+        if(user != null) {
+            return reservas.filter(reserva => reserva.huesped === user)
+        }
+        return reservas
     }
-}
+
+    }
+
