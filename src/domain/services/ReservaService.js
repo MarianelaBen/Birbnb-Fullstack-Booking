@@ -1,54 +1,58 @@
 import { Reserva } from "../models/entities/Reserva.js";
 
-export class ReservaService{
+export class ReservaService {
 
-    constructor(reservaRepository){
+    constructor(reservaRepository) {
         this.reservaRepository = reservaRepository;
     }
 
-    findById(id){
+    findById(id) {
         const reserva = this.reservaRepository.findById(id);
         return reserva ? this.toDTO(reserva) : null;
     }
 
 
-    create(reserva){
+    create(reserva) {
         const { huesped, alojamiento, rangoFechas } = reserva;
-        
+
         const existente = this.reservaRepository.findById(id);
         if (existente) return null;
 
         const disponible = alojamiento.estasDisponibleEn(rangoFechas);
         if (!disponible) return false;
-    
+
         const nuevaReserva = new Reserva(huesped, alojamiento, rangoFechas);
         alojamiento.reservas.push(nuevaReserva);
 
         this.reservaRepository.save(nuevaReserva);
 
         return this.toDTO(nuevaReserva);
-      }
+    }
 
-    delete(id){
-        return this.reservaRepository.deleteById(id);
+    async delete(id) {
+        const reserva = await this.reservaRepository.findById(id);
+        if (reserva == null) { res: 'reserva_inexistente' }
+        if (new Date(reserva).getTime() < new Date().getTime()) {
+            return this.reservaRepository.deleteById(id);
+        }
+        if (reserva == null) { res: 'reserva_iniciada' }
     }
 
     toDTO(reserva) {
         return {
-        id: reserva.id,
-        huesped: reserva.huesped,
-        alojamiento: reserva.alojamiento,
-        rangoFechas: reserva.rangoFechas
+            id: reserva.id,
+            huesped: reserva.huesped,
+            alojamiento: reserva.alojamiento,
+            rangoFechas: reserva.rangoFechas
         }
-        };
+    };
 
     async findAll(user = null) {
         const reservas = this.reservaRepository.findAll()
-        if(user != null) {
+        if (user != null) {
             return reservas.filter(reserva => reserva.huesped === user)
         }
         return reservas
     }
-
-    }
+}
 

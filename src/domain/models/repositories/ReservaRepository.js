@@ -1,36 +1,38 @@
-export class ReservaRepository{
-    
-    constructor(){
+export class ReservaRepository {
+
+    constructor() {
         this.reservas = []; // le meto la reserva que tenemos en domain
         this.nextId = 1;
     }
-    
-    findAll(){
+
+    findAll() {
         return this.reservas;
     }
 
-    findById(id){
+    findById(id) {
         return this.reservas.find(r => r.id === id);
     }
 
-    save(reserva){
+    save(reserva) {
         reserva.id = this.nextId++;
         this.reservas.push(reserva);
         return reserva;
     }
-    
-    deleteById(id){ // yo acá haría u
+
+    deleteById(id) {
+        // yo acá haría una baja lógica, no eliminaría directamente en el repsoitorio.
+        // Le pondría una fecha de finalización o un flag que indique que la reserva está cancelada
         const index = this.reservas.findIndex(r => r.id === id);
         if (index === -1) return false;
         this.reservas.splice(index, 1);
-        return true; 
+        return true;
     }
 
-    update(reserva){
+    update(reserva) {
         const index = this.reservas.findIndex(r => r.id === reserva.id);
         if (index === -1) return false;
         this.reservas[index] = reserva;
-        return reserva;   
+        return reserva;
     }
 }
 /* 
