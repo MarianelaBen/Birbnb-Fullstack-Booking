@@ -1,7 +1,7 @@
 export class ReservaRepository{
     
     constructor(){
-        this.reservas = [];
+        this.reservas = []; // le meto la reserva que tenemos en domain
         this.nextId = 1;
     }
     
@@ -19,7 +19,7 @@ export class ReservaRepository{
         return reserva;
     }
     
-    deleteById(id){
+    deleteById(id){ // yo acá haría u
         const index = this.reservas.findIndex(r => r.id === id);
         if (index === -1) return false;
         this.reservas.splice(index, 1);
@@ -32,7 +32,6 @@ export class ReservaRepository{
         this.reservas[index] = reserva;
         return reserva;   
     }
-
 }
 /* 
 
