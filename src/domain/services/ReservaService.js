@@ -15,13 +15,16 @@ export class ReservaService {
     create(reserva) {
         const { huesped, alojamiento, rangoFechas } = reserva;
 
-        const existente = this.reservaRepository.findById(id);
-        if (existente) return null;
+        //no se si tiene sentido que haya una reserva con ese id porque de eso se encarga el repositorio
+        /*const existente = this.reservaRepository.findById(id);
+        if (existente) return null;*/
 
         const disponible = alojamiento.estasDisponibleEn(rangoFechas);
         if (!disponible) return false;
 
         const nuevaReserva = new Reserva(huesped, alojamiento, rangoFechas);
+        nuevaReserva.actualizarEstado("CONFIRMADA");
+        
         alojamiento.reservas.push(nuevaReserva);
 
         this.reservaRepository.save(nuevaReserva);
