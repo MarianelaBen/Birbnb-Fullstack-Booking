@@ -2,6 +2,7 @@ import { EstadoReserva } from "../../enums/EstadoReserva.js";
 import { FactoryNotificacion } from "./FactoryNotificacion.js";
 
 export class Reserva {
+    #id
     constructor(huespedReservador, alojamiento, rangoFechas) {
         this.fechaAlta = new Date();
         this.estado = EstadoReserva.PENDIENTE;
