@@ -1,0 +1,37 @@
+export class AlojamientoController{
+    
+    constructor(alojamietoService){
+        this.alojamientoService = alojamietoService;
+    }
+    //TODO: RESOLVER DUDAS CON LOS FILTROS UBICACIÓN Y CARACTERISTICAS ESPECIALES.
+    findAll = (req, res) => {
+        const {ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page, limit} = req.query;
+        const alojamientosPaginados = this.alojamientoService.findAll({ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page, limit})
+        res.json(alojamientosPaginados);
+    };
+        
+    findById = (req, res) => {
+        const id = Number(req.params.id);
+        const alojamiento = this.alojamientoService.findById(id);
+        if(!alojamiento){
+            return res.status(404).json({ error : "Alojamiento no encontrado."});
+        }
+        res.json(alojamiento);
+    };
+}
+
+
+/*
+    Agregar en caso de que agregemos la funcnion que esta comentada en el service
+    const filtros = {
+    ubicacion: {
+    ciudad: req.query.ciudad,
+    pais: req.query.pais
+},
+    precioMinimo: req.query.precioMinimo,
+    precioMaximo: req.query.precioMaximo,
+    cantHuespedesPermitidos: req.query.cantHuespedes,
+    caracteristicasEspeciales: req.query.caracteristicas ? req.query.caracteristicas.split(',') : [],
+    page: req.query.page,
+    limit: req.query.limit
+}; */
