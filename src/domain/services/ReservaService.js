@@ -34,11 +34,15 @@ export class ReservaService {
 
     async delete(id) {
         const reserva = await this.reservaRepository.findById(id);
-        if (reserva == null) { res: 'reserva_inexistente' } //falta el return
+        if (reserva == null) { 
+            return { res: 'reserva_inexistente' }
+        }
         if (new Date(reserva.rangoFechas.fechaInicio).getTime() < new Date().getTime()) {
             return this.reservaRepository.deleteById(id);
         }
-        if (reserva == null) { res: 'reserva_iniciada' } //falta el return
+        if (reserva == null) { 
+            return { res: 'reserva_iniciada' }
+        }
     }
 
     toDTO(reserva) {
