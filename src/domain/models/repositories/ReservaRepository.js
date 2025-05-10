@@ -1,6 +1,8 @@
 import path from "node:path"
 import fs from "node:fs/promises" //este modulo trabaja con callbacks, al agregarle /promises trabaja con promesas
-import { Reserva } from "../entities/Reserva.js";
+import { Reserva }       from "../entities/Reserva.js";
+import { Alojamiento }   from "../entities/Alojamiento.js";
+import { RangoFechas }    from "../entities/RangoFechas.js";
 export class ReservaRepository {
 
     static reservasPath = path.join("data", "reservas.json"); //eliminé el constructor porque como ahora vamos a trabajar con archivos, no necesitamos el array.
@@ -43,10 +45,19 @@ export class ReservaRepository {
     }
 
     async update(reserva) {
-        const index = this.reservas.findIndex(r => r.id === reserva.id);
-        if (index === -1) return false;
-        this.reservas[index] = reserva;
-        return reserva;
+      // 1) Cargo todo
+      const all = await this.findAll();
+
+      // 2) Reemplazo la instancia por la versión modificada
+      const updated = all.map(r => r.id === reserva.id ? reserva : r);
+
+      // 3) Llevo de vuelta a objetos planos y guardo
+      const dataObjects = mapToDataObjects(updated);
+      await fs.writeFile(
+        ReservaRepository.reservasPath,    // usa aquí tu propiedad estática
+        JSON.stringify(dataObjects, null, 2)
+      );
+      return reserva;
     }
 
     async countAll(){
@@ -55,27 +66,71 @@ export class ReservaRepository {
     }
 }
 
-function mapToReservas(dataObjects) {
-  return dataObjects.map(mapToReserva)
+function mapToReserva(data) {
+  // 1) Reconstruyo el Alojamiento con su lista de reservas vacía por ahora
+  const aloj = new Alojamiento(
+    data.alojamiento.anfitrion,
+    data.alojamiento.nombre,
+    data.alojamiento.descripcion,
+    data.alojamiento.precioPorNoche,
+    data.alojamiento.moneda,
+    data.alojamiento.horarioCheckIn,
+    data.alojamiento.horarioCheckOut,
+    data.alojamiento.direccion,
+    data.alojamiento.cantHuespedesMax,
+    data.alojamiento.caracteristicas,
+    data.alojamiento.fotos
+  );
+  
+  // 2) Reconstruyo el rango de fechas
+  //    Asegúrate que el JSON use las mismas claves (en tu ejemplo: "rango": { inicio, fin })
+  const rango = new RangoFechas(
+    new Date(data.rango.inicio),
+    new Date(data.rango.fin)
+  );
+  
+  // 3) Creo la Reserva con las entidades ya válidas
+  const reserva = new Reserva(data.huesped, aloj, rango);
+  reserva.id = data.id;            // setter en tu clase Reserva
+  reserva.estado = data.estado;    // opcional, si guardas estado en JSON
+  reserva.fechaAlta = new Date(data.fechaAlta);
+  // si tu JSON incluye registroDeCambiosDeEstado, podrías reasignarlo también
+
+  return reserva;
 }
 
-function mapToReserva(dataObject) {
-  const { huesped, alojamiento, rangoDeFechas } = dataObject
-  const reserva = new Reserva(huesped, alojamiento, rangoDeFechas)
-  reserva.id = dataObject.id
-  return reserva
+function mapToReservas(dataArray) {
+  return dataArray.map(mapToReserva);
 }
 
+// Y para persistir, tu mapToDataObject no necesita tocar Alojamiento ni RangoFechas, 
+// solo vuelves a plano las propiedades:
 function mapToDataObject(reserva) {
-  const { huesped, alojamiento, rangoDeFechas } = reserva
   return {
     id: reserva.id,
-    huesped,
-    alojamiento,
-    rangoDeFechas
-  }
+    huesped: reserva.huesped,
+    alojamiento: {
+      anfitrion:      reserva.alojamiento.anfitrion,
+      nombre:         reserva.alojamiento.nombre,
+      descripcion:    reserva.alojamiento.descripcion,
+      precioPorNoche: reserva.alojamiento.precioPorNoche,
+      moneda:         reserva.alojamiento.moneda,
+      horarioCheckIn:  reserva.alojamiento.horarioCheckIn,
+      horarioCheckOut: reserva.alojamiento.horarioCheckOut,
+      direccion:      reserva.alojamiento.direccion,
+      cantHuespedesMax: reserva.alojamiento.cantHuespedesMax,
+      caracteristicas:    reserva.alojamiento.caracteristicas,
+      fotos:              reserva.alojamiento.fotos
+    },
+    rango: {
+      inicio: reserva.rangoFechas.fechaInicio.toISOString(),
+      fin:    reserva.rangoFechas.fechaFin.toISOString()
+    },
+    estado: reserva.estado
+    // opcional: estado, fechaAlta, registroDeCambiosDeEstado…
+  };
 }
 
 function mapToDataObjects(reservas) {
-  return reservas.map(mapToDataObject)
+  return reservas.map(mapToDataObject);
 }

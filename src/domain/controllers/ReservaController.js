@@ -26,8 +26,31 @@ export class ReservaController {
     };
 
     async create(req, res) {
-        const reserva = req.body;
-        const { huesped, alojamiento, rangoFechas } = reserva;
+        const { huesped, alojamiento: alojData, rangoFechas: rangoData } = req.body;
+
+        // 1) Reconstruyo Alojamiento
+        const alojamiento = new Alojamiento(
+            alojData.anfitrion,
+            alojData.nombre,
+            alojData.descripcion,
+            alojData.precioPorNoche,
+            alojData.moneda,
+            alojData.horarioCheckIn,
+            alojData.horarioCheckOut,
+            alojData.direccion,
+            alojData.cantHuespedesMax,
+            alojData.caracteristicas,
+            alojData.fotos
+        );
+
+        // 2) Reconstruyo RangoFechas
+        const rangoFechas = new RangoFechas(
+            new Date(rangoData.fechaInicio),
+            new Date(rangoData.fechaFin)
+        );
+
+        // 3) Ahora llamo al service con instancias correctas
+        const nuevaReserva = await this.reservaService.create(huesped, alojamiento, rangoFechas);
 
         if ( !huesped ||  !alojamiento ||  !rangoFechas ) {
             return res.status(400).json({ error: "Datos inválidos" });
@@ -40,9 +63,7 @@ export class ReservaController {
         if ( !rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)){
             return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
         }
-
-        const nuevaReserva = await this.reservaService.create(huesped, alojamiento, rangoFechas);
-
+        
         if (!nuevaReserva){
             return res.status(400).json({ error: "El Alojamiento no está disponible"})
         }

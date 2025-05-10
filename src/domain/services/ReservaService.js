@@ -29,40 +29,56 @@ export class ReservaService {
 
     async delete(id) {
         const reserva = await this.reservaRepository.findById(id);
-        if (reserva == null) { 
-            return { res: 'reserva_inexistente' }
+        if (!reserva) {
+            return 'reserva_inexistente';
         }
-        if (new Date(reserva.rangoFechas.fechaInicio).getTime() < new Date().getTime()) {
-            return this.reservaRepository.deleteById(id);
+
+        const inicio = new Date(reserva.rangoFechas.fechaInicio).getTime();
+        if (inicio <= Date.now()) {
+            return 'reserva_iniciada';
         }
-        if (reserva == null) { 
-            return { res: 'reserva_iniciada' }
-        }
+
+        // Cambio de estado en lugar de borrado
+        reserva.estado = EstadoReserva.CANCELADA;
+        await this.reservaRepository.update(reserva);
+
+        return true;
     }
 
 
-    async findAll({user = null, page = 1, limit = 10}) {
-        const pageNum = Math.max(Number(page), 1);
-        const limitNum = Math.min(Math.ma)
-        
-        let reservas = await this.reservaRepository.findByPage(pageNum, limitNum)
-        
+    async findAll({ user = null, page = 1, limit = 10 }) {
+        // 1) Normalizar page y limit a números y asegurar al menos 1
+        const pageNum  = Math.max(Number(page), 1);
+        const limitNum = Math.max(Number(limit), 1);
+
+        // 2) Traer la página correcta
+        const allReservas = await this.reservaRepository.findAll();
+        let pageReservas = allReservas.slice(
+            (pageNum - 1) * limitNum,
+            (pageNum - 1) * limitNum + limitNum
+        );
+
+        // 3) Filtro por usuario si me pasan el query ?user=ID
         if (user != null) {
-            reservas = reservas.filter(r => r.huesped.id === user.id)
+            // recuerda que en tu controller tomas user de req.query.user,
+            // y posiblemente venga como string; asegúrate de comparar con Number()
+            const userId = Number(user);
+            pageReservas = pageReservas.filter(r => r.huesped.id === userId);
         }
 
-        const total = await this.reservaRepository.countAll()
-        const total_pages = Math.ceil(total / limitNum)
+        // 4) Calcular totales
+        const total       = allReservas.length;
+        const total_pages = Math.ceil(total / limitNum);
 
-        const data = reservas.map(r => this.toDTO(r))
+        // 5) Devolver el DTO paginado
         return {
-        page: pageNum,
-        per_page: limitNum,
-        total: total,
-        total_pages: total_pages,
-        data: data,
-    }
-    }
+            page:        pageNum,
+            per_page:    limitNum,
+            total:       total,
+            total_pages: total_pages,
+            data:        pageReservas.map(r => this.toDTO(r))
+        };
+        }
 
 
     async update(id, nuevasFechas){
@@ -93,7 +109,8 @@ export class ReservaService {
             id: reserva.id,
             huesped: reserva.huesped,
             alojamiento: reserva.alojamiento,
-            rangoFechas: reserva.rangoFechas
+            rangoFechas: reserva.rangoFechas,
+            estado: reserva.estado
         }
     };
 

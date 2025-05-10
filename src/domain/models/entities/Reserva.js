@@ -2,42 +2,59 @@ import { EstadoReserva } from "../../enums/EstadoReserva.js";
 import { FactoryNotificacion } from "./FactoryNotificacion.js";
 
 export class Reserva {
-    #id
+    #id;
+    #huespedReservador;
+    #alojamiento;
+    #rangoFechas;
+
     constructor(huespedReservador, alojamiento, rangoFechas) {
         this.fechaAlta = new Date();
-        this.estado = EstadoReserva.PENDIENTE;
-        this.huespedReservador = huespedReservador;
-        this.alojamiento = alojamiento;
-        this.rangoFechas = rangoFechas;
+        this._estado = EstadoReserva.PENDIENTE;
+        this.#huespedReservador = huespedReservador;
+        this.#alojamiento = alojamiento;
+        this.#rangoFechas = rangoFechas;
         this.precioPorNoche = alojamiento.getPrecioPorNoche();
         this.registroDeCambiosDeEstado = [];
     }
 
-    get id(){
-        return this.id
+    // ID con getter y setter
+    get id() {
+        return this.#id;
+    }
+    set id(value) {
+        this.#id = value;
     }
 
-    get huesped(){
-        return this.huespedReservador
+    get huesped() {
+        return this.#huespedReservador;
     }
 
-    get alojamiento(){
-        return this.alojamiento
+    get alojamiento() {
+        return this.#alojamiento;
     }
 
-    get rangoDeFechas(){
-        return this.rangoDeFechas
+    get rangoFechas() {
+        return this.#rangoFechas;
     }
 
-    actualizarEstado(estadoReserva) {
+    get estado(){
+        return this._estado;
+    }
+
+    set estado(nuevoEstado) {
+    this._estado = nuevoEstado; 
+    }
+
+    /*actualizarEstado(estadoReserva) {
         this.estado = estadoReserva;
-        // TODO: Revisar para que van a ser las notificaciones.
         this.registroDeCambiosDeEstado.push(estadoReserva);
-        FactoryNotificacion.crearSegunReserva(this)
-    }
+        FactoryNotificacion.crearSegunReserva(this);
+    }*/
 
-    reservaValida(rangoDeFechas) {
-        return !(this.estado == EstadoReserva.CONFIRMADA &&
-        this.rangoFechas.seSuperponeCon(rangoDeFechas))
+    reservaValida(nuevoRango) {
+        return !(
+            this.estado === EstadoReserva.CONFIRMADA &&
+            this.#rangoFechas.seSuperponeCon(nuevoRango)
+        );
     }
 }
