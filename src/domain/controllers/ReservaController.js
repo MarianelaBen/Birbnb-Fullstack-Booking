@@ -51,7 +51,7 @@ export class ReservaController {
             return res.status(400).json({ error: "El Alojamiento no está disponible"})
         }
 
-        res.status(201).json({ data: nuevaReserva }); //si salio todo bien
+        res.status(200).json({ data: nuevaReserva }); //si salio todo bien
 
     }
 
@@ -64,5 +64,34 @@ export class ReservaController {
             return res.status(403).json({ res: 'err', msg: "Operación no disponible" });
         res.status(204).send();
     };
+
+    update = (req, res) => {
+        const id = Number(req.params.id);
+        const { rangoFechas } = req.body;
+        
+        if ( !rangoFechas ) {
+            return res.status(400).json({ error: "Datos inválidos" });
+        }
+
+        if ( !rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)){
+            return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
+        }
+        
+        const modificacion = this.reservaService.update(id,rangoFechas);
+        
+        if (modificacion === null) {
+            return res.status(404).json({ error: "Reserva no encontrada" });
+        }
+        
+        if (modificacion === false) {
+            return res.status(400).json({ error: "No se puede modificar la reserva" });
+        }
+
+        return res.status(200).json({ data: modificacion });
+
+    }
+
+
+
 
 }
