@@ -1,3 +1,4 @@
+import { EstadoReserva } from "../enums/EstadoReserva.js";
 import { Reserva } from "../models/entities/Reserva.js";
 
 export class ReservaService {
@@ -41,6 +42,54 @@ export class ReservaService {
         }
     }
 
+
+    async findAll({user = null, page = 1, limit = 10}) {
+        const reservas = this.reservaRepository.findAll()
+        const pageNum = Math.max(Number(page), 1);
+        const limitNum = Math.min(Math.ma)
+
+        
+        if (user != null) {
+            return reservas.filter(reserva => reserva.huesped.id === user.id)
+        }
+
+        const total = await this.reservaRepository.countAll()
+        const total_pages = Math.ceil(total / limitNum)
+
+        const data = reservas.map(r => this.toDTO(r))
+        return {
+        page: pageNum,
+        per_page: limitNum,
+        total: total,
+        total_pages: total_pages,
+        data: data,
+    }
+    }
+
+
+    update(id, nuevasFechas){
+        const reserva = this.reservaRepository.findById(id);
+        if (!reserva){
+            return null;
+        }
+
+        if (reserva.estado === EstadoReserva.CANCELADA){
+            return false;
+        }
+
+        const alojamiento = reserva.alojamiento;
+        const disponible = alojamiento.reservas.every(r => r.id === reserva.id || r.reservaValida(nuevasFechas));
+        //                       esto da true e ignora la reserva con mismo id  ||   aca despues se fija las demas (las que el id no es igual)
+        if(!disponible) {
+            return false;
+        }
+        
+        reserva.rangoFechas = nuevasFechas;
+        this.reservaRepository.update(reserva);
+        return this.toDTO(reserva);
+    }
+
+
     toDTO(reserva) {
         return {
             id: reserva.id,
@@ -50,12 +99,34 @@ export class ReservaService {
         }
     };
 
-    async findAll(user = null) {
-        const reservas = this.reservaRepository.findAll()
-        if (user != null) {
-            return reservas.filter(reserva => reserva.huesped === user)
-        }
-        return reservas
-    }
 }
 
+/*
+    Otra opcion
+
+    update(id, nuevasFechas){
+        const reserva = this.reservaRepository.findById(id);
+        if (!reserva){
+            return null;
+        }
+
+        if (reserva.estado === EstadoReserva.CANCELADA){
+            return false;
+        }
+
+        const alojamiento = reserva.alojamiento;
+        alojamiento.reservas = alojamiento.reservas.filter(r => r.id !== reserva.id);
+
+        const disponible = alojamiento.estasDisponibleEn(nuevoRangoFechas);
+        if(!disponible){
+        alojamiento.reservas.push(reserva);
+        return false;
+        }
+
+        reserva.rangoFechas = nuevoRangoFechas;
+        alojamiento.reservas.push(reserva);
+        
+        this.reservaRepository.update(reserva);
+        return this.toDTO(reserva);
+    }
+*/
