@@ -1,7 +1,8 @@
 import express from "express"
 import { Server } from "./server.js";
 
-import "dotenv/config"
+import dotenv from "dotenv";
+dotenv.config(); 
 import { z } from "zod"
 import routes from "./src/domain/routes/routes.js"
 
@@ -18,8 +19,8 @@ import { ReservaService } from "./src/domain/services/ReservaService.js";
 import { ReservaController } from "./src/domain/controllers/ReservaController.js";
 
 const app = express()
-const port = process.env.SERVER_PORT ?? 3000
-const server = new Server(app, 3000);
+const port = process.env.PORT || 3000
+const server = new Server(app, port);
 
 
 // Configuración de dependencias

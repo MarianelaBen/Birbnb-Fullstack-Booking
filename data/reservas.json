@@ -1,0 +1,38 @@
+[
+    {
+        "id":1, 
+        "huesped": {
+            "nombre": "Marianela", 
+            "email": "mari@frba.utn.edu.ar", 
+            "tipo": "HUESPED"
+        }, 
+        "alojamiento": {
+            "anfitrion": {
+                "nombre": "Miranda", 
+                "email": "miri@frba.utn.edu.ar", 
+                "tipo": "ANFITRION"
+            },
+            "nombre": "alojamiento 1",
+            "descripcion": "descripcion 1",
+            "precioPorNoche": 100,
+            "moneda": "PESO_ARG",
+            "horarioCheckIn": "10:00:00",
+            "horarioCheckOut": "10:00:00",
+            "direccion": {
+                "calle": "calle 1",
+                "altura": "altura 1",
+                "ciudad": "ciudad 1",
+                "lat": "lat 1",
+                "long": "long 1"
+            },
+            "cantHuespedesMax": 10,
+            "caracteristicas": [],
+            "fotos": null,
+            "reservas": []
+        },
+          "rango": {
+            "inicio": "2025-05-10T00:00:00Z",
+            "fin": "2025-05-15T23:59:59Z"
+        }
+    }
+]

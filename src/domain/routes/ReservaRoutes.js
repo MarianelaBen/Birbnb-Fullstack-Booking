@@ -1,29 +1,62 @@
 import { ReservaController } from "../controllers/ReservaController.js";
+import express from 'express'
 
-export default function reservaRoutes(app, getController){
+export default function reservaRoutes(getController){
 
     const router = express.Router()
     
-    router.get("/reservas/:user", (req, res) => {
-        getController(ReservaController).findAll(req, res)
+    router.get("/reservas/:user", async (req, res, next) => {
+        try{
+            await getController(ReservaController).findAll(req, res)
+        } catch (error){
+            next(error)
+        }
+
+    });
+        
+    router.get("/reservas", async (req, res, next) => {
+        try{
+            await getController(ReservaController).findAll(req, res)
+        }catch (error){
+            next(error)
+        }
 
     });
 
-    router.get("/reservas/:id", (req, res) => {
-        getController(ReservaController).findById(req, res)
+    router.get("/reservas/:id", async (req, res, next) => {
+        try{
+            await getController(ReservaController).findById(req, res)
+        }catch (err){
+            next(err)
+        }
 
     });
 
-    router.post("/reservas", (req, res) => {
-        getController(ReservaController).create(req, res)
+    router.post("/reservas", async (req, res, next) => {
+        try{
+            await getController(ReservaController).create(req, res)
+        }catch(err){
+            next(err)
+        }
+
     });
 
-    router.delete("/reservas/:id", (req, res) => {
-        getController(ReservaController).delete(req, res);r;ellortnoCte
+    router.delete("/reservas/:id", async (req, res, next) => {
+        try{
+            await getController(ReservaController).delete(req, res);
+        }catch (err){
+            next(err)
+        }
+
     });
 
-    router.put("/reservas/:id", (req, res) => {
-        getController(ReservaController).update(req, res);
+    router.put("/reservas/:id", async (req, res, next) => {
+        try {
+            await getController(ReservaController).update(req, res);
+        }catch(err){
+            next(err)
+        }
+
     });
     
     return router

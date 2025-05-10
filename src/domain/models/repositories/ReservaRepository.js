@@ -1,26 +1,35 @@
+import path from "node:path"
+import fs from "node:fs/promises" //este modulo trabaja con callbacks, al agregarle /promises trabaja con promesas
+import { Reserva } from "../entities/Reserva.js";
 export class ReservaRepository {
 
-    constructor() {
-        this.reservas = []; // le meto la reserva que tenemos en domain
-        this.nextId = 1;
-    }
+    static reservasPath = path.join("data", "reservas.json"); //eliminé el constructor porque como ahora vamos a trabajar con archivos, no necesitamos el array.
 
     async findAll() {
-        return this.reservas;
+        const data = await fs.readFile(ReservaRepository.reservasPath);
+        const dataObjects = JSON.parse(data);
+        const reservas = mapToReservas(dataObjects)
+        return reservas;
     }
 
     async findById(id) {
-        return this.reservas.find(r => r.id === id);
+        const reservas = await this.findAll()
+        const reserva = reservas.find(r => r.id === id)
+        return reserva
     }
 
     async findByPage(pageNum, limitNum){
+        const reservas = await this.findAll()
         const offset = (pageNum - 1) * limitNum;
-        return this.reservas.slice(offset, offset + limitNum);
+        return reservas.slice(offset, offset + limitNum);
     }
 
     async save(reserva) {
-        reserva.id = this.nextId++;
-        this.reservas.push(reserva);
+        const reservas = await this.findAll()
+        reserva.id = reservas.length + 1
+        reservas.push(reserva);
+        const dataObjects = mapToDataObjects(reservas)
+        await fs.writeFile(ReservaRepository.reservasPath, JSON.stringify(dataObjects))
         return reserva;
     }
 
@@ -41,6 +50,32 @@ export class ReservaRepository {
     }
 
     async countAll(){
-        return this.reservas.length;
+        const reservas = await this.findAll()
+        return reservas.length;
     }
+}
+
+function mapToReservas(dataObjects) {
+  return dataObjects.map(mapToReserva)
+}
+
+function mapToReserva(dataObject) {
+  const { huesped, alojamiento, rangoDeFechas } = dataObject
+  const reserva = new Reserva(huesped, alojamiento, rangoDeFechas)
+  reserva.id = dataObject.id
+  return reserva
+}
+
+function mapToDataObject(reserva) {
+  const { huesped, alojamiento, rangoDeFechas } = reserva
+  return {
+    id: reserva.id,
+    huesped,
+    alojamiento,
+    rangoDeFechas
+  }
+}
+
+function mapToDataObjects(reservas) {
+  return reservas.map(mapToDataObject)
 }

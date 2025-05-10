@@ -13,6 +13,22 @@ export class Reserva {
         this.registroDeCambiosDeEstado = [];
     }
 
+    get id(){
+        return this.id
+    }
+
+    get huesped(){
+        return this.huespedReservador
+    }
+
+    get alojamiento(){
+        return this.alojamiento
+    }
+
+    get rangoDeFechas(){
+        return this.rangoDeFechas
+    }
+
     actualizarEstado(estadoReserva) {
         this.estado = estadoReserva;
         // TODO: Revisar para que van a ser las notificaciones.

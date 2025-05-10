@@ -7,15 +7,13 @@ export class ReservaService {
         this.reservaRepository = reservaRepository;
     }
 
-    findById(id) {
-        const reserva = this.reservaRepository.findById(id);
+    async findById(id) {
+        const reserva = await this.reservaRepository.findById(id);
         return reserva ? this.toDTO(reserva) : null;
     }
 
 
-    create(reserva) {
-        const { huesped, alojamiento, rangoFechas } = reserva;
-        
+    async create(huesped, alojamiento, rangoFechas) {
         const disponible = alojamiento.estasDisponibleEn(rangoFechas);
         if (!disponible) return false;
 
@@ -24,7 +22,7 @@ export class ReservaService {
         
         alojamiento.reservas.push(nuevaReserva);
 
-        this.reservaRepository.save(nuevaReserva);
+        await this.reservaRepository.save(nuevaReserva);
 
         return this.toDTO(nuevaReserva);
     }
@@ -44,13 +42,13 @@ export class ReservaService {
 
 
     async findAll({user = null, page = 1, limit = 10}) {
-        const reservas = this.reservaRepository.findAll()
         const pageNum = Math.max(Number(page), 1);
         const limitNum = Math.min(Math.ma)
-
+        
+        let reservas = await this.reservaRepository.findByPage(pageNum, limitNum)
         
         if (user != null) {
-            return reservas.filter(reserva => reserva.huesped.id === user.id)
+            reservas = reservas.filter(r => r.huesped.id === user.id)
         }
 
         const total = await this.reservaRepository.countAll()
@@ -67,10 +65,10 @@ export class ReservaService {
     }
 
 
-    update(id, nuevasFechas){
-        const reserva = this.reservaRepository.findById(id);
+    async update(id, nuevasFechas){
+        const reserva = await this.reservaRepository.findById(id);
         if (!reserva){
-            return null;
+            return { error: "not-found" };
         }
 
         if (reserva.estado === EstadoReserva.CANCELADA){
@@ -85,7 +83,7 @@ export class ReservaService {
         }
         
         reserva.rangoFechas = nuevasFechas;
-        this.reservaRepository.update(reserva);
+        await this.reservaRepository.update(reserva);
         return this.toDTO(reserva);
     }
 

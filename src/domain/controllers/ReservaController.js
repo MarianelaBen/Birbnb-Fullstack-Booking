@@ -1,7 +1,7 @@
-import { TipoUsuario } from "../enums/TipoUsuario";
-import { Usuario } from "../models/entities/Usuario";
-import { Alojamiento } from "../modelse/entitties/Alojamiento";
-import { RangoFechas } from "../modelse/entitties/RangoFechas";
+import { TipoUsuario } from "../enums/TipoUsuario.js";
+import { Usuario } from "../models/entities/Usuario.js";
+import { Alojamiento } from "../models/entities/Alojamiento.js";
+import { RangoFechas } from "../models/entities/RangoFechas.js";
 
 
 export class ReservaController {
@@ -10,26 +10,22 @@ export class ReservaController {
         this.reservaService = reservaService;
     }
 
-    findAll = (req, res) => {
-        try {
-            const { user } = req.query;
-            const reservas = this.reservaService.findAll(user);
-            res.status(200).json({ res: 'ok', data: reservas });
-        } catch (error) {
-            res.status(500).json({ res: 'err', code: 'UNKNOWN' });
-        }
+    async findAll (req, res) {
+            const { user, page = 1, limit = 10 } = req.query;
+            const reservasPaginadas = await this.reservaService.findAll({user, page, limit});
+            res.json(reservasPaginadas);
     };
 
-    findById = (req, res) => {
+    async findById (req, res) {
         const id = Number(req.params.id);
-        const reserva = this.reservaService.findById(id);
+        const reserva = await this.reservaService.findById(id);
         if (!reserva) {
             return res.status(404).json({ error: "Reserva no encontrada" });
         }
         res.json(reserva);
     };
 
-    create = (req, res) => {
+    async create(req, res) {
         const reserva = req.body;
         const { huesped, alojamiento, rangoFechas } = reserva;
 
@@ -45,7 +41,7 @@ export class ReservaController {
             return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
         }
 
-        const nuevaReserva = this.reservaService.create(reserva);
+        const nuevaReserva = await this.reservaService.create(huesped, alojamiento, rangoFechas);
 
         if (!nuevaReserva){
             return res.status(400).json({ error: "El Alojamiento no está disponible"})
@@ -55,7 +51,7 @@ export class ReservaController {
 
     }
 
-    delete = async (req, res) => {
+    async delete(req, res) {
         const id = Number(req.params.id);
         const eliminado = await this.reservaService.delete(id);
         if (eliminado === 'reserva_inexistente')
@@ -65,7 +61,7 @@ export class ReservaController {
         res.status(204).send();
     };
 
-    update = (req, res) => {
+    async update(req, res) {
         const id = Number(req.params.id);
         const { rangoFechas } = req.body;
         
@@ -77,7 +73,7 @@ export class ReservaController {
             return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
         }
         
-        const modificacion = this.reservaService.update(id,rangoFechas);
+        const modificacion = await this.reservaService.update(id,rangoFechas);
         
         if (modificacion === null) {
             return res.status(404).json({ error: "Reserva no encontrada" });
