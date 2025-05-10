@@ -1,10 +1,6 @@
 import { EstadoReserva } from "../../enums/EstadoReserva.js";
 import { Reserva } from "./Reserva.js";
-<<<<<<< HEAD:src/domain/models/Alojamiento.js
-import { TipoUsuario } from "../enums/TipoUsuario.js";
-=======
 import { TipoUsuario } from "../../enums/TipoUsuario.js";
->>>>>>> ff710daa5bf31329a0e538c67aa959165530dfee:src/domain/models/entities/Alojamiento.js
 
 export class Alojamiento {
   constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax,caracteristicas,fotos) 
