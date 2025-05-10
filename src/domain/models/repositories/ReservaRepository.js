@@ -5,21 +5,26 @@ export class ReservaRepository {
         this.nextId = 1;
     }
 
-    findAll() {
+    async findAll() {
         return this.reservas;
     }
 
-    findById(id) {
+    async findById(id) {
         return this.reservas.find(r => r.id === id);
     }
 
-    save(reserva) {
+    async findByPage(pageNum, limitNum){
+        const offset = (pageNum - 1) * limitNum;
+        return this.reservas.slice(offset, offset + limitNum);
+    }
+
+    async save(reserva) {
         reserva.id = this.nextId++;
         this.reservas.push(reserva);
         return reserva;
     }
 
-    deleteById(id) {
+    async deleteById(id) {
         // yo acá haría una baja lógica, no eliminaría directamente en el repsoitorio.
         // Le pondría una fecha de finalización o un flag que indique que la reserva está cancelada
         const index = this.reservas.findIndex(r => r.id === id);
@@ -28,17 +33,14 @@ export class ReservaRepository {
         return true;
     }
 
-    update(reserva) {
+    async update(reserva) {
         const index = this.reservas.findIndex(r => r.id === reserva.id);
         if (index === -1) return false;
         this.reservas[index] = reserva;
         return reserva;
     }
-}
-/* 
 
-LISTO Creación de una reserva
-LISTO Cancelación de una reserva antes de su fecha de inicio.
-Consulta del historial de reservas de un usuario.
-Modificación de una reserva dentro de las reglas establecidas por el Sistema (po
-*/
+    async countAll(){
+        return this.reservas.length;
+    }
+}
