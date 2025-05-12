@@ -6,7 +6,22 @@ export class AlojamientoController{
     //TODO: RESOLVER DUDAS CON LOS FILTROS UBICACIÓN Y CARACTERISTICAS ESPECIALES.
     async findAll(req, res){
         const {ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page = 1, limit = 10} = req.query;
-        const alojamientosPaginados = await this.alojamientoService.findAll({ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page, limit})
+    
+        // Convertir caracteristicasEspeciales en array
+        const caracteristicasArray = caracteristicasEspeciales
+            ? caracteristicasEspeciales.split(',').map((c) => c.trim())
+            : [];
+
+        const filtros = {
+            ubicacion,
+            precioMinimo: precioMinimo ? Number(precioMinimo) : null,
+            precioMaximo: precioMaximo ? Number(precioMaximo) : null,
+            cantHuespedesPermitidos: cantHuespedesPermitidos ? Number(cantHuespedesPermitidos) : null,
+            caracteristicasEspeciales: caracteristicasArray,
+            page: Number(page),
+            limit: Number(limit),
+        };
+        const alojamientosPaginados = await this.alojamientoService.findAll(filtros);
         res.json(alojamientosPaginados);
     };
         

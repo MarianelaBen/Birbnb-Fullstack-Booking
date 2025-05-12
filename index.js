@@ -18,8 +18,8 @@ import { ReservaService } from "./src/domain/services/ReservaService.js";
 import { ReservaController } from "./src/domain/controllers/ReservaController.js";
 
 const app = express()
-const port = process.env.SERVER_PORT ?? 3000
-const server = new Server(app, 3000);
+const port = process.env.SERVER_PORT || 3000
+const server = new Server(app, port);
 
 
 // Configuración de dependencias

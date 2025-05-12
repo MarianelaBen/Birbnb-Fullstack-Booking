@@ -10,35 +10,42 @@ export class AlojamientoService{
     async findAll({ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page = 1, limit = 10}){
         const pageNum = Math.max(Number(page), 1);
         const limitNum = Math.min(Math.max(Number(limit), 1), 100);
-        const min = precioMinimo !== null ? Number(precioMinimo) : null;
-        const max = precioMaximo !== null ? Number(precioMaximo) : null;
-        const cantHuespedes = cantHuespedesPermitidos !== null ? Number(cantHuespedesPermitidos) : null;
         
-        
-        let alojamientos = await this.alojamientoRepository.findByPage(pageNum, limitNum);
+        let alojamientos = await this.alojamientoRepository.findByPage(
+        pageNum,
+        limitNum
+        );
 
-        if(max && min){
-            alojamientos = alojamientos.filter(a => a.tuPrecioEstaDentroDe(min,max));
+        // Filtro de precio
+        if (precioMinimo !== null && precioMaximo !== null) {
+        alojamientos = alojamientos.filter((a) =>
+            a.tuPrecioEstaDentroDe(precioMinimo, precioMaximo)
+        );
         }
 
-        if(caracteristicasEspeciales.length > 0) {
-            alojamientos = alojamientos.filter( a => caracteristicasEspeciales.every(c => a.tenesCaracteristica(c)));
+        // Filtro de características
+        if (Array.isArray(caracteristicasEspeciales) && caracteristicasEspeciales.length > 0) {
+        alojamientos = alojamientos.filter((a) =>
+            caracteristicasEspeciales.every((c) => a.tenesCaracteristica(c))
+        );
         }
 
-        if (cantHuespedes) {
-            alojamientos = alojamientos.filter(a => a.puedenAlojarse(cantHuespedes));
+        // Filtro de capacidad de huéspedes
+        if (cantHuespedesPermitidos !== null) {
+        alojamientos = alojamientos.filter((a) =>
+            a.puedenAlojarse(cantHuespedesPermitidos)
+        );
         }
 
         const total = await this.alojamientoRepository.countAll();
         const total_pages = Math.ceil(total / limitNum);
 
-        const data = alojamientos.map(a => this.toDTO(a));
         return {
-            page: pageNum,
-            per_page: limitNum,
-            total: total,
-            total_pages: total_pages,
-            data: data,
+        page: pageNum,
+        per_page: limitNum,
+        total,
+        total_pages,
+        data: alojamientos.map((a) => this.toDTO(a)),
         };
 
     };
@@ -46,14 +53,19 @@ export class AlojamientoService{
     toDTO(alojamiento) {
         return {
             nombre: alojamiento.nombre,
-            precioPorNoche: alojamiento.precioPorNoch,
+            precioPorNoche: alojamiento.precioPorNoche,
             cantHuespedesMax: alojamiento.cantHuespedesMax,
             caracteristicas: alojamiento.caracteristicas,
-            direccion: alojamiento.direccion
+            direccion: alojamiento.direccion,
         };
-    };
+    }
 
+    async findById(id) {
+        const alojamiento = await this.alojamientoRepository.findById(id);
+        return alojamiento ? this.toDTO(alojamiento) : null;
+    }
 }
+
 
 /*
 // Filtro por ubicación
