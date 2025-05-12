@@ -5,7 +5,7 @@ export class AlojamientoController{
     }
     //TODO: RESOLVER DUDAS CON LOS FILTROS UBICACIÓN Y CARACTERISTICAS ESPECIALES.
     findAll = (req, res) => {
-        const {ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page, limit} = req.query;
+        const {ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page = 1, limit = 10} = req.query;
         const alojamientosPaginados = this.alojamientoService.findAll({ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page, limit})
         res.json(alojamientosPaginados);
     };
