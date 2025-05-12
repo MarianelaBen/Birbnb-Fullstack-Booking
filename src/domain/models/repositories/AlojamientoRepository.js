@@ -1,31 +1,72 @@
+import path from "node:path"
+import fs from "node:fs/promises"
+import { Alojamiento } from "../entities/Alojamiento.js";
 export class AlojamientoRepository{
-    
-    constructor(){
-        this.alojamientos = [];
-        this.nextID = 1;
+    static alojamientosPath = path.join("data", "alojamientos.json")
+
+    async findAll(){
+        const data= await fs.readFile(AlojamientoRepository.alojamientosPath)
+        const dataObjects = JSON.parse(data)
+        const alojamientos = mapToAlojamientos(dataObjects)
+        return alojamientos;
     }
 
-    findAll(){
-        return this.alojamientos;
-    }
-
-    save(alojamiento) {
-        alojamiento.id = this.nextID++;
-        this.alojamientos.push(alojamiento);
+    async save(alojamiento) {
+        const alojamientos = await this.findAll()
+        alojamiento.id = alojamientos.length + 1
+        alojamientos.push(alojamiento)
+        const dataObjects = mapToDataObjects(alojamientos)
+        await fs.writeFile(AlojamientoRepository.alojamientosPath, JSON.stringify(dataObjects))
         return alojamiento;
     }
 
-    findByPage(pageNum, limitNum){
+    async findByPage(pageNum, limitNum){
+        const alojamientos = await this.findAll()
         const offset = (pageNum - 1) * limitNum;
-        return this.alojamientos.slice(offset, offset + limitNum); 
+        return alojamientos.slice(offset, offset + limitNum); 
     }
 
-    countAll(){
-        return this.alojamientos.length;
+    async countAll(){
+        const alojamientos = await this.findAll()
+        return alojamientos.length;
     }
 
-    findById(id) {
-        return this.alojamientos.find(a => a.id === id);
+    async findById(id) {
+        const alojamientos = await this.findAll()
+        const alojamiento = alojamientos.find(a => a.id === id)
+        return alojamientos.find(a => a.id === id);
     }
 
+}
+
+function mapToAlojamientos(dataObjects) {
+  return dataObjects.map(mapToAlojamiento)
+}
+
+function mapToAlojamiento(dataObject) {
+  const { anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax,caracteristicas,fotos} = dataObject
+  const alojamiento = new Alojamiento(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax,caracteristicas,fotos)
+  alojamiento.id = dataObject.id
+  return alojamiento
+}
+
+function mapToDataObject(alojamiento) {
+  const { anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax,caracteristicas,fotos } = alojamiento
+  return {
+    id: alojamiento.id,
+    nombre,
+    descripcion,
+    precioPorNoche,
+    moneda,
+    horarioCheckIn,
+    horarioCheckOut,
+    direccion,
+    cantHuespedesMax,
+    caracteristicas,
+    fotos
+  }
+}
+
+function mapToDataObjects(alojamientos) {
+  return alojamientos.map(mapToDataObject)
 }
