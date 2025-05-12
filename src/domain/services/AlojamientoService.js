@@ -7,7 +7,7 @@ export class AlojamientoService{
     }
 
     //TODO: RESOLVER DUDAS CON LOS FILTROS UBICACIÓN Y CARACTERISTICAS ESPECIALES.
-    findAll({ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page = 1, limit = 10}){
+    async findAll({ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page = 1, limit = 10}){
         const pageNum = Math.max(Number(page), 1);
         const limitNum = Math.min(Math.max(Number(limit), 1), 100);
         const min = precioMinimo !== null ? Number(precioMinimo) : null;
@@ -15,7 +15,7 @@ export class AlojamientoService{
         const cantHuespedes = cantHuespedesPermitidos !== null ? Number(cantHuespedesPermitidos) : null;
         
         
-        let alojamientos = this.alojamientoRepository.findByPage(pageNum, limitNum);
+        let alojamientos = await this.alojamientoRepository.findByPage(pageNum, limitNum);
 
         if(max && min){
             alojamientos = alojamientos.filter(a => a.tuPrecioEstaDentroDe(min,max));
@@ -29,7 +29,7 @@ export class AlojamientoService{
             alojamientos = alojamientos.filter(a => a.puedenAlojarse(cantHuespedes));
         }
 
-        const total = this.alojamientoRepository.countAll();
+        const total = await this.alojamientoRepository.countAll();
         const total_pages = Math.ceil(total / limitNum);
 
         const data = alojamientos.map(a => this.toDTO(a));
