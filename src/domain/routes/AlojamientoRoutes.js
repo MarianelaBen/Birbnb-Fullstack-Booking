@@ -4,12 +4,21 @@ import express from 'express'
 export default function alojamientoRoutes(getController){
     const router = express.Router()
 
-    router.get("/alojamientos", (req, res) => {
-        getController(AlojamientoController).findAll(req, res)
+    router.get("/alojamientos", async (req, res, next) => {
+        try{
+            getController(AlojamientoController).findAll(req, res)
+        }catch(error){
+            next(error)
+        }
+
     });
 
-    router.get("/alojamientos/:id", (req, res) =>{
-        getController(AlojamientoController).findById(req, res)
+    router.get("/alojamientos/:id", async (req, res, next) =>{
+        try{
+            getController(AlojamientoController).findById(req, res)
+        }catch(error){
+            next(error)
+        }
     });
 
     return router
