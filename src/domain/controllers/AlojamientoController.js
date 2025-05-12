@@ -4,15 +4,15 @@ export class AlojamientoController{
         this.alojamientoService = alojamietoService;
     }
     //TODO: RESOLVER DUDAS CON LOS FILTROS UBICACIÓN Y CARACTERISTICAS ESPECIALES.
-    findAll = (req, res) => {
+    async findAll(req, res){
         const {ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page = 1, limit = 10} = req.query;
-        const alojamientosPaginados = this.alojamientoService.findAll({ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page, limit})
+        const alojamientosPaginados = await this.alojamientoService.findAll({ubicacion, precioMinimo, precioMaximo, cantHuespedesPermitidos, caracteristicasEspeciales, page, limit})
         res.json(alojamientosPaginados);
     };
         
-    findById = (req, res) => {
+    async findById(req, res){
         const id = Number(req.params.id);
-        const alojamiento = this.alojamientoService.findById(id);
+        const alojamiento = await this.alojamientoService.findById(id);
         if(!alojamiento){
             return res.status(404).json({ error : "Alojamiento no encontrado."});
         }
