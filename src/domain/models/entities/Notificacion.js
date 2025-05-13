@@ -1,4 +1,6 @@
 export class Notificacion {
+    #id;
+
     constructor(mensaje, usuario, reservaAsociada) {
         this.mensaje = mensaje;
         this.usuario = usuario;
