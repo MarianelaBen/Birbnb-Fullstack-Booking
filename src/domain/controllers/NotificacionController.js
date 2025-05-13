@@ -3,4 +3,34 @@ export class NotificacionController{
     constructor(notificacionService){
         this.notificacionService = notificacionService;
     }
+
+    // TODO CREAR NOTIFICACION (al crearse una reserva, se debe crear una notificacion)
+
+    findAll = (req, res) => {
+        const {leidas, sinLeer, page = 1, limit = 10} = req.query;
+        const notificacionesPaginadas = this.notificacionService.findAll({leidas, sinLeer, page, limit});
+        res.json(notificacionesPaginadas);
+    }
+
+    findById(req, res) {
+        const id = Number(req.params.id);
+        const notificacion = this.notificacionService.findById(id);
+        if (!producto) {
+            return res.status(404).json({ error: Notificacion });
+        }
+        res.json(producto);
+    }
+
+    update = (req, res) =>{
+        const id = Number(req.params.id);
+
+        const actualizado = this.notificacionService.update(id)
+
+              
+        if (actualizado.error === "not-found") {
+            return res.status(404).json({ error: "Notificacion no encontrado" });
+        }
+
+        res.json(actualizado);
+    }
 }
