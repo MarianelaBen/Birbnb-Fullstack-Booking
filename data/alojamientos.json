@@ -5,7 +5,7 @@
     "nombre": "Depto. céntrico con Wi-Fi",
     "descripcion": "Luminoso departamento en el centro, a 2 cuadras de la peatonal.",
     "precioPorNoche": 75,
-    "moneda": "USD",
+    "moneda": "PESO_ARG",
     "horarioCheckIn": "14:00",
     "horarioCheckOut": "11:00",
     "direccion": {
@@ -15,7 +15,7 @@
       "coordenadas": { "lat": -34.6037, "lng": -58.3816 }
     },
     "cantHuespedesMax": 2,
-    "caracteristicas": ["Wi-Fi", "TV", "Calefacción"],
+    "caracteristicas": ["WIFI", "PISCINA", "ESTACIONAMIENTO"],
     "fotos": [
       "https://example.com/foto1.jpg",
       "https://example.com/foto2.jpg"
@@ -27,7 +27,7 @@
     "nombre": "Casa con piscina y mascotas",
     "descripcion": "Chalet con jardín y pileta, ideal para familias con chicos y mascotas.",
     "precioPorNoche": 150,
-    "moneda": "USD",
+    "moneda": "DOLAR_USA",
     "horarioCheckIn": "15:00",
     "horarioCheckOut": "10:00",
     "direccion": {
@@ -37,7 +37,7 @@
       "coordenadas": { "lat": -38.0055, "lng": -57.5426 }
     },
     "cantHuespedesMax": 6,
-    "caracteristicas": ["Wi-Fi", "Piscina", "Permiten mascotas", "Estacionamiento"],
+    "caracteristicas": ["WIFI", "PISCINA", "MASCOTAS_PERMITIDAS"],
     "fotos": [
       "https://example.com/casa1.jpg",
       "https://example.com/casa2.jpg"
