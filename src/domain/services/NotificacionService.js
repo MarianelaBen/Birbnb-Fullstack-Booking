@@ -6,11 +6,11 @@ export class NotificacionService{
         this.notificacionRepository = notificacionRepository;
     }
 
-    findAll({leidas = null, sinLeer = null, page = 1, limit = 10}){
+    async findAll({leidas = null, sinLeer = null, page = 1, limit = 10}){
         const pageNum = Math.max(Number(page), 1);
         const limitNum = Math.min(Math.max(Number(limit), 1), 100);
 
-        let notificaciones = this.notificacionRepository.findByPage(pageNum, limitNum);
+        let notificaciones = await this.notificacionRepository.findByPage(pageNum, limitNum);
 
         if(leidas){
             notificaciones = notificaciones.filter(n => n.leida);
@@ -20,7 +20,7 @@ export class NotificacionService{
             notificaciones = notificaciones.filter(n => !n.leida);
         }
 
-        const total = this.notificacionRepository.countAll();
+        const total = await this.notificacionRepository.countAll();
         const total_pages = Math.ceil(total / limitNum);
   
         const data = notificaciones.map(n => this.toDTO(n));  
@@ -33,13 +33,13 @@ export class NotificacionService{
         };
     }
 
-    findById(id){
-        const notificacion = this.notificacionRepository.findById(id);
+    async findById(id){
+        const notificacion = await this.notificacionRepository.findById(id);
         return notificacion ? this.toDTO(notificacion) : null;
     }
 
-    update(id){
-        const notificacion = this.notificacionRepository.findById(id);
+    async update(id){
+        const notificacion = await this.notificacionRepository.findById(id);
 
         if(!notificacion) return {error: "not-found"};
 
@@ -47,7 +47,7 @@ export class NotificacionService{
         
         notificacion.marcarComoLeida();
         
-        const actualizado = this.notificacionRepository.update(notificacion);
+        const actualizado = await this.notificacionRepository.update(notificacion);
         return this.toDTO(actualizado);
 
     }
