@@ -22,7 +22,7 @@ export default function notificacionRoutes(getController){
 
     }
     );
-    router.put("/notificaciones/:id", async (req, res, next) => {
+    router.patch("/notificaciones/:id", async (req, res, next) => {
         try{
             await getController(NotificacionController).update(req, res);
         }catch(error){

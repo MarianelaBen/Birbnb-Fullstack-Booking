@@ -33,12 +33,12 @@ export class NotificacionRepository{
     }
 
     async update(notificacion){
-        const notificaciones = this.findAll();
+        const notificaciones = await this.findAll();
         const index = notificaciones.findIndex(n => n.id === notificacion.id);
         if(index === -1) return null;
         notificaciones[index] = notificacion;
         const dataObjects = mapToDataObjects(notificaciones);
-        await fs.writeFile(NotificacionRepository.productsPath, JSON.stringify(dataObjects))
+        await fs.writeFile(NotificacionRepository.notificacionesPath, JSON.stringify(dataObjects))
         return notificacion;
     }
 
@@ -54,19 +54,27 @@ function mapToNotificaciones(dataObjects) {
 }
 
 function mapToNotificacion(dataObject) {
-  const { mensaje, usuario, reservaAsociada } = dataObject
+  const { mensaje, usuario, reservaAsociada, leida, fechaLeida, fechaAlta } = dataObject
   const notificacion = new Notificacion(mensaje, usuario, reservaAsociada)
+
   notificacion.id = dataObject.id
+  notificacion.leida = leida || false
+  notificacion.fechaLeida = fechaLeida ? new Date(fechaLeida) : null
+  notificacion.fechaAlta = fechaAlta ? new Date(fechaAlta) : new Date()
+
   return notificacion
 }
 
 function mapToDataObject(notificacion) {
-  const { mensaje, usuario, reservaAsociada } = notificacion
+  //const { mensaje, usuario, reservaAsociada } = notificacion
   return {
     id: notificacion.id,
-    mensaje,
-    usuario,
-    reservaAsociada
+    mensaje: notificacion.mensaje,
+    usuario: notificacion.usuario,
+    reservaAsociada: notificacion.reservaAsociada,
+    fechaAlta: notificacion.fechaAlta.toISOString(),
+    leida: notificacion.leida,
+    fechaLeida: notificacion.fechaLeida ? notificacion.fechaLeida.toISOString() : null
   }
 }
 
