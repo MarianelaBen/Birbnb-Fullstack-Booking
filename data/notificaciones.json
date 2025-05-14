@@ -26,7 +26,7 @@
     "id": 2,
     "mensaje": "Recordatorio: check-in mañana a las 14:00",
     "usuario": {
-      "id": 1,
+      "id": 3,
       "nombre": "María Gómez",
       "email": "maria@example.com",
       "tipo": "HUESPED"

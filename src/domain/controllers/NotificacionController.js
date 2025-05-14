@@ -7,18 +7,32 @@ export class NotificacionController{
     // TODO CREAR NOTIFICACION (al crearse una reserva, se debe crear una notificacion)
 
     async findAll(req, res) {
-        const {leidas, sinLeer, page = 1, limit = 10} = req.query;
-        const notificacionesPaginadas = await this.notificacionService.findAll({leidas, sinLeer, page, limit});
+        // 1) Parseo usuario
+        const usuarioId = req.query.usuario
+            ? Number(req.query.usuario)
+            : null;
+
+        // 2) Parseo leidas como boolean
+        let leidasParam = null;
+        if (req.query.leidas === 'true')  leidasParam = true;
+        if (req.query.leidas === 'false') leidasParam = false;
+
+        // 3) Page & limit
+        const page  = req.query.page  ?? 1;
+        const limit = req.query.limit ?? 10;
+
+        const notificacionesPaginadas = await this.notificacionService.findAll({usuarioId, leidas: leidasParam, page, limit});
+
         res.json(notificacionesPaginadas);
     }
 
     async findById(req, res) {
         const id = Number(req.params.id);
         const notificacion = await this.notificacionService.findById(id);
-        if (!producto) {
+        if (!notificacion) {
             return res.status(404).json({ error: "Notificacion no encontrada" });
         }
-        res.json(producto);
+        res.json(notificacion);
     }
 
     async update (req, res) {
