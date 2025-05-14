@@ -29,7 +29,7 @@ export class Server {
 
   configureRoutes() {
     this.#routes.forEach(r => {
-      r(this.app, this.getController.bind(this))
+      this.app.use(r(this.getController.bind(this)))
     })
   }
 

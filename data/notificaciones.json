@@ -1,0 +1,71 @@
+[
+  {
+    "id": 1,
+    "mensaje": "Tu reserva #101 ha sido confirmada",
+    "usuario": {
+      "id": 1,
+      "nombre": "María Gómez",
+      "email": "maria@example.com",
+      "tipo": "HUESPED"
+    },
+    "reservaAsociada": {
+      "id": 101,
+      "estado": "CONFIRMADA",
+      "fechaAlta": "2025-05-10T09:00:00.000Z",
+      "precioPorNoche": 75,
+      "rangoFechas": {
+        "desde": "2025-06-01T14:00:00.000Z",
+        "hasta": "2025-06-05T11:00:00.000Z"
+      }
+    },
+    "fechaAlta": "2025-05-10T09:00:00.000Z",
+    "leida": false,
+    "fechaLeida": null
+  },
+  {
+    "id": 2,
+    "mensaje": "Recordatorio: check-in mañana a las 14:00",
+    "usuario": {
+      "id": 1,
+      "nombre": "María Gómez",
+      "email": "maria@example.com",
+      "tipo": "HUESPED"
+    },
+    "reservaAsociada": {
+      "id": 101,
+      "estado": "CONFIRMADA",
+      "fechaAlta": "2025-05-10T09:00:00.000Z",
+      "precioPorNoche": 75,
+      "rangoFechas": {
+        "desde": "2025-06-01T14:00:00.000Z",
+        "hasta": "2025-06-05T11:00:00.000Z"
+      }
+    },
+    "fechaAlta": "2025-05-11T18:30:00.000Z",
+    "leida": false,
+    "fechaLeida": null
+  },
+  {
+    "id": 3,
+    "mensaje": "Tu reserva #102 fue cancelada por el anfitrión",
+    "usuario": {
+      "id": 2,
+      "nombre": "Juan Pérez",
+      "email": "juan@example.com",
+      "tipo": "HUESPED"
+    },
+    "reservaAsociada": {
+      "id": 102,
+      "estado": "CANCELADA",
+      "fechaAlta": "2025-05-09T12:15:00.000Z",
+      "precioPorNoche": 150,
+      "rangoFechas": {
+        "desde": "2025-06-10T15:00:00.000Z",
+        "hasta": "2025-06-12T10:00:00.000Z"
+      }
+    },
+    "fechaAlta": "2025-05-09T12:15:00.000Z",
+    "leida": true,
+    "fechaLeida": "2025-05-09T13:00:00.000Z"
+  }
+]

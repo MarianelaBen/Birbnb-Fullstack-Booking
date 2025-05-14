@@ -16,7 +16,7 @@ export class NotificacionController{
         const id = Number(req.params.id);
         const notificacion = await this.notificacionService.findById(id);
         if (!producto) {
-            return res.status(404).json({ error: Notificacion });
+            return res.status(404).json({ error: "Notificacion no encontrada" });
         }
         res.json(producto);
     }
@@ -28,7 +28,7 @@ export class NotificacionController{
 
               
         if (actualizado.error === "not-found") {
-            return res.status(404).json({ error: "Notificacion no encontrado" });
+            return res.status(404).json({ error: "Notificacion no encontrada" });
         }
 
         res.json(actualizado);
