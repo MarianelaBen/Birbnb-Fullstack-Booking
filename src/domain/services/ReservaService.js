@@ -1,4 +1,6 @@
 import { EstadoReserva } from "../enums/EstadoReserva.js";
+import { AlojamientoNotAvailableError } from "../exceptions/alojamientoNotAvailable.js";
+import { ReservaNotFoundError } from "../exceptions/reservaNotFound.js";
 import { Reserva } from "../models/entities/Reserva.js";
 
 export class ReservaService {
@@ -15,7 +17,7 @@ export class ReservaService {
 
     async create(huesped, alojamiento, rangoFechas) {
         const disponible = alojamiento.estasDisponibleEn(rangoFechas);
-        if (!disponible) return false;
+        if (!disponible) {throw new AlojamientoNotAvailableError(alojamiento) }; //error se arroja aca porque se relaciona con nuestra logica de negocio
 
         const nuevaReserva = new Reserva(huesped, alojamiento, rangoFechas);
         nuevaReserva.actualizarEstado("CONFIRMADA");
@@ -83,9 +85,7 @@ export class ReservaService {
 
     async update(id, nuevasFechas){
         const reserva = await this.reservaRepository.findById(id);
-        if (!reserva){
-            return { error: "not-found" };
-        }
+        if (!reserva){ throw new ReservaNotFoundError(id) };
 
         if (reserva.estado === EstadoReserva.CANCELADA){
             return false;
@@ -94,9 +94,7 @@ export class ReservaService {
         const alojamiento = reserva.alojamiento;
         const disponible = alojamiento.reservas.every(r => r.id === reserva.id || r.reservaValida(nuevasFechas));
         //                       esto da true e ignora la reserva con mismo id  ||   aca despues se fija las demas (las que el id no es igual)
-        if(!disponible) {
-            return false;
-        }
+        if(!disponible) { throw new AlojamientoNotAvailableError(alojamiento)  };
         
         reserva.rangoFechas = nuevasFechas;
         await this.reservaRepository.update(reserva);
