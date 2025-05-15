@@ -1,5 +1,6 @@
 import express from 'express';
 import { ReservaController } from '../controllers/ReservaController.js';
+import { reservasErrorHandler } from '../middlewares/reservasMiddleware.js';
 
 /**
  * Rutas para manejo de reservas.
@@ -35,7 +36,7 @@ export default function reservaRoutes(getController) {
     try {
       await getController(ReservaController).create(req, res);
     } catch (err) {
-      next(err);
+      next(err); 
     }
   });
 
@@ -57,5 +58,10 @@ export default function reservaRoutes(getController) {
     }
   });
 
+  router.use(reservasErrorHandler)  //va a funcionar como el next para todas las rutas definidas arriba
+
   return router;
 }
+
+
+//Flujo: llega la request a nuestra ruta, entra al try y si sale mal se atrapa al error y se manda al next (midelware excepciones), en donde siempre se manda una respuesta, sea generica o definida por nosotros
