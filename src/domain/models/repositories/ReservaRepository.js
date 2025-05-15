@@ -3,6 +3,7 @@ import fs from "node:fs/promises" //este modulo trabaja con callbacks, al agrega
 import { Reserva }       from "../entities/Reserva.js";
 import { Alojamiento }   from "../entities/Alojamiento.js";
 import { RangoFechas }    from "../entities/RangoFechas.js";
+import { ReservaNotFoundError } from "../../exceptions/reservaNotFound.js";
 export class ReservaRepository {
 
     static reservasPath = path.join("data", "reservas.json"); //eliminé el constructor porque como ahora vamos a trabajar con archivos, no necesitamos el array.
@@ -17,6 +18,7 @@ export class ReservaRepository {
     async findById(id) {
         const reservas = await this.findAll()
         const reserva = reservas.find(r => r.id === id)
+        if(!reserva) { throw new ReservaNotFoundError(id) } 
         return reserva
     }
 
@@ -35,7 +37,7 @@ export class ReservaRepository {
         return reserva;
     }
 
-    async deleteById(id) {
+    async deleteById(id) { //ESTE METODO YA NO SIRVE
         // yo acá haría una baja lógica, no eliminaría directamente en el repsoitorio.
         // Le pondría una fecha de finalización o un flag que indique que la reserva está cancelada
         const index = this.reservas.findIndex(r => r.id === id);
