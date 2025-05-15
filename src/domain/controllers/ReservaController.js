@@ -19,9 +19,7 @@ export class ReservaController {
     async findById (req, res) {
         const id = Number(req.params.id);
         const reserva = await this.reservaService.findById(id);
-        if (!reserva) {
-            return res.status(404).json({ error: "Reserva no encontrada" });
-        }
+        //se borra el if para manejarlo a nivel de middleware 
         res.json(reserva);
     };
 
@@ -50,7 +48,7 @@ export class ReservaController {
         );
 
         // 3) Ahora llamo al service con instancias correctas
-        const nuevaReserva = await this.reservaService.create(huesped, alojamiento, rangoFechas);
+        const nuevaReserva = await this.reservaService.create(huesped, alojamiento, rangoFechas); // esto no deberia ir despues de las validaciones?
 
         if ( !huesped ||  !alojamiento ||  !rangoFechas ) {
             return res.status(400).json({ error: "Datos inválidos" });
@@ -64,15 +62,13 @@ export class ReservaController {
             return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
         }
         
-        if (!nuevaReserva){
-            return res.status(400).json({ error: "El Alojamiento no está disponible"})
-        }
+        //se borra el if para manejarlo a nivel de middleware 
 
         res.status(200).json({ data: nuevaReserva }); //si salio todo bien
 
     }
 
-    async delete(req, res) {
+    async delete(req, res) { //agregar middlewares
         const id = Number(req.params.id);
         const eliminado = await this.reservaService.delete(id);
         if (eliminado === 'reserva_inexistente')
@@ -95,10 +91,6 @@ export class ReservaController {
         }
         
         const modificacion = await this.reservaService.update(id,rangoFechas);
-        
-        if (modificacion === null) {
-            return res.status(404).json({ error: "Reserva no encontrada" });
-        }
         
         if (modificacion === false) {
             return res.status(400).json({ error: "No se puede modificar la reserva" });
