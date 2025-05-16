@@ -56,7 +56,7 @@ export class Alojamiento {
     return this.precioPorNoche
   }
 
-  agregarReserva(rangoFechas, cantidadHuespedes, huespedReservador) {
+  /*agregarReserva(rangoFechas, cantidadHuespedes, huespedReservador) {
     
     if (huespedReservador.tipo !== TipoUsuario.HUESPED) {
       throw new Error("Solo los huéspedes pueden hacer reservas");
@@ -78,7 +78,7 @@ export class Alojamiento {
 
     this.reservas.push(reserva);
     return reserva;
-  }
+  }*/
 
 }
 
