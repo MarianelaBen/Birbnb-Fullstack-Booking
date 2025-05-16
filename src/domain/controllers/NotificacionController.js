@@ -27,7 +27,7 @@ export class NotificacionController {
 
       //si no hay datos, lanzo Not Found
       if (Array.isArray(notificacionesPaginadas.data) && notificacionesPaginadas.data.length === 0) {
-        throw new AlojamientoNotFoundException();
+        throw new NotificacionNotFoundError();
       }
 
         res.json(notificacionesPaginadas);
