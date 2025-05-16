@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "anfitrion": "Juan Pérez",
+    "nombre": "Depto. céntrico con Wi-Fi",
+    "descripcion": "Luminoso departamento en el centro, a 2 cuadras de la peatonal.",
+    "precioPorNoche": 75,
+    "moneda": "PESO_ARG",
+    "horarioCheckIn": "14:00",
+    "horarioCheckOut": "11:00",
+    "direccion": {
+      "calle": "Av. Corrientes 1234",
+      "ciudad": "Buenos Aires",
+      "pais": "Argentina",
+      "coordenadas": { "lat": -34.6037, "lng": -58.3816 }
+    },
+    "cantHuespedesMax": 2,
+    "caracteristicas": ["WIFI", "PISCINA", "ESTACIONAMIENTO"],
+    "fotos": [
+      "https://example.com/foto1.jpg",
+      "https://example.com/foto2.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "anfitrion": "María Gómez",
+    "nombre": "Casa con piscina y mascotas",
+    "descripcion": "Chalet con jardín y pileta, ideal para familias con chicos y mascotas.",
+    "precioPorNoche": 150,
+    "moneda": "DOLAR_USA",
+    "horarioCheckIn": "15:00",
+    "horarioCheckOut": "10:00",
+    "direccion": {
+      "calle": "Calle Falsa 742",
+      "ciudad": "Mar del Plata",
+      "pais": "Argentina",
+      "coordenadas": { "lat": -38.0055, "lng": -57.5426 }
+    },
+    "cantHuespedesMax": 6,
+    "caracteristicas": ["WIFI", "PISCINA", "MASCOTAS_PERMITIDAS"],
+    "fotos": [
+      "https://example.com/casa1.jpg",
+      "https://example.com/casa2.jpg"
+    ]
+  }
+]

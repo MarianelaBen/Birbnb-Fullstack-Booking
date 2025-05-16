@@ -3,6 +3,7 @@ import { Reserva } from "./Reserva.js";
 import { TipoUsuario } from "../../enums/TipoUsuario.js";
 
 export class Alojamiento {
+  #id;
   constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax,caracteristicas,fotos) 
   {
     this.anfitrion = anfitrion;
@@ -19,6 +20,12 @@ export class Alojamiento {
     this.reservas = [];
   }
 
+    get id() {
+        return this.#id;
+    }
+    set id(value) {
+        this.#id = value;
+    }
   estasDisponibleEn(rangoDeFechas) {
     return this.reservas.every(
       (reserva) => (reserva.reservaValida(rangoDeFechas))

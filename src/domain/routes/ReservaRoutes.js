@@ -13,6 +13,7 @@ import { reservasErrorHandler } from '../middlewares/reservasMiddleware.js';
 export default function reservaRoutes(getController) {
   const router = express.Router();
 
+
   // Listado de reservas, opcionalmente filtrado por ?user=<userId>
   router.get('/reservas', async (req, res, next) => {
     try {
