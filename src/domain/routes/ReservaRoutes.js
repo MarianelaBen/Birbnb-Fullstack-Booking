@@ -1,30 +1,67 @@
-import { ReservaController } from "../controllers/ReservaController.js";
+import express from 'express';
+import { ReservaController } from '../controllers/ReservaController.js';
+import { reservasErrorHandler } from '../middlewares/reservasMiddleware.js';
 
-export default function reservaRoutes(app, getController){
+/**
+ * Rutas para manejo de reservas.
+ *  - GET /reservas           -> listado paginado, opcional ?user=ID
+ *  - GET /reservas/:id       -> detalle por ID
+ *  - POST /reservas          -> crear reserva
+ *  - PUT /reservas/:id       -> actualizar reserva
+ *  - DELETE /reservas/:id    -> eliminar/cancelar reserva
+ */
+export default function reservaRoutes(getController) {
+  const router = express.Router();
 
-    const router = express.Router()
-    
-    router.get("/reservas/:user", (req, res) => {
-        getController(ReservaController).findAll(req, res)
+  // Listado de reservas, opcionalmente filtrado por ?user=<userId>
+  router.get('/reservas', async (req, res, next) => {
+    try {
+      await getController(ReservaController).findAll(req, res);
+    } catch (err) {
+      next(err);
+    }
+  });
 
-    });
+  // Detalle de una reserva por su ID
+  router.get('/reservas/:id', async (req, res, next) => {
+    try {
+      await getController(ReservaController).findById(req, res);
+    } catch (err) {
+      next(err);
+    }
+  });
 
-    router.get("/reservas/:id", (req, res) => {
-        getController(ReservaController).findById(req, res)
+  // Crear una nueva reserva
+  router.post('/reservas', async (req, res, next) => {
+    try {
+      await getController(ReservaController).create(req, res);
+    } catch (err) {
+      next(err); 
+    }
+  });
 
-    });
+  // Actualizar fechas de una reserva existente
+  router.put('/reservas/:id', async (req, res, next) => {
+    try {
+      await getController(ReservaController).update(req, res);
+    } catch (err) {
+      next(err);
+    }
+  });
 
-    router.post("/reservas", (req, res) => {
-        getController(ReservaController).create(req, res)
-    });
+  // Cancelar/eliminar una reserva
+  router.delete('/reservas/:id', async (req, res, next) => {
+    try {
+      await getController(ReservaController).delete(req, res);
+    } catch (err) {
+      next(err);
+    }
+  });
 
-    router.delete("/reservas/:id", (req, res) => {
-        getController(ReservaController).delete(req, res);r;ellortnoCte
-    });
+  router.use(reservasErrorHandler)  //va a funcionar como el next para todas las rutas definidas arriba
 
-    router.put("/reservas/:id", (req, res) => {
-        getController(ReservaController).update(req, res);
-    });
-    
-    return router
+  return router;
 }
+
+
+//Flujo: llega la request a nuestra ruta, entra al try y si sale mal se atrapa al error y se manda al next (midelware excepciones), en donde siempre se manda una respuesta, sea generica o definida por nosotros
