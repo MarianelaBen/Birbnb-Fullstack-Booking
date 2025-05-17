@@ -1,6 +1,7 @@
 import mongoose from 'mongoose'
 import { modelNames } from './constants'
 import { rangoFechasSchema } from './rangoFechasSchema'
+import { Reserva } from '../entities/Reserva'
 
 const reservaSchema = new mongoose.Schema({
     fechaAlta: {
@@ -35,3 +36,9 @@ const reservaSchema = new mongoose.Schema({
     },
     registroDeCambiosDeEstado: [cambioEstadoReservaSchema]
 })
+
+reservaSchema.loadClass(Reserva)
+
+export function getReservaModel(connection) {
+    return connection.model(modelNames.reserva, reservaSchema)
+}

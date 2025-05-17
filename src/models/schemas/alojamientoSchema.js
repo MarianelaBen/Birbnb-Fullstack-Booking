@@ -70,4 +70,6 @@ const alojamientoSchema = new mongoose.Schema({
 
 alojamientoSchema.loadClass(Alojamiento)
 
-export const alojamientoModel = mongoose.model(modelNames.alojamiento, alojamientoSchema)
+export function getAlojamientoModel(connection) {
+    return connection.model(modelNames.alojamiento, alojamientoSchema)
+}

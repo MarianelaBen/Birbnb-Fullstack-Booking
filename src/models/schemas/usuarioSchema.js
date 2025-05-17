@@ -29,4 +29,6 @@ const usuarioSchema = new mongoose.Schema({
 
 usuarioSchema.loadClass(Usuario)
 
-export const usuarioModel = mongoose.model(modelNames.usuario, usuarioSchema)
+export function getUsuarioModel(connection) {
+    return connection.model(modelNames.usuario, usuarioSchema)
+}
