@@ -1,7 +1,7 @@
 import { TipoUsuario } from "../enums/TipoUsuario.js";
-import { Usuario } from "../models/entities/Usuario.js";
-import { Alojamiento } from "../models/entities/Alojamiento.js";
-import { RangoFechas } from "../models/entities/RangoFechas.js";
+import { Usuario } from "../domain/entities/Usuario.js";
+import { Alojamiento } from "../domain/entities/Alojamiento.js";
+import { RangoFechas } from "../domain/entities/RangoFechas.js";
 
 
 export class ReservaController {
@@ -10,13 +10,13 @@ export class ReservaController {
         this.reservaService = reservaService;
     }
 
-    async findAll (req, res) {
-            const { user, page = 1, limit = 10 } = req.query;
-            const reservasPaginadas = await this.reservaService.findAll({user, page, limit});
-            res.json(reservasPaginadas);
+    async findAll(req, res) {
+        const { user, page = 1, limit = 10 } = req.query;
+        const reservasPaginadas = await this.reservaService.findAll({ user, page, limit });
+        res.json(reservasPaginadas);
     };
 
-    async findById (req, res) {
+    async findById(req, res) {
         const id = Number(req.params.id);
         const reserva = await this.reservaService.findById(id);
         //se borra el if para manejarlo a nivel de middleware 
@@ -50,18 +50,18 @@ export class ReservaController {
         // 3) Ahora llamo al service con instancias correctas
         const nuevaReserva = await this.reservaService.create(huesped, alojamiento, rangoFechas); // esto no deberia ir despues de las validaciones?
 
-        if ( !huesped ||  !alojamiento ||  !rangoFechas ) {
+        if (!huesped || !alojamiento || !rangoFechas) {
             return res.status(400).json({ error: "Datos inválidos" });
         }
 
-        if ( huesped.tipo !== TipoUsuario.HUESPED){
-            return res.status(403).json({ error: "Solo los huespedes pueden reservar un alojamiento"})
+        if (huesped.tipo !== TipoUsuario.HUESPED) {
+            return res.status(403).json({ error: "Solo los huespedes pueden reservar un alojamiento" })
         }
 
-        if ( !rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)){
+        if (!rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)) {
             return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
         }
-        
+
         //se borra el if para manejarlo a nivel de middleware 
 
         res.status(200).json({ data: nuevaReserva }); //si salio todo bien
@@ -81,17 +81,17 @@ export class ReservaController {
     async update(req, res) {
         const id = Number(req.params.id);
         const { rangoFechas } = req.body;
-        
-        if ( !rangoFechas ) {
+
+        if (!rangoFechas) {
             return res.status(400).json({ error: "Datos inválidos" });
         }
 
-        if ( !rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)){
+        if (!rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)) {
             return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
         }
-        
-        const modificacion = await this.reservaService.update(id,rangoFechas);
-        
+
+        const modificacion = await this.reservaService.update(id, rangoFechas);
+
         if (modificacion === false) {
             return res.status(400).json({ error: "No se puede modificar la reserva" });
         }

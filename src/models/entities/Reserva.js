@@ -1,4 +1,4 @@
-import { EstadoReserva } from "../../enums/EstadoReserva.js";
+import { EstadoReserva } from "../enums/EstadoReserva.js";
 import { FactoryNotificacion } from "./FactoryNotificacion.js";
 
 export class Reserva {
@@ -37,12 +37,12 @@ export class Reserva {
         return this.#rangoFechas;
     }
 
-    get estado(){
+    get estado() {
         return this._estado;
     }
 
     set estado(nuevoEstado) {
-    this._estado = nuevoEstado; 
+        this._estado = nuevoEstado;
     }
 
     /*actualizarEstado(estadoReserva) {
