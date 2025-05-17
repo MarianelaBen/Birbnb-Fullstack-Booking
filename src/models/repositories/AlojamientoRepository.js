@@ -1,13 +1,15 @@
 import path from "node:path";
 import fs from "node:fs/promises";
-import { Alojamiento } from "../../domain/entities/Alojamiento.js";
+import { Alojamiento } from "../entities/Alojamiento.js";
+import { getAlojamientoModel } from "../schemas/alojamientoSchema.js";
+import { MongoDBClient } from "../../config/dbManager.js";
+
 export class AlojamientoRepository {
   static alojamientosPath = path.join("data", "alojamientos.json");
 
   async findAll() {
-    const data = await fs.readFile(AlojamientoRepository.alojamientosPath);
-    const dataObjects = JSON.parse(data);
-    const alojamientos = mapToAlojamientos(dataObjects);
+    const readConnection = MongoDBClient.getReadConnection()
+    const alojamientos = await getAlojamientoModel(readConnection).find()
     return alojamientos;
   }
 

@@ -1,8 +1,8 @@
 import path from "node:path"
 import fs from "node:fs/promises" //este modulo trabaja con callbacks, al agregarle /promises trabaja con promesas
-import { Reserva } from "../../domain/entities/Reserva.js";
-import { Alojamiento } from "../../domain/entities/Alojamiento.js";
-import { RangoFechas } from "../../domain/entities/RangoFechas.js";
+import { Reserva } from "../entities/Reserva.js";
+import { Alojamiento } from "../entities/Alojamiento.js";
+import { RangoFechas } from "../entities/RangoFechas.js";
 import { ReservaNotFoundError } from "../../exceptions/reservaNotFound.js";
 export class ReservaRepository {
 

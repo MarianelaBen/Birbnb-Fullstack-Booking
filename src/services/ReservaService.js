@@ -1,7 +1,6 @@
-import { EstadoReserva } from "../domain/enums/EstadoReserva.js";
 import { AlojamientoNotAvailableError } from "../exceptions/alojamientoNotAvailable.js";
-import { ReservaNotFoundError } from "../exceptions/reservaNotFound.js";
-import { Reserva } from "../domain/entities/Reserva.js";
+import { Reserva } from "../models/entities/Reserva.js";
+import { EstadoReserva } from "../models/enums/EstadoReserva.js";
 
 export class ReservaService {
 
