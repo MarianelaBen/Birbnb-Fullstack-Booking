@@ -2,8 +2,7 @@ import express from "express"
 import { Server } from "./server.js";
 
 import dotenv from "dotenv";
-dotenv.config(); 
-import { z } from "zod"
+dotenv.config();
 import routes from "./src/domain/routes/routes.js"
 
 import { AlojamientoRepository } from "./src/domain/models/repositories/AlojamientoRepository.js";
@@ -17,9 +16,12 @@ import { NotificacionController } from "./src/domain/controllers/NotificacionCon
 import { ReservaRepository } from "./src/domain/models/repositories/ReservaRepository.js";
 import { ReservaService } from "./src/domain/services/ReservaService.js";
 import { ReservaController } from "./src/domain/controllers/ReservaController.js";
+import { MongoDBClient } from "./src/config/dbManager.js";
 
 const app = express()
-const port = process.env.PORT || 3000
+const port = Number.isNaN(Number(process.env.PORT)) ? 3000 : process.env.PORT
+
+await MongoDBClient.connect()
 
 const server = new Server(app, port);
 
@@ -62,7 +64,7 @@ server.launch();
 
 app.listen(port, () => {
     console.log("El servidor arrancó correctamente en el puerto " + port)
-})*/ 
+})*/
 
 
 
