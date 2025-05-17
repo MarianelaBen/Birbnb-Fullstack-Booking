@@ -20,7 +20,7 @@ export class ReservaService {
         if (!disponible) { throw new AlojamientoNotAvailableError(alojamiento) }; //error se arroja aca porque se relaciona con nuestra logica de negocio
 
         const nuevaReserva = new Reserva(huesped, alojamiento, rangoFechas);
-        nuevaReserva.actualizarEstado("CONFIRMADA");
+        nuevaReserva.actualizarEstado(EstadoReserva.CONFIRMADA);
 
         alojamiento.reservas.push(nuevaReserva);
 
