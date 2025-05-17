@@ -2,11 +2,14 @@ import mongoose from "mongoose"
 import { Moneda } from "../enums/Moneda"
 import { Alojamiento } from "../entities/Alojamiento"
 import { Caracteristica } from "../enums/Caracteristica"
+import { modelNames } from "./constants"
+import { direccionSchema } from "./direccionSchema"
+import { fotoSchema } from "./fotoSchema"
 
 const alojamientoSchema = new mongoose.Schema({
     anfitrion: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Usuario',
+        ref: modelNames.usuario,
         required: true
     },
     nombre: {
@@ -60,27 +63,11 @@ const alojamientoSchema = new mongoose.Schema({
         required: true,
         enum: Object.values(Caracteristica)
     }],
-    direccion: {
-        calle: { type: String, required: true },
-        altura: { type: String, required: true },
-        ciudad: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: 'Ciudad',
-            required: true
-        },
-        lat: { type: Number, required: true },
-        long: { type: Number, required: true }
-    },
-    fotos: [{
-        path: {
-            type: String,
-            required: true
-        },
-        descripcion: { type: String }
-    }]
+    direccion: direccionSchema,
+    fotos: [fotoSchema]
     // reservas
-})
+}, { timestamps: true })
 
 alojamientoSchema.loadClass(Alojamiento)
 
-export const alojamientoModel = mongoose.model('Alojamiento', alojamientoSchema)
+export const alojamientoModel = mongoose.model(modelNames.alojamiento, alojamientoSchema)
