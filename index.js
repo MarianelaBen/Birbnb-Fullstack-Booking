@@ -3,19 +3,19 @@ import { Server } from "./server.js";
 
 import dotenv from "dotenv";
 dotenv.config();
-import routes from "./src/domain/routes/routes.js"
+import routes from "./src/routes/routes.js"
 
-import { AlojamientoRepository } from "./src/domain/models/repositories/AlojamientoRepository.js";
-import { AlojamientoService } from "./src/domain/services/AlojamientoService.js";
-import { AlojamientoController } from "./src/domain/controllers/AlojamientoController.js";
+import { AlojamientoRepository } from "./src/models/repositories/AlojamientoRepository.js";
+import { AlojamientoService } from "./src/services/AlojamientoService.js";
+import { AlojamientoController } from "./src/controllers/AlojamientoController.js";
 
-import { NotificacionRepository } from "./src/domain/models/repositories/NotificacionRepository.js";
-import { NotificacionService } from "./src/domain/services/NotificacionService.js";
-import { NotificacionController } from "./src/domain/controllers/NotificacionController.js";
+import { NotificacionRepository } from "./src/models/repositories/NotificacionRepository.js";
+import { NotificacionService } from "./src/services/NotificacionService.js";
+import { NotificacionController } from "./src/controllers/NotificacionController.js";
 
-import { ReservaRepository } from "./src/domain/models/repositories/ReservaRepository.js";
-import { ReservaService } from "./src/domain/services/ReservaService.js";
-import { ReservaController } from "./src/domain/controllers/ReservaController.js";
+import { ReservaRepository } from "./src/models/repositories/ReservaRepository.js";
+import { ReservaService } from "./src/services/ReservaService.js";
+import { ReservaController } from "./src/controllers/ReservaController.js";
 import { MongoDBClient } from "./src/config/dbManager.js";
 
 const app = express()

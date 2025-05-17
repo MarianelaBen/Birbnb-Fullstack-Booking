@@ -1,6 +1,6 @@
 import path from "node:path";
 import fs from "node:fs/promises";
-import { Alojamiento } from "../entities/Alojamiento.js";
+import { Alojamiento } from "../../domain/entities/Alojamiento.js";
 export class AlojamientoRepository {
   static alojamientosPath = path.join("data", "alojamientos.json");
 
