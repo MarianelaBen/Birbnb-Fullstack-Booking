@@ -1,6 +1,6 @@
-import { EstadoReserva } from "../../domain/enums/EstadoReserva.js";
+import { EstadoReserva } from "../enums/EstadoReserva.js";
 import { Reserva } from "./Reserva.js";
-import { TipoUsuario } from "../../domain/enums/TipoUsuario.js";
+import { TipoUsuario } from "../enums/TipoUsuario.js";
 
 export class Alojamiento {
   #id;
