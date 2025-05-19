@@ -74,7 +74,7 @@ alojamientoSchema.loadClass(Alojamiento)
 /**
  * Retorna el modelo de alojamiento según la conexión pasada como parámetro.
  * @param {import('mongoose').Connection} connection: Conexión a usar en el modelo. MongoDbClient.get<x>Connection();
- * @returns {import('mongoose').Model} modelo de mongose para ejecutar operaciones
+ * @returns {import('mongoose').Model<Alojamiento>} modelo de mongose para ejecutar operaciones
  */
 export function getAlojamientoModel(connection) {
     return connection.model('Alojamiento', alojamientoSchema)
