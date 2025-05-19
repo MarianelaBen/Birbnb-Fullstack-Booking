@@ -17,6 +17,9 @@ import { ReservaRepository } from "./src/models/repositories/ReservaRepository.j
 import { ReservaService } from "./src/services/ReservaService.js";
 import { ReservaController } from "./src/controllers/ReservaController.js";
 import { MongoDBClient } from "./src/config/dbManager.js";
+import { UsuarioController } from "./src/controllers/UsuarioController.js";
+import { UsuariosRepository } from "./src/models/repositories/UsuarioRepo.js";
+import { UsuarioService } from "./src/services/UsuarioService.js";
 
 const app = express()
 const port = Number.isNaN(Number(process.env.PORT)) ? 3000 : process.env.PORT
@@ -39,10 +42,15 @@ const reservaRepo = new ReservaRepository();
 const reservaService = new ReservaService(reservaRepo);
 const reservaController = new ReservaController(reservaService);
 
+const usuarioRepo = new UsuariosRepository()
+const usuarioService = new UsuarioService(usuarioRepo)
+const usuarioController = new UsuarioController(usuarioService);
+
 // Registro del controlador en el servidor
 server.setController(AlojamientoController, alojamientoController);
 server.setController(NotificacionController, notificacionController);
 server.setController(ReservaController, reservaController);
+server.setController(UsuarioController, usuarioController);
 
 
 // Configuración de rutas y lanzamiento
