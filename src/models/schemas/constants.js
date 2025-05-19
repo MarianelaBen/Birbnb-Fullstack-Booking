@@ -3,5 +3,6 @@ export const modelNames = {
     alojamiento: 'Alojamiento',
     ciudad: 'Ciudad',
     pais: 'Pais',
-    notificacion: "Notificacion"
+    notificacion: "Notificacion",
+    reserva: "Reserva"
 }

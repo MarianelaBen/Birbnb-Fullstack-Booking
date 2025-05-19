@@ -1,26 +1,25 @@
 import path from "node:path";
-import fs from "node:fs/promises";
-import { Alojamiento } from "../../domain/entities/Alojamiento.js";
+import { Alojamiento } from "../entities/Alojamiento.js";
+import { getAlojamientoModel } from "../schemas/alojamientoSchema.js";
+import { MongoDBClient } from "../../config/dbManager.js";
+
 export class AlojamientoRepository {
   static alojamientosPath = path.join("data", "alojamientos.json");
 
   async findAll() {
-    const data = await fs.readFile(AlojamientoRepository.alojamientosPath);
-    const dataObjects = JSON.parse(data);
-    const alojamientos = mapToAlojamientos(dataObjects);
+    const readConnection = MongoDBClient.getReadConnection()
+    const alojamientos = await getAlojamientoModel(readConnection).find()
     return alojamientos;
   }
 
   async save(alojamiento) {
-    const alojamientos = await this.findAll();
-    alojamiento.id = alojamientos.length + 1;
-    alojamientos.push(alojamiento);
-    const dataObjects = mapToDataObjects(alojamientos);
-    await fs.writeFile(
-      AlojamientoRepository.alojamientosPath,
-      JSON.stringify(dataObjects)
-    );
-    return alojamiento;
+    const writeConnection = MongoDBClient.getWriteConnection()
+    if (alojamiento.id) {
+      // actualizacion
+    } else {
+      const model = getAlojamientoModel(writeConnection)
+      const _alojamiento = await new model(alojamiento).save()
+    }
   }
 
   async findByPage(pageNum, limitNum) {
@@ -35,9 +34,9 @@ export class AlojamientoRepository {
   }
 
   async findById(id) {
-    const alojamientos = await this.findAll();
-    const alojamiento = alojamientos.find((a) => a.id === id);
-    return alojamientos.find((a) => a.id === id);
+    const readConnection = MongoDBClient.getReadConnection()
+    const alojamientos = await getAlojamientoModel(readConnection).findById(id)
+    return alojamientos;
   }
 }
 

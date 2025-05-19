@@ -1,7 +1,7 @@
-import { TipoUsuario } from "../enums/TipoUsuario.js";
-import { Usuario } from "../domain/entities/Usuario.js";
-import { Alojamiento } from "../domain/entities/Alojamiento.js";
-import { RangoFechas } from "../domain/entities/RangoFechas.js";
+import { TipoUsuario } from "../models/enums/TipoUsuario.js";
+import { Usuario } from "../models/entities/Usuario.js";
+import { Alojamiento } from "../models/entities/Alojamiento.js";
+import { RangoFechas } from "../models/entities/RangoFechas.js";
 
 
 export class ReservaController {

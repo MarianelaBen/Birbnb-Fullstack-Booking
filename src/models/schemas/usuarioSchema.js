@@ -1,7 +1,7 @@
 import mongoose from "mongoose"
-import { modelNames } from "./constants"
-import { TipoUsuario } from "../enums/TipoUsuario"
-import { Usuario } from "../entities/Usuario"
+import { modelNames } from "./constants.js"
+import { TipoUsuario } from "../enums/TipoUsuario.js"
+import { Usuario } from "../entities/Usuario.js"
 
 const usuarioSchema = new mongoose.Schema({
     nombre: {
@@ -20,6 +20,10 @@ const usuarioSchema = new mongoose.Schema({
             message: (props) => `"${props.value}" no es una dirección de correo electronica válida`
         }
     },
+    contrasena: {
+        type: String,
+        required: true
+    },
     tipo: {
         type: String,
         required: true,
@@ -29,4 +33,11 @@ const usuarioSchema = new mongoose.Schema({
 
 usuarioSchema.loadClass(Usuario)
 
-export const usuarioModel = mongoose.model(modelNames.usuario, usuarioSchema)
+/**
+ * Retorna el modelo de alojamiento según la conexión pasada como parámetro.
+ * @param {import('mongoose').Connection} connection: Conexión a usar en el modelo. MongoDbClient.get<x>Connection();
+ * @returns {import('mongoose').Model<Usuario>} modelo de mongose para ejecutar operaciones
+ */
+export function getUsuarioModel(connection) {
+    return connection.model(modelNames.usuario, usuarioSchema)
+}

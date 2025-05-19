@@ -1,4 +1,3 @@
-import { Alojamiento } from "../domain/entities/Alojamiento.js";
 
 export class AlojamientoService {
   constructor(alojamientoRepository) {
