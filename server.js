@@ -1,3 +1,4 @@
+import cookieParser from "cookie-parser";
 import express from "express";
 
 export class Server {
@@ -9,6 +10,7 @@ export class Server {
     this.#app = app;
     this.port = port;
     this.#app.use(express.json());
+    this.#app.use(cookieParser());
   }
 
   get app() {
