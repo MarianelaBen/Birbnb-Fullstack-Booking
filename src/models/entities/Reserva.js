@@ -45,11 +45,11 @@ export class Reserva {
         this._estado = nuevoEstado;
     }
 
-    /*actualizarEstado(estadoReserva) {
+    actualizarEstado(estadoReserva) {
         this.estado = estadoReserva;
         this.registroDeCambiosDeEstado.push(estadoReserva);
         FactoryNotificacion.crearSegunReserva(this);
-    }*/
+    }
 
     reservaValida(nuevoRango) {
         return !(

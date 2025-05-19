@@ -35,7 +35,7 @@ export class AlojamientoRepository {
   }
 
   async findById(id) {
-    const alojamientos = await this.findAll();
+    const alojamientos = await this.findAll();      //estamos cargando todos los aloj. para buscar uno, por hay es mas facil this.repo.findById, delegarlo.
     const alojamiento = alojamientos.find((a) => a.id === id);
     return alojamientos.find((a) => a.id === id);
   }
