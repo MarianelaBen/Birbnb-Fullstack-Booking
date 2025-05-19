@@ -20,7 +20,7 @@ export class UsuarioService {
         if (!passIsCorrect) {
             throw new LoginUserException()
         }
-        const jwt = await this.generateJwt(user._id)
+        const jwt = await this.generateJwt(user)
         return { user: this.toDto(user), jwt }
     }
 
@@ -34,7 +34,7 @@ export class UsuarioService {
         const pass = bcrypt.hashSync(contrasena, salt)
 
         const newUser = await this.usersRepo.create(new Usuario(nombre, email, tipo, pass))
-        const jwt = await this.generateJwt(newUser._id)
+        const jwt = await this.generateJwt(newUser)
         return { user: this.toDto(newUser), jwt }
     }
 
@@ -59,9 +59,9 @@ export class UsuarioService {
         }
     }
 
-    generateJwt(id) {
+    generateJwt(user) {
         return new Promise((resolve, reject) => {
-            const payload = { id: id }
+            const payload = { id: user._id, tipo: user.tipo }
             sign(payload, process.env.JWT_SIGNATURE ?? 'development', {
                 expiresIn: "15d"
             }, (err, token) => {
