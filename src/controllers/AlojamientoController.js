@@ -6,6 +6,16 @@ export class AlojamientoController {
     this.alojamientoService = alojamietoService;
   }
 
+  async create(req, res, next) {
+    try {
+      const alojamiento = await this.alojamientoService.create({ ...req.body }, req.user.id)
+      res.send({ res: 'ok', data: alojamiento })
+
+    } catch (error) {
+      next(error)
+    }
+  }
+
   async findAll(req, res, next) {
     try {
       const {
@@ -42,10 +52,9 @@ export class AlojamientoController {
 
       //si no hay datos, lanzo Not Found
       if (Array.isArray(alojamientos.data) && alojamientos.data.length === 0) {
-        throw new AlojamientoNotFoundException();
+        res.status(204)
       }
-      
-      res.json(alojamientos);
+      res.json({ res: 'ok', data: alojamientos });
     } catch (error) {
       next(error);
     }

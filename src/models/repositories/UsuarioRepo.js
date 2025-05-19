@@ -33,7 +33,6 @@ export class UsuariosRepository {
   }
 
   async create(usuario) {
-    console.log(usuario)
     const connection = MongoDBClient.getWriteConnection()
     const model = getUsuarioModel(connection)
     return await new model(usuario).save()
