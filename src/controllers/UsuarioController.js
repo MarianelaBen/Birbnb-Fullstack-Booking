@@ -42,8 +42,8 @@ export class UsuarioController {
     }
 
     async getUser(req, res) {
-        if (req.userId != null) {
-            const user = await this.usuarioService.getUserById(req.userId)
+        if (req.user?.id != null) {
+            const user = await this.usuarioService.getUserById(req.user.id)
             if (user == null) {
                 throw new Error("usuario no encontrado")
             }

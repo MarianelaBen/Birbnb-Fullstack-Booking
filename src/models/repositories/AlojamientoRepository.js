@@ -19,13 +19,20 @@ export class AlojamientoRepository {
     } else {
       const model = getAlojamientoModel(writeConnection)
       const _alojamiento = await new model(alojamiento).save()
+      return _alojamiento
     }
   }
 
   async findByPage(pageNum, limitNum) {
-    const alojamientos = await this.findAll();
+    const readConnection = MongoDBClient.getReadConnection()
     const offset = (pageNum - 1) * limitNum;
-    return alojamientos.slice(offset, offset + limitNum);
+    const alojamientos = await getAlojamientoModel(readConnection)
+      .find()
+      .sort({ createdAt: 1 })
+      .skip(offset)
+      .limit(limitNum)
+      .exec();
+    return alojamientos
   }
 
   async countAll() {

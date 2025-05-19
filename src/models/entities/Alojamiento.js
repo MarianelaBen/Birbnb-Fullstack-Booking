@@ -1,7 +1,3 @@
-import { EstadoReserva } from "../enums/EstadoReserva.js";
-import { Reserva } from "./Reserva.js";
-import { TipoUsuario } from "../enums/TipoUsuario.js";
-
 export class Alojamiento {
   #id;
   constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas, fotos) {

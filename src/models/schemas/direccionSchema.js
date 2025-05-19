@@ -6,9 +6,8 @@ export const direccionSchema = new mongoose.Schema({
     altura: { type: String, required: true },
     ciudad: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: modelNames.ciudad,
-        required: true
+        ref: modelNames.ciudad
     },
-    lat: { type: Number, required: true },
-    long: { type: Number, required: true }
+    lat: { type: Number },
+    long: { type: Number }
 }, { _id: false })

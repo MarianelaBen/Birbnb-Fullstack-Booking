@@ -55,6 +55,7 @@ export class UsuarioService {
         return {
             nombre: user.nombre,
             email: user.email,
+            tipo: user.tipo,
             id: user._id
         }
     }
