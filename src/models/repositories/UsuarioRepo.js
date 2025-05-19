@@ -25,6 +25,13 @@ export class UsuariosRepository {
     return model
   }
 
+  async findById(id) {
+    const connection = MongoDBClient.getReadConnection()
+    const model = await getUsuarioModel(connection).findById(id)
+
+    return model
+  }
+
   async create(usuario) {
     console.log(usuario)
     const connection = MongoDBClient.getWriteConnection()

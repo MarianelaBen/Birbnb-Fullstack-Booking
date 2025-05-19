@@ -1,12 +1,27 @@
-import { sign } from "jsonwebtoken"
+import jwt from "jsonwebtoken"
 import bcrypt from 'bcrypt'
 import { Usuario } from "../models/entities/Usuario.js";
-import { AlreadyExistsUser } from "../exceptions/userExceptions.js";
+import { AlreadyExistsUser, LoginUserException, NotFoundUserException } from "../exceptions/userExceptions.js";
 import { TipoUsuario } from "../models/enums/TipoUsuario.js";
+
+const { sign } = jwt
 
 export class UsuarioService {
     constructor(usuarioRepository) {
         this.usersRepo = usuarioRepository;
+    }
+
+    async login(email, password) {
+        const user = await this.usersRepo.findByEmail(email)
+        if (user == null) {
+            throw new LoginUserException()
+        }
+        const passIsCorrect = bcrypt.compareSync(password, user.contrasena)
+        if (!passIsCorrect) {
+            throw new LoginUserException()
+        }
+        const jwt = await this.generateJwt(user._id)
+        return { user: this.toDto(user), jwt }
     }
 
     async create({ nombre, email, contrasena, tipo = TipoUsuario.HUESPED }) {
@@ -19,8 +34,16 @@ export class UsuarioService {
         const pass = bcrypt.hashSync(contrasena, salt)
 
         const newUser = await this.usersRepo.create(new Usuario(nombre, email, tipo, pass))
-        const jwt = await generateJwt(newUser._id)
+        const jwt = await this.generateJwt(newUser._id)
         return { user: this.toDto(newUser), jwt }
+    }
+
+    async getUserById(userId) {
+        const user = await this.usersRepo.findById(userId)
+        if (user == null) {
+            throw new NotFoundUserException()
+        }
+        return this.toDto(user)
     }
 
     /**
@@ -38,7 +61,7 @@ export class UsuarioService {
 
     generateJwt(id) {
         return new Promise((resolve, reject) => {
-            const payload = { uid: id }
+            const payload = { id: id }
             sign(payload, process.env.JWT_SIGNATURE ?? 'development', {
                 expiresIn: "15d"
             }, (err, token) => {
