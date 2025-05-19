@@ -1,0 +1,145 @@
+import {AlojamientoService} from "../../src/services/AlojamientoService.js";
+
+import {jest} from "@jest/globals"
+
+describe('AlojamientoService', () => {
+    let alojamientoService;
+    let alojamientoRepositoryMock;
+
+    beforeEach(() => {
+        // Mock del repositorio
+        alojamientoRepositoryMock = {
+            findByPage: jest.fn(),
+            countAll: jest.fn(),
+            findById: jest.fn(),
+        };
+
+        alojamientoService = new AlojamientoService(alojamientoRepositoryMock);
+    });
+
+    function createMockAlojamiento({
+                                       nombre = 'Casa 1',
+                                       ciudad = 'Buenos Aires',
+                                       pais = 'Argentina',
+                                       precio = 100,
+                                       cantHuespedes = 4,
+                                       caracteristicas = ['wifi', 'pileta'],
+                                   } = {}) {
+        return {
+            nombre,
+            precioPorNoche: precio,
+            cantHuespedesMax: cantHuespedes,
+            caracteristicas,
+            direccion: {ciudad, pais},
+            tuPrecioEstaDentroDe: jest.fn((min, max) => precio >= min && precio <= max),
+            tenesCaracteristica: jest.fn((c) => caracteristicas.includes(c)),
+            puedenAlojarse: jest.fn((n) => cantHuespedes >= n),
+        };
+    }
+
+    describe('findAll', () => {
+        it('Retornar resultados sin filtros', async () => {
+            const mockAlojamiento = createMockAlojamiento();
+            alojamientoRepositoryMock.findByPage.mockResolvedValue([mockAlojamiento]);
+            alojamientoRepositoryMock.countAll.mockResolvedValue(1);
+
+            const resultado = await alojamientoService.findAll({});
+
+            expect(resultado.data).toHaveLength(1);
+            expect(resultado.data[0].nombre).toBe('Casa 1');
+            expect(resultado.page).toBe(1);
+            expect(resultado.per_page).toBe(10);
+            expect(resultado.total).toBe(1);
+        });
+    });
+
+        it('Filtrar por ubicación', async () => {
+            const mockCumple = createMockAlojamiento({ciudad: 'Madrid', pais: 'España'});
+            const mockNoCumple = createMockAlojamiento({ciudad: 'Lisboa', pais: 'Portugal'});
+
+            alojamientoRepositoryMock.findByPage.mockResolvedValue([mockCumple, mockNoCumple]);
+            alojamientoRepositoryMock.countAll.mockResolvedValue(2);
+
+            const resultado = await alojamientoService.findAll({ubicacion: 'mad'});
+
+
+            expect(resultado.data).toHaveLength(1);
+            expect(resultado.data[0].direccion.ciudad).toBe('Madrid');
+        });
+
+        it('Filtrar por rango de precio', async () => {
+            const barato = createMockAlojamiento({precio: 50});
+            const caro = createMockAlojamiento({precio: 200});
+
+            alojamientoRepositoryMock.findByPage.mockResolvedValue([barato, caro]);
+            alojamientoRepositoryMock.countAll.mockResolvedValue(2);
+
+            const resultado = await alojamientoService.findAll({
+                precioMinimo: 30,
+                precioMaximo: 100,
+            });
+
+            expect(resultado.data).toHaveLength(1);
+            expect(resultado.data[0].precioPorNoche).toBe(50);
+        });
+
+        it('Filtrar por características especiales', async () => {
+            const wifi = createMockAlojamiento({caracteristicas: ['wifi', 'tv']});
+            const sinWifi = createMockAlojamiento({caracteristicas: ['pileta']});
+
+            alojamientoRepositoryMock.findByPage.mockResolvedValue([wifi, sinWifi]);
+            alojamientoRepositoryMock.countAll.mockResolvedValue(2);
+
+            const resultado = await alojamientoService.findAll({
+                caracteristicasEspeciales: ['wifi'],
+            });
+
+            expect(resultado.data).toHaveLength(1);
+            expect(resultado.data[0].caracteristicas).toContain('wifi');
+        });
+
+        it('Filtrar por cantidad de huéspedes permitidos', async () => {
+            const grande = createMockAlojamiento({cantHuespedes: 6});
+            const chico = createMockAlojamiento({cantHuespedes: 2});
+
+            alojamientoRepositoryMock.findByPage.mockResolvedValue([grande, chico]);
+            alojamientoRepositoryMock.countAll.mockResolvedValue(2);
+
+            const resultado = await alojamientoService.findAll({cantHuespedesPermitidos: 4});
+
+            expect(resultado.data).toHaveLength(1);
+            expect(resultado.data[0].cantHuespedesMax).toBeGreaterThan(4);
+        });
+    describe('findById', () => {
+        it('Retornar un alojamiento por id si existe', async () => {
+            const mockAlojamiento = createMockAlojamiento();
+            alojamientoRepositoryMock.findById.mockResolvedValue(mockAlojamiento);
+
+            const resultado = await alojamientoService.findById(123);
+
+            expect(alojamientoRepositoryMock.findById).toHaveBeenCalledWith(123);
+            expect(resultado).toEqual({
+                nombre: mockAlojamiento.nombre,
+                precioPorNoche: mockAlojamiento.precioPorNoche,
+                cantHuespedesMax: mockAlojamiento.cantHuespedesMax,
+                caracteristicas: mockAlojamiento.caracteristicas,
+                direccion: mockAlojamiento.direccion,
+            });
+        });
+
+        it('Retornar null si el alojamiento no existe', async () => {
+            alojamientoRepositoryMock.findById.mockResolvedValue(null);
+
+            const resultado = await alojamientoService.findById(999);
+
+            expect(alojamientoRepositoryMock.findById).toHaveBeenCalledWith(999);
+            expect(resultado).toBeNull();
+        });
+
+    });
+
+});
+
+
+
+

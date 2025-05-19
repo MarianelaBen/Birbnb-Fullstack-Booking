@@ -1,4 +1,4 @@
-import { Alojamiento } from "../domain/entities/Alojamiento.js";
+import { Alojamiento } from "../models/entities/Alojamiento.js";
 
 export class AlojamientoService {
   constructor(alojamientoRepository) {
@@ -33,7 +33,7 @@ export class AlojamientoService {
     }
 
     // Filtro de precio
-    if (precioMinimo !== null && precioMaximo !== null) {
+    if (precioMinimo != null && precioMaximo != null) {
       alojamientos = alojamientos.filter((a) =>
         a.tuPrecioEstaDentroDe(precioMinimo, precioMaximo)
       );
@@ -50,7 +50,7 @@ export class AlojamientoService {
     }
 
     // Filtro de capacidad de huéspedes
-    if (cantHuespedesPermitidos !== null) {
+    if (cantHuespedesPermitidos != null) {
       alojamientos = alojamientos.filter((a) =>
         a.puedenAlojarse(cantHuespedesPermitidos)
       );
