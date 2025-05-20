@@ -8,7 +8,7 @@ import { direccionSchema } from "./direccionSchema.js"
 import { fotoSchema } from "./fotoSchema.js"
 import { getReservaModel } from "./reservaSchema.js"
 
-const alojamientoSchema = new mongoose.Schema({
+export const alojamientoSchema = new mongoose.Schema({
     anfitrion: {
         type: mongoose.Schema.Types.ObjectId,
         ref: modelNames.usuario,

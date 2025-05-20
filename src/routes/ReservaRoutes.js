@@ -43,7 +43,7 @@ export default function reservaRoutes(getController) {
   });
 
   // Actualizar fechas de una reserva existente
-  router.put('/reservas/:id', async (req, res, next) => {
+  router.put('/reservas/:id', validateJwt, validateHuesped, async (req, res, next) => {
     try {
       await getController(ReservaController).update(req, res);
     } catch (err) {

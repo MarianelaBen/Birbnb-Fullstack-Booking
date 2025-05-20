@@ -50,18 +50,18 @@ export class ReservaController {
     };
 
     async update(req, res) {
-        const id = Number(req.params.id);
-        const { rangoFechas } = req.body;
+        const id = req.params.id;
+        const rangoFechas = req.body;
 
         if (!rangoFechas) {
             return res.status(400).json({ error: "Datos inválidos" });
         }
 
-        if (!rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)) {
+        if (!rangoFechas.desde || !rangoFechas.hasta || new Date(rangoFechas.desde) >= new Date(rangoFechas.hasta)) {
             return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
         }
 
-        const modificacion = await this.reservaService.update(id, rangoFechas);
+        const modificacion = await this.reservaService.update(id, rangoFechas, req.user.id);
 
         if (modificacion === false) {
             return res.status(400).json({ error: "No se puede modificar la reserva" });

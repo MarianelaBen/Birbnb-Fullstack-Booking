@@ -4,6 +4,7 @@ import { RangoFechas } from "../models/entities/RangoFechas.js";
 import { Reserva } from "../models/entities/Reserva.js";
 import { EstadoReserva } from "../models/enums/EstadoReserva.js";
 import { modelNames } from "../models/schemas/constants.js";
+import { ReservaIsCancelled } from "../exceptions/reservaExceptions.js";
 
 export class ReservaService {
 
@@ -80,21 +81,23 @@ export class ReservaService {
     }
 
 
-    async update(id, nuevasFechas) {
-        const reserva = await this.reservaRepository.findById(id);
-        if (!reserva) { throw new ReservaNotFoundError(id) };
+    async update(id, nuevasFechas, userId) {
+        const reserva = await this.reservaRepository.findByIdPopulatedAlojamiento(id);
+
+        if (!reserva || !reserva.huespedReservador.equals(userId)) { throw new ReservaNotFoundError(id) };
 
         if (reserva.estado === EstadoReserva.CANCELADA) {
-            return false;
+            throw new ReservaIsCancelled(id);
         }
 
+        const _nuevasFechas = new RangoFechas(new Date(nuevasFechas.desde), new Date(nuevasFechas.hasta))
         const alojamiento = reserva.alojamiento;
-        const disponible = alojamiento.reservas.every(r => r.id === reserva.id || r.reservaValida(nuevasFechas));
+        const disponible = alojamiento.reservas.every(r => r.id === reserva.id || r.reservaValida(_nuevasFechas));
         //                       esto da true e ignora la reserva con mismo id  ||   aca despues se fija las demas (las que el id no es igual)
         if (!disponible) { throw new AlojamientoNotAvailableError(alojamiento) };
 
-        reserva.rangoFechas = nuevasFechas;
-        await this.reservaRepository.update(reserva);
+        reserva.rangoFechas = _nuevasFechas;
+        await this.reservaRepository.save(reserva);
         return this.toDTO(reserva);
     }
 
