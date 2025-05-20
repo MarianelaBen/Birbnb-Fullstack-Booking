@@ -4,6 +4,8 @@ import { Reserva } from "../entities/Reserva.js";
 import { Alojamiento } from "../entities/Alojamiento.js";
 import { RangoFechas } from "../entities/RangoFechas.js";
 import { ReservaNotFoundError } from "../../exceptions/reservaNotFound.js";
+import { getReservaModel } from "../schemas/reservaSchema.js";
+import { MongoDBClient } from "../../config/dbManager.js";
 export class ReservaRepository {
 
   static reservasPath = path.join("data", "reservas.json"); //eliminé el constructor porque como ahora vamos a trabajar con archivos, no necesitamos el array.
@@ -29,12 +31,14 @@ export class ReservaRepository {
   }
 
   async save(reserva) {
-    const reservas = await this.findAll()
-    reserva.id = reservas.length + 1
-    reservas.push(reserva);
-    const dataObjects = mapToDataObjects(reservas)
-    await fs.writeFile(ReservaRepository.reservasPath, JSON.stringify(dataObjects))
-    return reserva;
+    const writeConnection = MongoDBClient.getWriteConnection()
+    if (reserva.id) {
+      // actualizacion
+    } else {
+      const model = getReservaModel(writeConnection)
+      const _reserva = await new model(reserva).save()
+      return _reserva
+    }
   }
 
   async deleteById(id) { //ESTE METODO YA NO SIRVE

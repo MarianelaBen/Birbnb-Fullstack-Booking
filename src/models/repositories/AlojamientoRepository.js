@@ -51,9 +51,6 @@ export class AlojamientoRepository {
   async findByIdPopulateReservas(id) {
     const readConnection = MongoDBClient.getReadConnection()
     const alojamiento = await getAlojamientoModel(readConnection).findById(id).populate('reservas')
-    console.log("===")
-    console.log(alojamiento instanceof mongoose.Document);
-    console.log("===")
     return alojamiento;
   }
 }

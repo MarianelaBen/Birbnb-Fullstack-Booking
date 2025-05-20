@@ -15,7 +15,7 @@ const reservaSchema = new mongoose.Schema({
         type: String,
         enum: Object.values(EstadoReserva),
         required: true,
-        default: EstadoReserva.PENDIENTE
+        default: EstadoReserva.CONFIRMADA
     },
     huespedReservador: {
         type: mongoose.Schema.Types.ObjectId,

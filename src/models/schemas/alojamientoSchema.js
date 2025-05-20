@@ -6,6 +6,7 @@ import { Caracteristica } from "../enums/Caracteristica.js"
 import { modelNames } from "./constants.js"
 import { direccionSchema } from "./direccionSchema.js"
 import { fotoSchema } from "./fotoSchema.js"
+import { getReservaModel } from "./reservaSchema.js"
 
 const alojamientoSchema = new mongoose.Schema({
     anfitrion: {
@@ -66,8 +67,16 @@ const alojamientoSchema = new mongoose.Schema({
     }],
     direccion: direccionSchema,
     fotos: [fotoSchema]
-    // reservas
 }, { timestamps: true })
+
+alojamientoSchema.virtual("reservas", {
+    ref: modelNames.reserva,
+    localField: "_id",
+    foreignField: "alojamiento",
+});
+
+alojamientoSchema.set("toObject", { virtuals: true });
+alojamientoSchema.set("toJSON", { virtuals: true });
 
 alojamientoSchema.loadClass(Alojamiento)
 
@@ -77,5 +86,6 @@ alojamientoSchema.loadClass(Alojamiento)
  * @returns {import('mongoose').Model<Alojamiento>} modelo de mongose para ejecutar operaciones
  */
 export function getAlojamientoModel(connection) {
+    getReservaModel(connection)
     return connection.model('Alojamiento', alojamientoSchema)
 }

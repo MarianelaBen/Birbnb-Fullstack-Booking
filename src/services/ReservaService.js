@@ -1,11 +1,15 @@
+import mongoose from "mongoose";
 import { AlojamientoNotAvailableError } from "../exceptions/alojamientoNotAvailable.js";
+import { RangoFechas } from "../models/entities/RangoFechas.js";
 import { Reserva } from "../models/entities/Reserva.js";
 import { EstadoReserva } from "../models/enums/EstadoReserva.js";
+import { modelNames } from "../models/schemas/constants.js";
 
 export class ReservaService {
 
-    constructor(reservaRepository) {
+    constructor(reservaRepository, alojamientoRepository) {
         this.reservaRepository = reservaRepository;
+        this.alojamientoRepository = alojamientoRepository;
     }
 
     async findById(id) {
@@ -15,17 +19,14 @@ export class ReservaService {
 
 
     async create(huesped, alojamiento, rangoFechas) {
-        const disponible = alojamiento.estasDisponibleEn(rangoFechas);
-        if (!disponible) { throw new AlojamientoNotAvailableError(alojamiento) }; //error se arroja aca porque se relaciona con nuestra logica de negocio
+        const _alojamiento = await this.alojamientoRepository.findByIdPopulateReservas(alojamiento)
+        const _rangoFechas = new RangoFechas(new Date(rangoFechas.desde), new Date(rangoFechas.hasta))
+        const disponible = _alojamiento.estasDisponibleEn(_rangoFechas);
+        if (!disponible) { throw new AlojamientoNotAvailableError(_alojamiento) }; //error se arroja aca porque se relaciona con nuestra logica de negocio
 
-        const nuevaReserva = new Reserva(huesped, alojamiento, rangoFechas);
-        nuevaReserva.actualizarEstado(EstadoReserva.CONFIRMADA);
+        const nuevaReserva = await this.reservaRepository.save(new Reserva(huesped, _alojamiento, _rangoFechas))
 
-        alojamiento.reservas.push(nuevaReserva);
-
-        await this.reservaRepository.save(nuevaReserva);
-
-        return this.toDTO(nuevaReserva);
+        return this.toDTO(nuevaReserva)
     }
 
     async delete(id) {
@@ -104,8 +105,8 @@ export class ReservaService {
     toDTO(reserva) {
         return {
             id: reserva.id,
-            huesped: reserva.huesped,
-            alojamiento: reserva.alojamiento,
+            huesped: reserva.huespedReservador,
+            alojamiento: reserva.alojamiento.id,
             rangoFechas: reserva.rangoFechas,
             estado: reserva.estado
         }
