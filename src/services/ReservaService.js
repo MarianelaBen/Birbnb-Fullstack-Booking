@@ -5,6 +5,7 @@ import { Reserva } from "../models/entities/Reserva.js";
 import { EstadoReserva } from "../models/enums/EstadoReserva.js";
 import { modelNames } from "../models/schemas/constants.js";
 import { ReservaIsCancelled } from "../exceptions/reservaExceptions.js";
+import { ReservaNotFoundError } from "../exceptions/reservaNotFound.js";
 
 export class ReservaService {
 
@@ -13,9 +14,12 @@ export class ReservaService {
         this.alojamientoRepository = alojamientoRepository;
     }
 
-    async findById(id) {
+    async findById(id, userId) {
         const reserva = await this.reservaRepository.findById(id);
-        return reserva ? this.toDTO(reserva) : null;
+        if (reserva == null || !reserva.huespedReservador.equals(userId)) {
+            throw new ReservaNotFoundError(reserva.id)
+        }
+        return this.toDTO(reserva);
     }
 
 
@@ -57,14 +61,6 @@ export class ReservaService {
             (pageNum - 1) * limitNum,
             (pageNum - 1) * limitNum + limitNum
         );
-
-        // 3) Filtro por usuario si me pasan el query ?user=ID
-        if (user != null) {
-            // recuerda que en tu controller tomas user de req.query.user,
-            // y posiblemente venga como string; asegúrate de comparar con Number()
-            const userId = Number(user);
-            pageReservas = pageReservas.filter(r => r.huesped.id === userId);
-        }
 
         // 4) Calcular totales
         const total = allReservas.length;

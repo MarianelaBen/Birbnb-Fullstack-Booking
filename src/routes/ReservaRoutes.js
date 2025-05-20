@@ -14,9 +14,8 @@ import { validateHuesped, validateJwt } from '../middlewares/validateJwt.js';
 export default function reservaRoutes(getController) {
   const router = express.Router();
 
-
-  // Listado de reservas, opcionalmente filtrado por ?user=<userId>
-  router.get('/reservas', async (req, res, next) => {
+  // retornamos solo las reservas del usuario. Sería un problema de seguridad si retornamos todas las reservas y filtramos por query param unicamente
+  router.get('/reservas', validateJwt, validateHuesped, async (req, res, next) => {
     try {
       await getController(ReservaController).findAll(req, res);
     } catch (err) {
@@ -25,7 +24,7 @@ export default function reservaRoutes(getController) {
   });
 
   // Detalle de una reserva por su ID
-  router.get('/reservas/:id', async (req, res, next) => {
+  router.get('/reservas/:id', validateJwt, validateHuesped, async (req, res, next) => {
     try {
       await getController(ReservaController).findById(req, res);
     } catch (err) {

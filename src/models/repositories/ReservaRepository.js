@@ -12,13 +12,15 @@ export class ReservaRepository {
 
   async findAll() {
     const readConnection = MongoDBClient.getReadConnection()
-    const reserva = await getReservaModel(readConnection).find()
+    readConnection.model('Alojamiento', alojamientoSchema)
+    const reserva = await getReservaModel(readConnection).find().populate('alojamiento')
     return reserva;
   }
 
   async findById(id) {
     const readConnection = MongoDBClient.getReadConnection()
-    const reserva = await getReservaModel(readConnection).findById(id)
+    readConnection.model('Alojamiento', alojamientoSchema)
+    const reserva = await getReservaModel(readConnection).findById(id).populate('alojamiento')
     if (!reserva) { throw new ReservaNotFoundError(id) }
     return reserva;
   }
@@ -36,11 +38,13 @@ export class ReservaRepository {
     return reserva;
   }
 
-  async findByPage(pageNum, limitNum) {
+  async findByPage(pageNum, limitNum, userId) {
     const readConnection = MongoDBClient.getReadConnection()
     const offset = (pageNum - 1) * limitNum;
     const reservas = await getReservaModel(readConnection)
-      .find()
+      .find({
+        huespedReservador: userId
+      })
       .sort({ createdAt: 1 })
       .skip(offset)
       .limit(limitNum)

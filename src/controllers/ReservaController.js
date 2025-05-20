@@ -11,14 +11,16 @@ export class ReservaController {
     }
 
     async findAll(req, res) {
-        const { user, page = 1, limit = 10 } = req.query;
+        const user = req.user.id
+        const { page = 1, limit = 10 } = req.query;
         const reservasPaginadas = await this.reservaService.findAll({ user, page, limit });
         res.json(reservasPaginadas);
     };
 
     async findById(req, res) {
-        const id = Number(req.params.id);
-        const reserva = await this.reservaService.findById(id);
+        const userId = req.user.id
+        const id = req.params.id;
+        const reserva = await this.reservaService.findById(id, userId);
         //se borra el if para manejarlo a nivel de middleware 
         res.json(reserva);
     };
