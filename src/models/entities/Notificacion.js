@@ -5,7 +5,7 @@ export class Notificacion {
   fechaAlta;
   leida;
   fechaLeida;
-  #id; // campo privado para el id
+  id;
 
   constructor(mensaje, usuario, reservaAsociada) {
     this.mensaje = mensaje;
@@ -14,14 +14,6 @@ export class Notificacion {
     this.fechaAlta = new Date();
     this.leida = false;
     this.fechaLeida = null;
-  }
-
-  // getter y setter para id
-  get id() {
-    return this.#id;
-  }
-  set id(value) {
-    this.#id = value;
   }
 
   marcarComoLeida() {

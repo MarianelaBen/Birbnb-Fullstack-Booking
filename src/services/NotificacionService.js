@@ -74,4 +74,12 @@ export class NotificacionService {
         }
     }
 
+    async create(dto) {
+    if (!dto.mensaje || !dto.usuario) {
+      throw new Error("Mensaje y usuario son obligatorios.");
+    }
+    const nuevaNotificacion = await this.notificacionRepository.create(dto);
+    return nuevaNotificacion;
+  }
+
 }

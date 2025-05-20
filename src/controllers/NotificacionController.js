@@ -1,4 +1,5 @@
 import { NotificacionNotFoundError } from "../exceptions/notificacionNotFound.js";
+import { Notificacion } from "../models/entities/Notificacion.js";
 
 export class NotificacionController {
   constructor(notificacionService) {
@@ -49,9 +50,9 @@ export class NotificacionController {
     }
   }
 
-  async update(req, res) {
+  async update(req, res, next) {
     try {
-      const id = Number(req.params.id);
+      const id = req.params.id;
       const actualizado = await this.notificacionService.update(id);
       if (!actualizado) {
         throw new NotificacionNotFoundError();
@@ -61,4 +62,19 @@ export class NotificacionController {
       next(error);
     }
   }
+
+    async create(req, res, next) {
+    try {
+      const dto = {
+        mensaje: req.body.mensaje,
+        usuario: req.body.usuario,
+        reservaAsociada: req.body.reservaAsociada
+      };
+      const notificacion = await this.notificacionService.create(dto);
+      res.status(201).json(notificacion);
+    } catch (err) {
+      next(err);
+    }
+  }
+
 }
