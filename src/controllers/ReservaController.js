@@ -40,7 +40,7 @@ export class ReservaController {
     }
 
     async delete(req, res) { //agregar middlewares
-        const id = Number(req.params.id);
+        const id = req.params.id;
         const eliminado = await this.reservaService.delete(id);
         if (eliminado === 'reserva_inexistente')
             return res.status(404).json({ res: 'err', msg: "Reserva no encontrada" });

@@ -31,9 +31,6 @@ export class ReservaService {
 
     async delete(id) {
         const reserva = await this.reservaRepository.findById(id);
-        if (!reserva) {
-            return 'reserva_inexistente';
-        }
 
         const inicio = new Date(reserva.rangoFechas.fechaInicio).getTime();
         if (inicio <= Date.now()) {
@@ -42,7 +39,7 @@ export class ReservaService {
 
         // Cambio de estado en lugar de borrado
         reserva.estado = EstadoReserva.CANCELADA;
-        await this.reservaRepository.update(reserva);
+        await this.reservaRepository.save(reserva);
 
         return true;
     }

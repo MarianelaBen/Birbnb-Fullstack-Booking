@@ -18,10 +18,10 @@ export class ReservaRepository {
   }
 
   async findById(id) {
-    const reservas = await this.findAll()
-    const reserva = reservas.find(r => r.id === id)
+    const readConnection = MongoDBClient.getReadConnection()
+    const reserva = await getReservaModel(readConnection).findById(id)
     if (!reserva) { throw new ReservaNotFoundError(id) }
-    return reserva
+    return reserva;
   }
 
   async findByPage(pageNum, limitNum) {
@@ -33,7 +33,7 @@ export class ReservaRepository {
   async save(reserva) {
     const writeConnection = MongoDBClient.getWriteConnection()
     if (reserva.id) {
-      // actualizacion
+      await reserva.save()
     } else {
       const model = getReservaModel(writeConnection)
       const _reserva = await new model(reserva).save()
