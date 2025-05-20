@@ -84,6 +84,7 @@ export class AlojamientoService {
       cantHuespedesMax: alojamiento.cantHuespedesMax,
       caracteristicas: alojamiento.caracteristicas,
       direccion: alojamiento.direccion,
+      id: alojamiento._id
     };
   }
 
