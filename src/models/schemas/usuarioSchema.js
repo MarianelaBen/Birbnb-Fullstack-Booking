@@ -34,7 +34,7 @@ const usuarioSchema = new mongoose.Schema({
 usuarioSchema.loadClass(Usuario)
 
 /**
- * Retorna el modelo de alojamiento según la conexión pasada como parámetro.
+ * Retorna el modelo de usuario según la conexión pasada como parámetro.
  * @param {import('mongoose').Connection} connection: Conexión a usar en el modelo. MongoDbClient.get<x>Connection();
  * @returns {import('mongoose').Model<Usuario>} modelo de mongose para ejecutar operaciones
  */

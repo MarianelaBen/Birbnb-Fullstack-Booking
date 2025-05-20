@@ -31,19 +31,18 @@ const server = new Server(app, port);
 
 // Configuración de dependencias
 const alojamientoRepo = new AlojamientoRepository();
-const alojamientoService = new AlojamientoService(alojamientoRepo);
-const alojamientoController = new AlojamientoController(alojamientoService);
-
 const notificacionRepo = new NotificacionRepository();
-const notificacionService = new NotificacionService(notificacionRepo);
-const notificacionController = new NotificacionController(notificacionService);
-
 const reservaRepo = new ReservaRepository();
-const reservaService = new ReservaService(reservaRepo);
-const reservaController = new ReservaController(reservaService);
+const usuarioRepo = new UsuariosRepository();
 
-const usuarioRepo = new UsuariosRepository()
-const usuarioService = new UsuarioService(usuarioRepo)
+const alojamientoService = new AlojamientoService(alojamientoRepo, reservaRepo);
+const notificacionService = new NotificacionService(notificacionRepo);
+const reservaService = new ReservaService(reservaRepo, alojamientoRepo);
+const usuarioService = new UsuarioService(usuarioRepo);
+
+const alojamientoController = new AlojamientoController(alojamientoService,);
+const notificacionController = new NotificacionController(notificacionService);
+const reservaController = new ReservaController(reservaService);
 const usuarioController = new UsuarioController(usuarioService);
 
 // Registro del controlador en el servidor

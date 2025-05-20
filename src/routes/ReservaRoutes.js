@@ -1,6 +1,7 @@
 import express from 'express';
 import { ReservaController } from '../controllers/ReservaController.js';
 import { reservasErrorHandler } from '../middlewares/reservasMiddleware.js';
+import { validateHuesped, validateJwt } from '../middlewares/validateJwt.js';
 
 /**
  * Rutas para manejo de reservas.
@@ -33,11 +34,11 @@ export default function reservaRoutes(getController) {
   });
 
   // Crear una nueva reserva
-  router.post('/reservas', async (req, res, next) => {
+  router.post('/reservas', validateJwt, validateHuesped, async (req, res, next) => {
     try {
       await getController(ReservaController).create(req, res);
     } catch (err) {
-      next(err); 
+      next(err);
     }
   });
 

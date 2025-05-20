@@ -23,49 +23,50 @@ export class ReservaController {
         res.json(reserva);
     };
 
-    async create(req, res) {
-        const { huesped, alojamiento: alojData, rangoFechas: rangoData } = req.body;
+    async create(req, res, next) {
+        const { alojamiento, rangoFechas } = req.body;
+        console.log({ alojamientoId: alojamiento, rangoFechas, huesped: req.user.id })
 
-        // 1) Reconstruyo Alojamiento
-        const alojamiento = new Alojamiento(
-            alojData.anfitrion,
-            alojData.nombre,
-            alojData.descripcion,
-            alojData.precioPorNoche,
-            alojData.moneda,
-            alojData.horarioCheckIn,
-            alojData.horarioCheckOut,
-            alojData.direccion,
-            alojData.cantHuespedesMax,
-            alojData.caracteristicas,
-            alojData.fotos
-        );
+        await this.reservaService.create(req.user.id, alojamiento, rangoFechas)
+        // // 1) Reconstruyo Alojamiento
+        // const alojamiento = new Alojamiento(
+        //     alojData.anfitrion,
+        //     alojData.nombre,
+        //     alojData.descripcion,
+        //     alojData.precioPorNoche,
+        //     alojData.moneda,
+        //     alojData.horarioCheckIn,
+        //     alojData.horarioCheckOut,
+        //     alojData.direccion,
+        //     alojData.cantHuespedesMax,
+        //     alojData.caracteristicas,
+        //     alojData.fotos
+        // );
 
-        // 2) Reconstruyo RangoFechas
-        const rangoFechas = new RangoFechas(
-            new Date(rangoData.fechaInicio),
-            new Date(rangoData.fechaFin)
-        );
+        // // 2) Reconstruyo RangoFechas
+        // const rangoFechas = new RangoFechas(
+        //     new Date(rangoData.fechaInicio),
+        //     new Date(rangoData.fechaFin)
+        // );
 
-        // 3) Ahora llamo al service con instancias correctas
-        const nuevaReserva = await this.reservaService.create(huesped, alojamiento, rangoFechas); // esto no deberia ir despues de las validaciones?
+        // // 3) Ahora llamo al service con instancias correctas
+        // const nuevaReserva = await this.reservaService.create(huesped, alojamiento, rangoFechas); // esto no deberia ir despues de las validaciones?
 
-        if (!huesped || !alojamiento || !rangoFechas) {
-            return res.status(400).json({ error: "Datos inválidos" });
-        }
+        // if (!huesped || !alojamiento || !rangoFechas) {
+        //     return res.status(400).json({ error: "Datos inválidos" });
+        // }
 
-        if (huesped.tipo !== TipoUsuario.HUESPED) {
-            return res.status(403).json({ error: "Solo los huespedes pueden reservar un alojamiento" })
-        }
+        // if (huesped.tipo !== TipoUsuario.HUESPED) {
+        //     return res.status(403).json({ error: "Solo los huespedes pueden reservar un alojamiento" })
+        // }
 
-        if (!rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)) {
-            return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
-        }
+        // if (!rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)) {
+        //     return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
+        // }
 
         //se borra el if para manejarlo a nivel de middleware 
 
         res.status(200).json({ data: nuevaReserva }); //si salio todo bien
-
     }
 
     async delete(req, res) { //agregar middlewares

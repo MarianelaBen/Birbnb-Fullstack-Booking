@@ -2,6 +2,8 @@ import path from "node:path";
 import { Alojamiento } from "../entities/Alojamiento.js";
 import { getAlojamientoModel } from "../schemas/alojamientoSchema.js";
 import { MongoDBClient } from "../../config/dbManager.js";
+import { modelNames } from "../schemas/constants.js";
+import mongoose from "mongoose";
 
 export class AlojamientoRepository {
   static alojamientosPath = path.join("data", "alojamientos.json");
@@ -42,8 +44,17 @@ export class AlojamientoRepository {
 
   async findById(id) {
     const readConnection = MongoDBClient.getReadConnection()
-    const alojamientos = await getAlojamientoModel(readConnection).findById(id)
-    return alojamientos;
+    const alojamiento = await getAlojamientoModel(readConnection).findById(id)
+    return alojamiento;
+  }
+
+  async findByIdPopulateReservas(id) {
+    const readConnection = MongoDBClient.getReadConnection()
+    const alojamiento = await getAlojamientoModel(readConnection).findById(id).populate('reservas')
+    console.log("===")
+    console.log(alojamiento instanceof mongoose.Document);
+    console.log("===")
+    return alojamiento;
   }
 }
 
