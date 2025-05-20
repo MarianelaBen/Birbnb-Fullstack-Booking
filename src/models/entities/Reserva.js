@@ -23,11 +23,11 @@ export class Reserva {
     //     this.#id = value;
     // }
 
-    /*actualizarEstado(estadoReserva) {
+    actualizarEstado(estadoReserva) {
         this.estado = estadoReserva;
         this.registroDeCambiosDeEstado.push(estadoReserva);
         FactoryNotificacion.crearSegunReserva(this);
-    }*/
+    }
 
     reservaValida(nuevoRango) {
         return !(

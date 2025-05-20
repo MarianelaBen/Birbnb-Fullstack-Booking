@@ -25,6 +25,12 @@ export class ReservaController {
         res.json(reserva);
     };
 
+    async findByAnfitrion(req, res) {
+        const userId = req.user.id
+        const reservas = await this.reservaService.findByAnfitrion(userId)
+        res.json({ res: 'ok', data: reservas })
+    }
+
     async create(req, res, next) {
         const { alojamiento, rangoFechas } = req.body;
 

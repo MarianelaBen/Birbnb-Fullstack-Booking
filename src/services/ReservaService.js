@@ -43,7 +43,7 @@ export class ReservaService {
         }
 
         // Cambio de estado en lugar de borrado
-        reserva.estado = EstadoReserva.CANCELADA;
+        reserva.actualizarEstado(EstadoReserva.CANCELADA)
         await this.reservaRepository.save(reserva);
 
         return true;
@@ -95,6 +95,13 @@ export class ReservaService {
         reserva.rangoFechas = _nuevasFechas;
         await this.reservaRepository.save(reserva);
         return this.toDTO(reserva);
+    }
+
+    async findByAnfitrion(userID) {
+        const reservas = []
+        const alojamientos = await this.alojamientoRepository.findByAnfitrion(userID)
+        alojamientos.forEach(el => reservas.push(...el.reservas))
+        return reservas
     }
 
 

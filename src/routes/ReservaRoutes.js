@@ -1,7 +1,7 @@
 import express from 'express';
 import { ReservaController } from '../controllers/ReservaController.js';
 import { reservasErrorHandler } from '../middlewares/reservasMiddleware.js';
-import { validateHuesped, validateJwt } from '../middlewares/validateJwt.js';
+import { validateAnfitrion, validateHuesped, validateJwt } from '../middlewares/validateJwt.js';
 
 /**
  * Rutas para manejo de reservas.
@@ -22,6 +22,14 @@ export default function reservaRoutes(getController) {
       next(err);
     }
   });
+
+  router.get('/reservas/admin', validateJwt, validateAnfitrion, async (req, res, next) => {
+    try {
+      await getController(ReservaController).findByAnfitrion(req, res);
+    } catch (err) {
+      next(err);
+    }
+  })
 
   // Detalle de una reserva por su ID
   router.get('/reservas/:id', validateJwt, validateHuesped, async (req, res, next) => {

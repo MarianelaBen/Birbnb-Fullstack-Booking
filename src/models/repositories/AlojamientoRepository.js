@@ -53,6 +53,14 @@ export class AlojamientoRepository {
     const alojamiento = await getAlojamientoModel(readConnection).findById(id).populate('reservas')
     return alojamiento;
   }
+
+  async findByAnfitrion(userId) {
+    const readConnection = MongoDBClient.getReadConnection()
+    const alojamientos = await getAlojamientoModel(readConnection).find({
+      anfitrion: userId
+    }).populate('reservas')
+    return alojamientos;
+  }
 }
 
 function mapToAlojamientos(dataObjects) {
