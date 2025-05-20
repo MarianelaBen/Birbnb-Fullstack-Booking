@@ -1,0 +1,95 @@
+import { Alojamiento } from "../models/entities/Alojamiento.js";
+import { Direccion } from "../models/entities/Direccion.js";
+import { Foto } from "../models/entities/Foto.js";
+
+export class AlojamientoService {
+  constructor(alojamientoRepository) {
+    this.alojamientoRepository = alojamientoRepository;
+  }
+
+  async create(alojamiento, userId) {
+    const fotos = alojamiento.fotos.map(foto => new Foto(foto.descripcion, foto.path))
+    const direccion = new Direccion({ ...alojamiento.direccion })
+    const _alojamiento = await this.alojamientoRepository.save(new Alojamiento(userId, alojamiento.nombre, alojamiento.descripcion, alojamiento.precioPorNoche, alojamiento.moneda, alojamiento.horarioCheckIn, alojamiento.horarioCheckOut, direccion, alojamiento.cantHuespedesMax, alojamiento.caracteristicas, fotos))
+    return this.toDto(_alojamiento)
+  }
+
+  async findAll({
+    ubicacion,
+    precioMinimo,
+    precioMaximo,
+    cantHuespedesPermitidos,
+    caracteristicasEspeciales,
+    page = 1,
+    limit = 10,
+  }) {
+    const pageNum = Math.max(Number(page), 1);
+    const limitNum = Math.min(Math.max(Number(limit), 1), 100);
+
+    let alojamientos = await this.alojamientoRepository.findByPage(
+      pageNum,
+      limitNum
+    );
+
+    // 1) Filtrar por ubicación (ciudad o país, case-insensitive)
+    if (ubicacion) {
+      const loc = ubicacion.toLowerCase();
+      alojamientos = alojamientos.filter(
+        (a) =>
+          a.direccion.ciudad.toLowerCase().includes(loc) ||
+          a.direccion.pais.toLowerCase().includes(loc)
+      );
+    }
+
+    // Filtro de precio
+    if (precioMinimo !== null && precioMaximo !== null) {
+      alojamientos = alojamientos.filter((a) =>
+        a.tuPrecioEstaDentroDe(precioMinimo, precioMaximo)
+      );
+    }
+
+    // Filtro de características
+    if (
+      Array.isArray(caracteristicasEspeciales) &&
+      caracteristicasEspeciales.length > 0
+    ) {
+      alojamientos = alojamientos.filter((a) =>
+        caracteristicasEspeciales.every((c) => a.tenesCaracteristica(c))
+      );
+    }
+
+    // Filtro de capacidad de huéspedes
+    if (cantHuespedesPermitidos !== null) {
+      alojamientos = alojamientos.filter((a) =>
+        a.puedenAlojarse(cantHuespedesPermitidos)
+      );
+    }
+
+    const total = await this.alojamientoRepository.countAll();
+    const total_pages = Math.ceil(total / limitNum);
+
+    return {
+      page: pageNum,
+      per_page: limitNum,
+      total,
+      total_pages,
+      list: alojamientos.map((a) => this.toDto(a)),
+    };
+  }
+
+  toDto(alojamiento) {
+    return {
+      nombre: alojamiento.nombre,
+      precioPorNoche: alojamiento.precioPorNoche,
+      cantHuespedesMax: alojamiento.cantHuespedesMax,
+      caracteristicas: alojamiento.caracteristicas,
+      direccion: alojamiento.direccion,
+      id: alojamiento._id
+    };
+  }
+
+  async findById(id) {
+    const alojamiento = await this.alojamientoRepository.findById(id);
+    return alojamiento ? this.toDto(alojamiento) : null;
+  }
+}

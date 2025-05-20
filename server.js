@@ -1,3 +1,4 @@
+import cookieParser from "cookie-parser";
 import express from "express";
 
 export class Server {
@@ -9,6 +10,7 @@ export class Server {
     this.#app = app;
     this.port = port;
     this.#app.use(express.json());
+    this.#app.use(cookieParser());
   }
 
   get app() {
@@ -28,8 +30,8 @@ export class Server {
   }
 
   configureRoutes() {
-    this.#routes.forEach(r => {
-      this.app.use(r(this.getController.bind(this)))
+    this.#routes.forEach(route => {
+      this.app.use(route(this.getController.bind(this)))
     })
   }
 
