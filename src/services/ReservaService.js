@@ -17,7 +17,7 @@ export class ReservaService {
     async findById(id, userId) {
         const reserva = await this.reservaRepository.findById(id);
         if (reserva == null || !reserva.huespedReservador.equals(userId)) {
-            throw new ReservaNotFoundError(reserva.id)
+            throw new ReservaNotFoundError(id)
         }
         return this.toDTO(reserva);
     }

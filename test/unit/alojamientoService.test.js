@@ -82,7 +82,7 @@ describe('AlojamientoService', () => {
                 precioMinimo: 30,
                 precioMaximo: 100,
             });
-            console.log(resultado);
+
 
             expect(resultado.list).toHaveLength(1);
             expect(resultado.list[0].precioPorNoche).toBe(50);
@@ -125,7 +125,7 @@ describe('AlojamientoService', () => {
                 });
 
                 const resultado = await alojamientoService.findById(1);
-                console.log(resultado);
+
                 expect(resultado).toEqual({
                     nombre: mockAlojamientos[1].nombre,
                     precioPorNoche: mockAlojamientos[1].precioPorNoche,
