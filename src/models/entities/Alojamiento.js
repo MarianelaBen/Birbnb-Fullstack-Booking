@@ -1,9 +1,4 @@
-import { EstadoReserva } from "../enums/EstadoReserva.js";
-import { Reserva } from "./Reserva.js";
-import { TipoUsuario } from "../enums/TipoUsuario.js";
-
 export class Alojamiento {
-  #id;
   constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, horarioCheckOut, direccion, cantHuespedesMax, caracteristicas, fotos) {
     this.anfitrion = anfitrion;
     this.nombre = nombre;
@@ -16,15 +11,9 @@ export class Alojamiento {
     this.cantHuespedesMax = cantHuespedesMax;
     this.caracteristicas = caracteristicas;
     this.fotos = fotos;
-    this.reservas = [];
+    // this.reservas = [];
   }
 
-  get id() {
-    return this.#id;
-  }
-  set id(value) {
-    this.#id = value;
-  }
   estasDisponibleEn(rangoDeFechas) {
     return this.reservas.every(
       (reserva) => (reserva.reservaValida(rangoDeFechas))

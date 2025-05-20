@@ -1,12 +1,14 @@
 import mongoose from "mongoose"
-import { Moneda } from "../enums/Moneda"
-import { Alojamiento } from "../entities/Alojamiento"
-import { Caracteristica } from "../enums/Caracteristica"
-import { modelNames } from "./constants"
-import { direccionSchema } from "./direccionSchema"
-import { fotoSchema } from "./fotoSchema"
 
-const alojamientoSchema = new mongoose.Schema({
+import { Moneda } from "../enums/Moneda.js"
+import { Alojamiento } from "../entities/Alojamiento.js"
+import { Caracteristica } from "../enums/Caracteristica.js"
+import { modelNames } from "./constants.js"
+import { direccionSchema } from "./direccionSchema.js"
+import { fotoSchema } from "./fotoSchema.js"
+import { getReservaModel } from "./reservaSchema.js"
+
+export const alojamientoSchema = new mongoose.Schema({
     anfitrion: {
         type: mongoose.Schema.Types.ObjectId,
         ref: modelNames.usuario,
@@ -65,9 +67,25 @@ const alojamientoSchema = new mongoose.Schema({
     }],
     direccion: direccionSchema,
     fotos: [fotoSchema]
-    // reservas
 }, { timestamps: true })
+
+alojamientoSchema.virtual("reservas", {
+    ref: modelNames.reserva,
+    localField: "_id",
+    foreignField: "alojamiento",
+});
+
+alojamientoSchema.set("toObject", { virtuals: true });
+alojamientoSchema.set("toJSON", { virtuals: true });
 
 alojamientoSchema.loadClass(Alojamiento)
 
-export const alojamientoModel = mongoose.model(modelNames.alojamiento, alojamientoSchema)
+/**
+ * Retorna el modelo de alojamiento según la conexión pasada como parámetro.
+ * @param {import('mongoose').Connection} connection: Conexión a usar en el modelo. MongoDbClient.get<x>Connection();
+ * @returns {import('mongoose').Model<Alojamiento>} modelo de mongose para ejecutar operaciones
+ */
+export function getAlojamientoModel(connection) {
+    getReservaModel(connection)
+    return connection.model('Alojamiento', alojamientoSchema)
+}

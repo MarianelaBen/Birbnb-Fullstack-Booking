@@ -1,40 +1,66 @@
 import path from "node:path"
-import fs from "node:fs/promises" //este modulo trabaja con callbacks, al agregarle /promises trabaja con promesas
-import { Reserva } from "../../domain/entities/Reserva.js";
-import { Alojamiento } from "../../domain/entities/Alojamiento.js";
-import { RangoFechas } from "../../domain/entities/RangoFechas.js";
+import { Reserva } from "../entities/Reserva.js";
+import { Alojamiento } from "../entities/Alojamiento.js";
+import { RangoFechas } from "../entities/RangoFechas.js";
 import { ReservaNotFoundError } from "../../exceptions/reservaNotFound.js";
+import { getReservaModel } from "../schemas/reservaSchema.js";
+import { MongoDBClient } from "../../config/dbManager.js";
+import { alojamientoSchema } from "../schemas/alojamientoSchema.js";
 export class ReservaRepository {
 
   static reservasPath = path.join("data", "reservas.json"); //eliminé el constructor porque como ahora vamos a trabajar con archivos, no necesitamos el array.
 
   async findAll() {
-    const data = await fs.readFile(ReservaRepository.reservasPath);
-    const dataObjects = JSON.parse(data);
-    const reservas = mapToReservas(dataObjects)
-    return reservas;
+    const readConnection = MongoDBClient.getReadConnection()
+    readConnection.model('Alojamiento', alojamientoSchema)
+    const reserva = await getReservaModel(readConnection).find().populate('alojamiento')
+    return reserva;
   }
 
   async findById(id) {
-    const reservas = await this.findAll()
-    const reserva = reservas.find(r => r.id === id)
+    const readConnection = MongoDBClient.getReadConnection()
+    readConnection.model('Alojamiento', alojamientoSchema)
+    const reserva = await getReservaModel(readConnection).findById(id).populate('alojamiento')
     if (!reserva) { throw new ReservaNotFoundError(id) }
-    return reserva
+    return reserva;
   }
 
-  async findByPage(pageNum, limitNum) {
-    const reservas = await this.findAll()
+  async findByIdPopulatedAlojamiento(id) {
+    const readConnection = MongoDBClient.getReadConnection()
+    readConnection.model('Alojamiento', alojamientoSchema)
+    const reserva = await getReservaModel(readConnection).findById(id).populate({
+      path: 'alojamiento',
+      populate: {
+        path: 'reservas',
+      },
+    })
+    if (!reserva) { throw new ReservaNotFoundError(id) }
+    return reserva;
+  }
+
+  async findByPage(pageNum, limitNum, userId) {
+    const readConnection = MongoDBClient.getReadConnection()
     const offset = (pageNum - 1) * limitNum;
-    return reservas.slice(offset, offset + limitNum);
+    const reservas = await getReservaModel(readConnection)
+      .find({
+        huespedReservador: userId
+      })
+      .sort({ createdAt: 1 })
+      .skip(offset)
+      .limit(limitNum)
+      .exec();
+    return reservas
   }
 
   async save(reserva) {
-    const reservas = await this.findAll()
-    reserva.id = reservas.length + 1
-    reservas.push(reserva);
-    const dataObjects = mapToDataObjects(reservas)
-    await fs.writeFile(ReservaRepository.reservasPath, JSON.stringify(dataObjects))
-    return reserva;
+    const writeConnection = MongoDBClient.getWriteConnection()
+    if (reserva.id) {
+      await reserva.save()
+    } else {
+      const model = getReservaModel(writeConnection)
+      const _reserva = await new model(reserva).save()
+      return _reserva
+    }
   }
 
   async deleteById(id) { //ESTE METODO YA NO SIRVE
@@ -44,22 +70,6 @@ export class ReservaRepository {
     if (index === -1) return false;
     this.reservas.splice(index, 1);
     return true;
-  }
-
-  async update(reserva) {
-    // 1) Cargo todo
-    const all = await this.findAll();
-
-    // 2) Reemplazo la instancia por la versión modificada
-    const updated = all.map(r => r.id === reserva.id ? reserva : r);
-
-    // 3) Llevo de vuelta a objetos planos y guardo
-    const dataObjects = mapToDataObjects(updated);
-    await fs.writeFile(
-      ReservaRepository.reservasPath,    // usa aquí tu propiedad estática
-      JSON.stringify(dataObjects, null, 2)
-    );
-    return reserva;
   }
 
   async countAll() {

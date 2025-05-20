@@ -1,8 +1,17 @@
 import { Alojamiento } from "../models/entities/Alojamiento.js";
+import { Direccion } from "../models/entities/Direccion.js";
+import { Foto } from "../models/entities/Foto.js";
 
 export class AlojamientoService {
   constructor(alojamientoRepository) {
     this.alojamientoRepository = alojamientoRepository;
+  }
+
+  async create(alojamiento, userId) {
+    const fotos = alojamiento.fotos.map(foto => new Foto(foto.descripcion, foto.path))
+    const direccion = new Direccion({ ...alojamiento.direccion })
+    const _alojamiento = await this.alojamientoRepository.save(new Alojamiento(userId, alojamiento.nombre, alojamiento.descripcion, alojamiento.precioPorNoche, alojamiento.moneda, alojamiento.horarioCheckIn, alojamiento.horarioCheckOut, direccion, alojamiento.cantHuespedesMax, alojamiento.caracteristicas, fotos))
+    return this.toDto(_alojamiento)
   }
 
   async findAll({
@@ -33,7 +42,7 @@ export class AlojamientoService {
     }
 
     // Filtro de precio
-    if (precioMinimo != null && precioMaximo != null) {
+    if (precioMinimo !== null && precioMaximo !== null) {
       alojamientos = alojamientos.filter((a) =>
         a.tuPrecioEstaDentroDe(precioMinimo, precioMaximo)
       );
@@ -50,7 +59,7 @@ export class AlojamientoService {
     }
 
     // Filtro de capacidad de huéspedes
-    if (cantHuespedesPermitidos != null) {
+    if (cantHuespedesPermitidos !== null) {
       alojamientos = alojamientos.filter((a) =>
         a.puedenAlojarse(cantHuespedesPermitidos)
       );
@@ -64,22 +73,23 @@ export class AlojamientoService {
       per_page: limitNum,
       total,
       total_pages,
-      data: alojamientos.map((a) => this.toDTO(a)),
+      list: alojamientos.map((a) => this.toDto(a)),
     };
   }
 
-  toDTO(alojamiento) {
+  toDto(alojamiento) {
     return {
       nombre: alojamiento.nombre,
       precioPorNoche: alojamiento.precioPorNoche,
       cantHuespedesMax: alojamiento.cantHuespedesMax,
       caracteristicas: alojamiento.caracteristicas,
       direccion: alojamiento.direccion,
+      id: alojamiento._id
     };
   }
 
   async findById(id) {
     const alojamiento = await this.alojamientoRepository.findById(id);
-    return alojamiento ? this.toDTO(alojamiento) : null;
+    return alojamiento ? this.toDto(alojamiento) : null;
   }
 }

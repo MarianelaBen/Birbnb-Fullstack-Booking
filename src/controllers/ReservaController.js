@@ -1,7 +1,7 @@
-import { TipoUsuario } from "../enums/TipoUsuario.js";
-import { Usuario } from "../domain/entities/Usuario.js";
-import { Alojamiento } from "../domain/entities/Alojamiento.js";
-import { RangoFechas } from "../domain/entities/RangoFechas.js";
+import { TipoUsuario } from "../models/enums/TipoUsuario.js";
+import { Usuario } from "../models/entities/Usuario.js";
+import { Alojamiento } from "../models/entities/Alojamiento.js";
+import { RangoFechas } from "../models/entities/RangoFechas.js";
 
 
 export class ReservaController {
@@ -11,65 +11,44 @@ export class ReservaController {
     }
 
     async findAll(req, res) {
-        const { user, page = 1, limit = 10 } = req.query;
+        const user = req.user.id
+        const { page = 1, limit = 10 } = req.query;
         const reservasPaginadas = await this.reservaService.findAll({ user, page, limit });
         res.json(reservasPaginadas);
     };
 
     async findById(req, res) {
-        const id = Number(req.params.id);
-        const reserva = await this.reservaService.findById(id);
+        const userId = req.user.id
+        const id = req.params.id;
+        const reserva = await this.reservaService.findById(id, userId);
         //se borra el if para manejarlo a nivel de middleware 
         res.json(reserva);
     };
 
-    async create(req, res) {
-        const { huesped, alojamiento: alojData, rangoFechas: rangoData } = req.body;
+    async findByAnfitrion(req, res) {
+        const userId = req.user.id
+        const reservas = await this.reservaService.findByAnfitrion(userId)
+        res.json({ res: 'ok', data: reservas })
+    }
 
-        // 1) Reconstruyo Alojamiento
-        const alojamiento = new Alojamiento(
-            alojData.anfitrion,
-            alojData.nombre,
-            alojData.descripcion,
-            alojData.precioPorNoche,
-            alojData.moneda,
-            alojData.horarioCheckIn,
-            alojData.horarioCheckOut,
-            alojData.direccion,
-            alojData.cantHuespedesMax,
-            alojData.caracteristicas,
-            alojData.fotos
-        );
+    async create(req, res, next) {
+        const { alojamiento, rangoFechas } = req.body;
 
-        // 2) Reconstruyo RangoFechas
-        const rangoFechas = new RangoFechas(
-            new Date(rangoData.fechaInicio),
-            new Date(rangoData.fechaFin)
-        );
-
-        // 3) Ahora llamo al service con instancias correctas
-        const nuevaReserva = await this.reservaService.create(huesped, alojamiento, rangoFechas); // esto no deberia ir despues de las validaciones?
-
-        if (!huesped || !alojamiento || !rangoFechas) {
+        if (!alojamiento || !rangoFechas) {
             return res.status(400).json({ error: "Datos inválidos" });
         }
 
-        if (huesped.tipo !== TipoUsuario.HUESPED) {
-            return res.status(403).json({ error: "Solo los huespedes pueden reservar un alojamiento" })
-        }
-
-        if (!rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)) {
+        if (!rangoFechas.desde || !rangoFechas.hasta || new Date(rangoFechas.desde) >= new Date(rangoFechas.hasta)) {
             return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
         }
 
-        //se borra el if para manejarlo a nivel de middleware 
+        const nuevaReserva = await this.reservaService.create(req.user.id, alojamiento, rangoFechas)
 
         res.status(200).json({ data: nuevaReserva }); //si salio todo bien
-
     }
 
     async delete(req, res) { //agregar middlewares
-        const id = Number(req.params.id);
+        const id = req.params.id;
         const eliminado = await this.reservaService.delete(id);
         if (eliminado === 'reserva_inexistente')
             return res.status(404).json({ res: 'err', msg: "Reserva no encontrada" });
@@ -79,18 +58,18 @@ export class ReservaController {
     };
 
     async update(req, res) {
-        const id = Number(req.params.id);
-        const { rangoFechas } = req.body;
+        const id = req.params.id;
+        const rangoFechas = req.body;
 
         if (!rangoFechas) {
             return res.status(400).json({ error: "Datos inválidos" });
         }
 
-        if (!rangoFechas.fechaInicio || !rangoFechas.fechaFin || new Date(rangoFechas.fechaInicio) >= new Date(rangoFechas.fechaFin)) {
+        if (!rangoFechas.desde || !rangoFechas.hasta || new Date(rangoFechas.desde) >= new Date(rangoFechas.hasta)) {
             return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
         }
 
-        const modificacion = await this.reservaService.update(id, rangoFechas);
+        const modificacion = await this.reservaService.update(id, rangoFechas, req.user.id);
 
         if (modificacion === false) {
             return res.status(400).json({ error: "No se puede modificar la reserva" });

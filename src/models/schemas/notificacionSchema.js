@@ -32,4 +32,6 @@ export const notificacionSchema = new mongoose.Schema({
 
 notificacionSchema.loadClass(Notificacion)
 
-export const notificacionModel = mongoose.model(modelNames.notificacion, notificacionSchema)
+export function getNotificacionModel(connection) {
+    return connection.model(modelNames.notificacion, notificacionSchema)
+}

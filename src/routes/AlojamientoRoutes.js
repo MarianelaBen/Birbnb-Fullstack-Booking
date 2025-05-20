@@ -1,6 +1,7 @@
 import { AlojamientoController } from "../controllers/AlojamientoController.js";
 import express from "express";
 import { alojamientoExceptionMiddleware } from "../middlewares/alojamientoExceptionMiddleware.js";
+import { validateAnfitrion, validateJwt } from "../middlewares/validateJwt.js";
 
 export default function alojamientoRoutes(getController) {
   const router = express.Router();
@@ -20,6 +21,14 @@ export default function alojamientoRoutes(getController) {
       next(error);
     }
   });
+
+  router.post('/alojamientos', validateJwt, validateAnfitrion, async (req, res, next) => {
+    try {
+      await getController(AlojamientoController).create(req, res, next);
+    } catch (error) {
+      next(error);
+    }
+  })
 
   router.use(alojamientoExceptionMiddleware);
 

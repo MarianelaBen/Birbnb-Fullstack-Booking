@@ -1,6 +1,7 @@
 import express from 'express';
 import { ReservaController } from '../controllers/ReservaController.js';
 import { reservasErrorHandler } from '../middlewares/reservasMiddleware.js';
+import { validateAnfitrion, validateHuesped, validateJwt } from '../middlewares/validateJwt.js';
 
 /**
  * Rutas para manejo de reservas.
@@ -13,9 +14,8 @@ import { reservasErrorHandler } from '../middlewares/reservasMiddleware.js';
 export default function reservaRoutes(getController) {
   const router = express.Router();
 
-
-  // Listado de reservas, opcionalmente filtrado por ?user=<userId>
-  router.get('/reservas', async (req, res, next) => {
+  // retornamos solo las reservas del usuario. Sería un problema de seguridad si retornamos todas las reservas y filtramos por query param unicamente
+  router.get('/reservas', validateJwt, validateHuesped, async (req, res, next) => {
     try {
       await getController(ReservaController).findAll(req, res);
     } catch (err) {
@@ -23,8 +23,16 @@ export default function reservaRoutes(getController) {
     }
   });
 
+  router.get('/reservas/admin', validateJwt, validateAnfitrion, async (req, res, next) => {
+    try {
+      await getController(ReservaController).findByAnfitrion(req, res);
+    } catch (err) {
+      next(err);
+    }
+  })
+
   // Detalle de una reserva por su ID
-  router.get('/reservas/:id', async (req, res, next) => {
+  router.get('/reservas/:id', validateJwt, validateHuesped, async (req, res, next) => {
     try {
       await getController(ReservaController).findById(req, res);
     } catch (err) {
@@ -33,16 +41,16 @@ export default function reservaRoutes(getController) {
   });
 
   // Crear una nueva reserva
-  router.post('/reservas', async (req, res, next) => {
+  router.post('/reservas', validateJwt, validateHuesped, async (req, res, next) => {
     try {
       await getController(ReservaController).create(req, res);
     } catch (err) {
-      next(err); 
+      next(err);
     }
   });
 
   // Actualizar fechas de una reserva existente
-  router.put('/reservas/:id', async (req, res, next) => {
+  router.put('/reservas/:id', validateJwt, validateHuesped, async (req, res, next) => {
     try {
       await getController(ReservaController).update(req, res);
     } catch (err) {

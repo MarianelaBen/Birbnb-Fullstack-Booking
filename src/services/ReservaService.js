@@ -1,39 +1,41 @@
-import { EstadoReserva } from "../models/enums/EstadoReserva.js";
+import mongoose from "mongoose";
 import { AlojamientoNotAvailableError } from "../exceptions/alojamientoNotAvailable.js";
-import { ReservaNotFoundError } from "../exceptions/reservaNotFound.js";
+import { RangoFechas } from "../models/entities/RangoFechas.js";
 import { Reserva } from "../models/entities/Reserva.js";
+import { EstadoReserva } from "../models/enums/EstadoReserva.js";
+import { modelNames } from "../models/schemas/constants.js";
+import { ReservaIsCancelled } from "../exceptions/reservaExceptions.js";
+import { ReservaNotFoundError } from "../exceptions/reservaNotFound.js";
 
 export class ReservaService {
 
-    constructor(reservaRepository) {
+    constructor(reservaRepository, alojamientoRepository) {
         this.reservaRepository = reservaRepository;
+        this.alojamientoRepository = alojamientoRepository;
     }
 
-    async findById(id) {
+    async findById(id, userId) {
         const reserva = await this.reservaRepository.findById(id);
-        return reserva ? this.toDTO(reserva) : null;
+        if (reserva == null || !reserva.huespedReservador.equals(userId)) {
+            throw new ReservaNotFoundError(reserva.id)
+        }
+        return this.toDTO(reserva);
     }
 
 
     async create(huesped, alojamiento, rangoFechas) {
-        const disponible = alojamiento.estasDisponibleEn(rangoFechas);
-        if (!disponible) { throw new AlojamientoNotAvailableError(alojamiento) }; //error se arroja aca porque se relaciona con nuestra logica de negocio
+        const _alojamiento = await this.alojamientoRepository.findByIdPopulateReservas(alojamiento)
+        const _rangoFechas = new RangoFechas(new Date(rangoFechas.desde), new Date(rangoFechas.hasta))
+        const disponible = _alojamiento.estasDisponibleEn(_rangoFechas);
+        if (!disponible) { throw new AlojamientoNotAvailableError(_alojamiento) }; //error se arroja aca porque se relaciona con nuestra logica de negocio
 
-        const nuevaReserva = new Reserva(huesped, alojamiento, rangoFechas);
-        nuevaReserva.actualizarEstado(EstadoReserva.CONFIRMADA);
+        const nuevaReserva = await this.reservaRepository.save(new Reserva(huesped, _alojamiento, _rangoFechas))
 
-        alojamiento.reservas.push(nuevaReserva);
-
-        await this.reservaRepository.save(nuevaReserva);
-
-        return this.toDTO(nuevaReserva);
+        return this.toDTO(nuevaReserva)
     }
 
     async delete(id) {
         const reserva = await this.reservaRepository.findById(id);
-        if (!reserva) {
-            return 'reserva_inexistente';
-        }
 
         const inicio = new Date(reserva.rangoFechas.fechaInicio).getTime();
         if (inicio <= Date.now()) {
@@ -41,8 +43,8 @@ export class ReservaService {
         }
 
         // Cambio de estado en lugar de borrado
-        reserva.estado = EstadoReserva.CANCELADA; //TODO no deberia llamar a la fc actualizarEstadoReserva?
-        await this.reservaRepository.update(reserva);
+        reserva.actualizarEstado(EstadoReserva.CANCELADA)
+        await this.reservaRepository.save(reserva);
 
         return true;
     }
@@ -60,14 +62,6 @@ export class ReservaService {
             (pageNum - 1) * limitNum + limitNum
         );
 
-        // 3) Filtro por usuario si me pasan el query ?user=ID
-        if (user != null) {
-            // recuerda que en tu controller tomas user de req.query.user,
-            // y posiblemente venga como string; asegúrate de comparar con Number()
-            const userId = Number(user);
-            pageReservas = pageReservas.filter(r => r.huesped.id === userId);
-        }
-
         // 4) Calcular totales
         const total = allReservas.length;
         const total_pages = Math.ceil(total / limitNum);
@@ -83,30 +77,39 @@ export class ReservaService {
     }
 
 
-    async update(id, nuevasFechas) {
-        const reserva = await this.reservaRepository.findById(id);
-        if (!reserva) { throw new ReservaNotFoundError(id) };
+    async update(id, nuevasFechas, userId) {
+        const reserva = await this.reservaRepository.findByIdPopulatedAlojamiento(id);
+
+        if (!reserva || !reserva.huespedReservador.equals(userId)) { throw new ReservaNotFoundError(id) };
 
         if (reserva.estado === EstadoReserva.CANCELADA) {
-            return false;
+            throw new ReservaIsCancelled(id);
         }
 
+        const _nuevasFechas = new RangoFechas(new Date(nuevasFechas.desde), new Date(nuevasFechas.hasta))
         const alojamiento = reserva.alojamiento;
-        const disponible = alojamiento.reservas.every(r => r.id === reserva.id || r.reservaValida(nuevasFechas));
+        const disponible = alojamiento.reservas.every(r => r.id === reserva.id || r.reservaValida(_nuevasFechas));
         //                       esto da true e ignora la reserva con mismo id  ||   aca despues se fija las demas (las que el id no es igual)
         if (!disponible) { throw new AlojamientoNotAvailableError(alojamiento) };
 
-        reserva.rangoFechas = nuevasFechas;
-        await this.reservaRepository.update(reserva);
+        reserva.rangoFechas = _nuevasFechas;
+        await this.reservaRepository.save(reserva);
         return this.toDTO(reserva);
+    }
+
+    async findByAnfitrion(userID) {
+        const reservas = []
+        const alojamientos = await this.alojamientoRepository.findByAnfitrion(userID)
+        alojamientos.forEach(el => reservas.push(...el.reservas))
+        return reservas
     }
 
 
     toDTO(reserva) {
         return {
             id: reserva.id,
-            huesped: reserva.huesped,
-            alojamiento: reserva.alojamiento,
+            huesped: reserva.huespedReservador,
+            alojamiento: reserva.alojamiento.id,
             rangoFechas: reserva.rangoFechas,
             estado: reserva.estado
         }

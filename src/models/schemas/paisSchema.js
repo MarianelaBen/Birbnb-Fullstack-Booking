@@ -8,4 +8,6 @@ const paisSchema = new mongoose.Schema({
 
 paisSchema.loadClass(Pais)
 
-export const paisModel = mongoose.model(modelNames.pais, paisSchema)
+export function getPaisModel(connection) {
+    return connection.model(modelNames.pais, paisSchema)
+}

@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
-import { EstadoReserva } from "../enums/EstadoReserva";
-import { modelNames } from "./constants";
-import { CambioEstadoReserva } from "../entities/CambioEstadoReserva";
+import { EstadoReserva } from "../enums/EstadoReserva.js";
+import { modelNames } from "./constants.js";
 
 export const cambioEstadoReservaSchema = new mongoose.Schema({
     fecha: {

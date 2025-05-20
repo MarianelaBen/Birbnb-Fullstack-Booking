@@ -13,4 +13,6 @@ const ciudadSchema = new mongoose.Schema({
 
 ciudadSchema.loadClass(Ciudad)
 
-export const ciudadModel = mongoose.model(modelNames.ciudad, ciudadSchema)
+export function getCiudadModel(connection) {
+    return connection.model(modelNames.ciudad, ciudadSchema)
+}
