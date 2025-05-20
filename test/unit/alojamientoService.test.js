@@ -12,6 +12,7 @@ describe('AlojamientoService', () => {
             findByPage: jest.fn(),
             countAll: jest.fn(),
             findById: jest.fn(),
+            save: jest.fn(),
         };
 
         alojamientoService = new AlojamientoService(alojamientoRepositoryMock);
@@ -42,31 +43,32 @@ describe('AlojamientoService', () => {
     describe('findAll', () => {
         it('Deberia retornar resultados sin filtros', async () => {
             const mockAlojamiento = createMockAlojamiento();
-            alojamientoRepositoryMock.findByPage.mockResolvedValue([mockAlojamiento]);
+            const mockAlojamiento2 = createMockAlojamiento({nombre: 'Casa 2',precio: 50});
+            alojamientoRepositoryMock.findByPage.mockResolvedValue([mockAlojamiento, mockAlojamiento2]);
             alojamientoRepositoryMock.countAll.mockResolvedValue(1);
 
             const resultado = await alojamientoService.findAll({});
 
-            expect(resultado.data).toHaveLength(1);
-            expect(resultado.data[0].nombre).toBe('Casa 1');
+            expect(resultado.list).toHaveLength(2);
+            expect(resultado.list[0].nombre).toBe('Casa 1');
+            expect(resultado.list[1].nombre).toBe('Casa 2');
             expect(resultado.page).toBe(1);
             expect(resultado.per_page).toBe(10);
             expect(resultado.total).toBe(1);
         });
-    });
+
 
         it('Filtrar por ubicación', async () => {
             const mockCumple = createMockAlojamiento({ciudad: 'Madrid', pais: 'España'});
-            const mockNoCumple = createMockAlojamiento({ciudad: 'Lisboa', pais: 'Portugal'});
+            const mockNoCumple = createMockAlojamiento({nombre: 'CasaLisboa', ciudad: 'Lisboa', pais: 'Portugal'});
 
             alojamientoRepositoryMock.findByPage.mockResolvedValue([mockCumple, mockNoCumple]);
             alojamientoRepositoryMock.countAll.mockResolvedValue(2);
 
             const resultado = await alojamientoService.findAll({ubicacion: 'mad'});
 
-
-            expect(resultado.data).toHaveLength(1);
-            expect(resultado.data[0].direccion.ciudad).toBe('Madrid');
+            expect(resultado.list).toHaveLength(1);
+            expect(resultado.list[0].direccion.ciudad).toBe('Madrid');
         });
 
         it('Filtrar por rango de precio', async () => {
@@ -80,9 +82,10 @@ describe('AlojamientoService', () => {
                 precioMinimo: 30,
                 precioMaximo: 100,
             });
+            console.log(resultado);
 
-            expect(resultado.data).toHaveLength(1);
-            expect(resultado.data[0].precioPorNoche).toBe(50);
+            expect(resultado.list).toHaveLength(1);
+            expect(resultado.list[0].precioPorNoche).toBe(50);
         });
 
         it('Filtrar por características especiales', async () => {
@@ -96,8 +99,8 @@ describe('AlojamientoService', () => {
                 caracteristicasEspeciales: ['wifi'],
             });
 
-            expect(resultado.data).toHaveLength(1);
-            expect(resultado.data[0].caracteristicas).toContain('wifi');
+            expect(resultado.list).toHaveLength(1);
+            expect(resultado.list[0].caracteristicas).toContain('wifi');
         });
 
         it('Filtrar por cantidad de huéspedes permitidos', async () => {
@@ -109,40 +112,49 @@ describe('AlojamientoService', () => {
 
             const resultado = await alojamientoService.findAll({cantHuespedesPermitidos: 4});
 
-            expect(resultado.data).toHaveLength(1);
-            expect(resultado.data[0].cantHuespedesMax).toBeGreaterThanOrEqual(4);
+            expect(resultado.list).toHaveLength(1);
+            expect(resultado.list[0].cantHuespedesMax).toBeGreaterThanOrEqual(4);
         });
-    describe('findById', () => {
-        it('Deberia retornar un alojamiento por id si existe', async () => {
-            const mockAlojamiento = createMockAlojamiento();
-            const mockAlojamientos = [{ id: 111, nombre: 'Casa Vieja' }, mockAlojamiento, { id: 200, nombre: 'Casa Nueva' },];
-            alojamientoRepositoryMock.findById.mockImplementation(async (id) => {
-                return mockAlojamientos.find(r => r.id === id) || null;
-            });
-
-            const resultado = await alojamientoService.findById(1);
-            console.log(resultado);
-            expect(resultado).toEqual({
-                nombre: mockAlojamientos[1].nombre,
-                precioPorNoche: mockAlojamientos[1].precioPorNoche,
-                cantHuespedesMax: mockAlojamientos[1].cantHuespedesMax,
-                caracteristicas: mockAlojamientos[1].caracteristicas,
-                direccion: mockAlojamientos[1].direccion,
-            });
-
-        });
-
-        it('Deberia retornar null si el alojamiento no existe', async () => {
-            alojamientoRepositoryMock.findById.mockResolvedValue(null);
-
-            const resultado = await alojamientoService.findById(999);
-
-            expect(alojamientoRepositoryMock.findById).toHaveBeenCalledWith(999);
-            expect(resultado).toBeNull();
-        });
-
     });
+        describe('findById', () => {
+            it('Deberia retornar un alojamiento por id si existe', async () => {
+                const mockAlojamiento = createMockAlojamiento();
+                const mockAlojamientos = [{ id: 111, nombre: 'Casa Vieja' }, mockAlojamiento, { id: 200, nombre: 'Casa Nueva' },];
+                alojamientoRepositoryMock.findById.mockImplementation(async (id) => {
+                    return mockAlojamientos.find(r => r.id === id) || null;
+                });
 
+                const resultado = await alojamientoService.findById(1);
+                console.log(resultado);
+                expect(resultado).toEqual({
+                    nombre: mockAlojamientos[1].nombre,
+                    precioPorNoche: mockAlojamientos[1].precioPorNoche,
+                    cantHuespedesMax: mockAlojamientos[1].cantHuespedesMax,
+                    caracteristicas: mockAlojamientos[1].caracteristicas,
+                    direccion: mockAlojamientos[1].direccion,
+                });
+                //nose si hace falta...
+                const resultado2 = await alojamientoService.findById(111);
+                expect(resultado2).toEqual({
+                    nombre: mockAlojamientos[0].nombre,
+                    precioPorNoche: mockAlojamientos[0].precioPorNoche,
+                    cantHuespedesMax: mockAlojamientos[0].cantHuespedesMax,
+                    caracteristicas: mockAlojamientos[0].caracteristicas,
+                    direccion: mockAlojamientos[0].direccion,
+                });
+
+            });
+
+            it('Deberia retornar null si el alojamiento no existe', async () => {
+                alojamientoRepositoryMock.findById.mockResolvedValue(null);
+
+                const resultado = await alojamientoService.findById(999);
+
+                expect(alojamientoRepositoryMock.findById).toHaveBeenCalledWith(999);
+                expect(resultado).toBeNull();
+            });
+
+        });
 });
 
 

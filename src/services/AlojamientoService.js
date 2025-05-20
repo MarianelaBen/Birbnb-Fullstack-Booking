@@ -31,6 +31,7 @@ export class AlojamientoService {
       limitNum
     );
 
+
     // 1) Filtrar por ubicación (ciudad o país, case-insensitive)
     if (ubicacion) {
       const loc = ubicacion.toLowerCase();
@@ -42,7 +43,7 @@ export class AlojamientoService {
     }
 
     // Filtro de precio
-    if (precioMinimo !== null && precioMaximo !== null) {
+    if (precioMinimo != null && precioMaximo != null) {
       alojamientos = alojamientos.filter((a) =>
         a.tuPrecioEstaDentroDe(precioMinimo, precioMaximo)
       );
@@ -59,7 +60,7 @@ export class AlojamientoService {
     }
 
     // Filtro de capacidad de huéspedes
-    if (cantHuespedesPermitidos !== null) {
+    if (cantHuespedesPermitidos != null) {
       alojamientos = alojamientos.filter((a) =>
         a.puedenAlojarse(cantHuespedesPermitidos)
       );

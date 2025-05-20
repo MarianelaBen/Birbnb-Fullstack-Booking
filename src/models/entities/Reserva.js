@@ -7,21 +7,13 @@ export class Reserva {
 
     constructor(huespedReservador, alojamiento, rangoFechas) {
         this.fechaAlta = new Date();
-        this._estado = EstadoReserva.PENDIENTE;
+        this.estado = EstadoReserva.PENDIENTE;
         this.huespedReservador = huespedReservador;
         this.alojamiento = alojamiento;
         this.rangoFechas = rangoFechas;
         this.precioPorNoche = alojamiento.getPrecioPorNoche();
         this.registroDeCambiosDeEstado = [];
     }
-
-    // ID con getter y setter
-    // get id() {
-    //     return this.#id;
-    // }
-    // set id(value) {
-    //     this.#id = value;
-    // }
 
     actualizarEstado(estadoReserva) {
         this.estado = estadoReserva;

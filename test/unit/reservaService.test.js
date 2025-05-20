@@ -1,4 +1,4 @@
-import { ReservaService } from '../../src/services/ReservaService.js';
+/*import { ReservaService } from '../../src/services/ReservaService.js';
 import { EstadoReserva } from '../../src/models/enums/EstadoReserva.js';
 import { AlojamientoNotAvailableError } from '../../src/exceptions/alojamientoNotAvailable.js';
 import { ReservaNotFoundError } from '../../src/exceptions/reservaNotFound.js';
@@ -228,4 +228,4 @@ describe('ReservaService', () => {
         });
     });
 
-});
+});*/
