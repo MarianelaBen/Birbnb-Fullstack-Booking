@@ -5,7 +5,7 @@ import { Notificacion } from "../entities/Notificacion.js";
 
 const { Schema, model } = mongoose;
 
-// Definición del esquema de Notificación acorde a la entidad
+// Definicion del esquema de Notificacion acorde a la entidad
 const notificacionSchema = new Schema(
   {
     usuario: {

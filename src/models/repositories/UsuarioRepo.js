@@ -6,6 +6,7 @@ import { RangoFechas } from "../entities/RangoFechas.js";
 import { ReservaNotFoundError } from "../../exceptions/reservaNotFound.js";
 import { MongoDBClient } from "../../config/dbManager.js";
 import { getUsuarioModel } from "../schemas/usuarioSchema.js";
+
 export class UsuariosRepository {
   async save(reserva) {
     const reservas = await this.findAll()
