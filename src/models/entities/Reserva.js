@@ -21,7 +21,6 @@ export class Reserva {
     actualizarEstado(estadoReserva) {
         this.estado = estadoReserva.estado;
         this.registroDeCambiosDeEstado.push(estadoReserva);
-        FactoryNotificacion.crearSegunReserva(this);
     }
 
     tieneAnfitrionA(anfitrionId) {

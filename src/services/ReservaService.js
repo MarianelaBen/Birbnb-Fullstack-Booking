@@ -7,12 +7,14 @@ import { modelNames } from "../models/schemas/constants.js";
 import { ReservaIsCancelled } from "../exceptions/reservaExceptions.js";
 import { ReservaNotFoundError } from "../exceptions/reservaNotFound.js";
 import { CambioEstadoReserva } from "../models/entities/CambioEstadoReserva.js";
+import { FactoryNotificacion } from "../models/entities/FactoryNotificacion.js";
 
 export class ReservaService {
 
-    constructor(reservaRepository, alojamientoRepository) {
+    constructor(reservaRepository, alojamientoRepository, notificationRepository) {
         this.reservaRepository = reservaRepository;
         this.alojamientoRepository = alojamientoRepository;
+        this.notificationRepository = notificationRepository;
     }
 
     async findById(id, userId) {
@@ -33,8 +35,12 @@ export class ReservaService {
         const reserva = new Reserva(huesped, _alojamiento, _rangoFechas)
 
         reserva.actualizarEstado(new CambioEstadoReserva(new Date(), EstadoReserva.PENDIENTE, huesped))
-
+        console.log(reserva)
         const nuevaReserva = await this.reservaRepository.save(reserva)
+        const newNotification = FactoryNotificacion.crearSegunReserva(nuevaReserva)
+        console.log(newNotification)
+        this.notificationRepository.save(newNotification)
+
         return this.toDTO(nuevaReserva)
     }
 
@@ -53,6 +59,8 @@ export class ReservaService {
         // Cambio de estado en lugar de borrado
         reserva.actualizarEstado(new CambioEstadoReserva(new Date(), EstadoReserva.CANCELADA, huespedId))
         await this.reservaRepository.save(reserva);
+        const newNotification = FactoryNotificacion.crearSegunReserva(reserva)
+        this.notificationRepository.save(newNotification)
 
         return true;
     }
@@ -64,6 +72,8 @@ export class ReservaService {
         }
         reserva.actualizarEstado(new CambioEstadoReserva(new Date(), EstadoReserva.CONFIRMADA, userId))
         await this.reservaRepository.save(reserva)
+        const newNotification = FactoryNotificacion.crearSegunReserva(reserva)
+        this.notificationRepository.save(newNotification)
         return this.toDTO(reserva)
     }
 
