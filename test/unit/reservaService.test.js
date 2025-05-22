@@ -3,12 +3,14 @@ import { EstadoReserva } from '../../src/models/enums/EstadoReserva.js';
 import { AlojamientoNotAvailableError } from '../../src/exceptions/alojamientoNotAvailable.js';
 import { ReservaNotFoundError } from '../../src/exceptions/reservaNotFound.js';
 import { jest } from "@jest/globals"
-import {ReservaIsCancelled} from "../../src/exceptions/reservaExceptions.js";
+import { ReservaIsCancelled } from "../../src/exceptions/reservaExceptions.js";
+import { Reserva } from '../../src/models/entities/Reserva.js';
 
 describe('ReservaService', () => {
     let reservaService;
     let mockReservaRepository;
     let mockAlojamientoRepository;
+    let mockNotificationRepository;
     let mockAlojamiento;
     let mockHuesped;
     let mockRangoFechas;
@@ -27,6 +29,15 @@ describe('ReservaService', () => {
             update: jest.fn(),
             findAll: jest.fn(),
             findByIdPopulateReservas: jest.fn(),
+        };
+        mockNotificationRepository = {
+            findAll: jest.fn(),
+            findByPage: jest.fn(),
+            findById: jest.fn(),
+            save: jest.fn(),
+            update: jest.fn(),
+            countAll: jest.fn(),
+            create: jest.fn(),
         };
 
         mockAlojamiento = {
@@ -47,7 +58,7 @@ describe('ReservaService', () => {
             fechaFin: new Date('2023-12-10')
         };
 
-        reservaService = new ReservaService(mockReservaRepository, mockAlojamientoRepository);
+        reservaService = new ReservaService(mockReservaRepository, mockAlojamientoRepository, mockNotificationRepository);
 
     });
 
@@ -69,7 +80,7 @@ describe('ReservaService', () => {
                 return reserva;
             });
             //Duda, no puedo pasar mockRangoFechas directamente?
-            const resultado = await reservaService.create(mockHuesped, mockAlojamiento.id, {desde: mockRangoFechas.fechaInicio,hasta: mockRangoFechas.fechaFin});
+            const resultado = await reservaService.create(mockHuesped, mockAlojamiento.id, { desde: mockRangoFechas.fechaInicio, hasta: mockRangoFechas.fechaFin });
 
             expect(mockAlojamiento.estasDisponibleEn).toHaveBeenCalledWith(mockRangoFechas);
             expect(resultado.huesped).toEqual(mockHuesped);
@@ -118,10 +129,10 @@ describe('ReservaService', () => {
             });
         });
 
-       it('Deberia devolver null si la reserva no existe', async () => {
-           mockReservaRepository.findById.mockResolvedValue(null);
-           await expect(reservaService.findById(999, 1)).rejects.toThrow(ReservaNotFoundError); //999 (puede ser cualquiera que no exista)
-       })
+        it('Deberia devolver null si la reserva no existe', async () => {
+            mockReservaRepository.findById.mockResolvedValue(null);
+            await expect(reservaService.findById(999, 1)).rejects.toThrow(ReservaNotFoundError); //999 (puede ser cualquiera que no exista)
+        })
     });
 
     describe('findAll', () => {
@@ -181,15 +192,8 @@ describe('ReservaService', () => {
         })
 
         it('Deberia cancelar la reserva si todavía no empezó', async () => {
-            const mockReserva = {
-                id: 1,
-                rangoFechas: { fechaInicio: new Date(Date.now() + 1000000) },
-                estado: EstadoReserva.CONFIRMADA,
-                actualizarEstado: function(nuevoEstado) {
-                    this.estado = nuevoEstado;
-                }
-            };
-
+            const mockReserva = new Reserva(1, mockAlojamiento, { fechaInicio: new Date(Date.now() + 1000000) })
+            mockReserva.estado = "CONFIRMADA"
 
             mockReservaRepository.findById.mockResolvedValue(mockReserva);
             mockReservaRepository.save.mockResolvedValue(true);
@@ -230,7 +234,7 @@ describe('ReservaService', () => {
             };
 
             mockReservaRepository.findByIdPopulatedAlojamiento.mockResolvedValue(reservaCancelada);
-                await expect(reservaService.update(1, fechas, userId)).rejects.toThrow(ReservaIsCancelled);
+            await expect(reservaService.update(1, fechas, userId)).rejects.toThrow(ReservaIsCancelled);
 
         });
 
@@ -260,8 +264,8 @@ describe('ReservaService', () => {
                 huespedReservador: userId,
                 alojamiento: {
                     reservas: [
-                        { id: 1, reservaValida: () => true },{ id: 2, reservaValida: () => true }]
-                            },
+                        { id: 1, reservaValida: () => true }, { id: 2, reservaValida: () => true }]
+                },
             };
             mockReservaRepository.findByIdPopulatedAlojamiento.mockResolvedValue(mockReserva);
             mockReservaRepository.save.mockResolvedValue(true);

@@ -1,8 +1,9 @@
 import { Reserva } from "../../src/models/entities/Reserva.js";
 import { EstadoReserva } from "../../src/models/enums/EstadoReserva.js";
-import {FactoryNotificacion} from "../../src/models/entities/FactoryNotificacion.js";
+import { FactoryNotificacion } from "../../src/models/entities/FactoryNotificacion.js";
 import { RangoFechas } from "../../src/models/entities/RangoFechas.js";
-import {jest} from "@jest/globals";
+import { jest } from "@jest/globals";
+import { CambioEstadoReserva } from "../../src/models/entities/CambioEstadoReserva.js";
 
 describe('Reserva', () => {
     let huesped;
@@ -12,21 +13,23 @@ describe('Reserva', () => {
 
     beforeEach(() => {
         FactoryNotificacion.crearSegunReserva = jest.fn();
-        huesped = {nombre: "Carlos"};
+        huesped = { nombre: "Carlos" };
         alojamiento = {
             getPrecioPorNoche: () => 150,
         };
-        rangoFechas = {fechaInicio: "2025-06-01", fechaFin: "2025-06-05"};
+        rangoFechas = { fechaInicio: "2025-06-01", fechaFin: "2025-06-05" };
         reserva = new Reserva(huesped, alojamiento, rangoFechas);
     });
 
     test('Actualiza el estado y registra el cambio, ademas notifica',
         () => {
-            reserva.actualizarEstado(EstadoReserva.CONFIRMADA);
+            const cambioEstadoMock = new CambioEstadoReserva(new Date(), EstadoReserva.CONFIRMADA, 1)
+            reserva.actualizarEstado(cambioEstadoMock);
 
             expect(reserva.estado).toBe(EstadoReserva.CONFIRMADA);
-            expect(reserva.registroDeCambiosDeEstado).toContain(EstadoReserva.CONFIRMADA);
-            expect(FactoryNotificacion.crearSegunReserva).toHaveBeenCalledWith(reserva);
+            expect(reserva.registroDeCambiosDeEstado).toContain(cambioEstadoMock);
+            // expect(FactoryNotificacion.crearSegunReserva).toHaveBeenCalledWith(reserva);
+            // lo elimino porque esto se hace en el service al final (no sé si está bien)
         });
 
     describe('reservaValida', () => {

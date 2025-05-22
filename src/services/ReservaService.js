@@ -35,10 +35,8 @@ export class ReservaService {
         const reserva = new Reserva(huesped, _alojamiento, _rangoFechas)
 
         reserva.actualizarEstado(new CambioEstadoReserva(new Date(), EstadoReserva.PENDIENTE, huesped))
-        console.log(reserva)
         const nuevaReserva = await this.reservaRepository.save(reserva)
         const newNotification = FactoryNotificacion.crearSegunReserva(nuevaReserva)
-        console.log(newNotification)
         this.notificationRepository.save(newNotification)
 
         return this.toDTO(nuevaReserva)
