@@ -3,6 +3,7 @@ import { EstadoReserva } from '../../src/models/enums/EstadoReserva.js';
 import { AlojamientoNotAvailableError } from '../../src/exceptions/alojamientoNotAvailable.js';
 import { ReservaNotFoundError } from '../../src/exceptions/reservaNotFound.js';
 import { jest } from "@jest/globals"
+import {ReservaIsCancelled} from "../../src/exceptions/reservaExceptions.js";
 
 describe('ReservaService', () => {
     let reservaService;
@@ -161,12 +162,12 @@ describe('ReservaService', () => {
     });
 
     describe('delete', () => {
-       /* it('Deberia devolver "reserva_inexistente" si no se encuentra', async () => {
+        it('Deberia devolver "reserva_inexistente" si no se encuentra', async () => {
             mockReservaRepository.findById.mockResolvedValue(null);
 
             const resultado = await reservaService.delete(1);
             expect(resultado).toBe('reserva_inexistente');
-        });*/
+        });
 
         it('Deberia devolver "reserva_iniciada" si ya empezó', async () => {
             const mockReserva = {
@@ -221,17 +222,17 @@ describe('ReservaService', () => {
 
         });
 
-        /*it('Deberia lanzar ReservaIsCancelled si la reserva está cancelada', async () => {
+        it('Deberia lanzar ReservaIsCancelled si la reserva está cancelada', async () => {
             const reservaCancelada = {
                 id: 1,
                 estado: EstadoReserva.CANCELADA,
                 huespedReservador: userId,
             };
-            //DUDA si hago try catch funciona. Si no, me tira el error en la consola pero Jest no lo atrapa entonces no "PASA" el test.
-            mockReservaRepository.findByIdPopulatedAlojamiento.mockResolvedValue(reservaCancelada);
-            await expect(reservaService.update(1, fechas, userId)).rejects.toThrowError(ReservaIsCancelled);
 
-        });*/
+            mockReservaRepository.findByIdPopulatedAlojamiento.mockResolvedValue(reservaCancelada);
+                await expect(reservaService.update(1, fechas, userId)).rejects.toThrow(ReservaIsCancelled);
+
+        });
 
         it('Deberia dar error si el alojamiento no está disponible en las nuevas fechas', async () => {
             const mockReserva = {
@@ -266,7 +267,7 @@ describe('ReservaService', () => {
             mockReservaRepository.save.mockResolvedValue(true);
 
             const resultado = await reservaService.update(1, fechas, userId);
-            console.log(resultado);
+
             expect(resultado.id).toBe(1);
             //convierto el date que me devuelve "update" a un String, sino no los puedo comparar.
             expect(resultado.rangoFechas.fechaInicio.toISOString().slice(0, 10)).toBe(fechas.desde);
