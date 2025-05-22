@@ -10,11 +10,9 @@ export class NotificacionController {
 
   async findAll(req, res, next) {
     try {
-      const usuarioId = req.query.usuario ? Number(req.query.usuario) : null;
-
-      let leidasParam = null;
+      const usuarioId = req.user.id
+      let leidasParam = false;
       if (req.query.leidas === "true") leidasParam = true;
-      if (req.query.leidas === "false") leidasParam = false;
 
       const page = req.query.page ?? 1;
       const limit = req.query.limit ?? 10;
@@ -31,7 +29,7 @@ export class NotificacionController {
         throw new NotificacionNotFoundError();
       }
 
-        res.json(notificacionesPaginadas);
+      res.json(notificacionesPaginadas);
     } catch (error) {
       next(error);
     }
@@ -39,7 +37,7 @@ export class NotificacionController {
 
   async findById(req, res, next) {
     try {
-      const id = Number(req.params.id);
+      const id = req.params.id;
       const notificacion = await this.notificacionService.findById(id);
       if (!notificacion) {
         throw new NotificacionNotFoundError();
@@ -63,7 +61,7 @@ export class NotificacionController {
     }
   }
 
-    async create(req, res, next) {
+  async create(req, res, next) {
     try {
       const dto = {
         mensaje: req.body.mensaje,

@@ -11,12 +11,14 @@ export class NotificacionService {
         let lista = await this.notificacionRepository.findAll();
 
         // 2) Filtrar por usuario, si lo pasaron
-        if (usuarioId !== null) {
-            lista = lista.filter(n => n.usuario.id === usuarioId);
+        if (usuarioId != null) {
+            lista = lista.filter(n => {
+                return n.usuario.equals(usuarioId)
+            });
         }
 
         // 3) Filtrar por leídas/no leídas, si lo pasaron
-        if (leidas !== null) {
+        if (leidas != null) {
             lista = lista.filter(n => n.leida === leidas);
         }
 
@@ -75,11 +77,11 @@ export class NotificacionService {
     }
 
     async create(dto) {
-    if (!dto.mensaje || !dto.usuario) {
-      throw new Error("Mensaje y usuario son obligatorios.");
+        if (!dto.mensaje || !dto.usuario) {
+            throw new Error("Mensaje y usuario son obligatorios.");
+        }
+        const nuevaNotificacion = await this.notificacionRepository.create(dto);
+        return nuevaNotificacion;
     }
-    const nuevaNotificacion = await this.notificacionRepository.create(dto);
-    return nuevaNotificacion;
-  }
 
 }
