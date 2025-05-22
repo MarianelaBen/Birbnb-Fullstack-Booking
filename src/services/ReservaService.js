@@ -17,7 +17,7 @@ export class ReservaService {
     async findById(id, userId) {
         const reserva = await this.reservaRepository.findById(id);
         if (reserva == null || !reserva.huespedReservador.equals(userId)) {
-            throw new ReservaNotFoundError(reserva.id)
+            throw new ReservaNotFoundError(id)
         }
         return this.toDTO(reserva);
     }
@@ -36,6 +36,10 @@ export class ReservaService {
 
     async delete(id) {
         const reserva = await this.reservaRepository.findById(id);
+
+        if (!reserva) {
+            return 'reserva_inexistente';
+        }
 
         const inicio = new Date(reserva.rangoFechas.fechaInicio).getTime();
         if (inicio <= Date.now()) {
@@ -79,13 +83,12 @@ export class ReservaService {
 
     async update(id, nuevasFechas, userId) {
         const reserva = await this.reservaRepository.findByIdPopulatedAlojamiento(id);
-
         if (!reserva || !reserva.huespedReservador.equals(userId)) { throw new ReservaNotFoundError(id) };
-
         if (reserva.estado === EstadoReserva.CANCELADA) {
-            throw new ReservaIsCancelled(id);
-        }
 
+            throw new ReservaIsCancelled(id);
+
+        }
         const _nuevasFechas = new RangoFechas(new Date(nuevasFechas.desde), new Date(nuevasFechas.hasta))
         const alojamiento = reserva.alojamiento;
         const disponible = alojamiento.reservas.every(r => r.id === reserva.id || r.reservaValida(_nuevasFechas));
