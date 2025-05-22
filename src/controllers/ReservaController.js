@@ -49,12 +49,18 @@ export class ReservaController {
 
     async delete(req, res) { //agregar middlewares
         const id = req.params.id;
-        const eliminado = await this.reservaService.delete(id);
+        const eliminado = await this.reservaService.delete(id, req.user.id);
         if (eliminado === 'reserva_inexistente')
             return res.status(404).json({ res: 'err', msg: "Reserva no encontrada" });
         if (eliminado === 'reserva_iniciada')
             return res.status(403).json({ res: 'err', msg: "Operación no disponible" });
         res.status(204).send();
+    };
+
+    async confirm(req, res) { //agregar middlewares
+        const id = req.params.id;
+        const reserva = await this.reservaService.confirmarReserva(id, req.user.id);
+        res.status(204).send({ res: 'ok', data: reserva });
     };
 
     async update(req, res) {

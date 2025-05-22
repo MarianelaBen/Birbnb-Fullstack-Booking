@@ -14,6 +14,10 @@ export class Alojamiento {
     // this.reservas = [];
   }
 
+  esDeAnfitrion(anfitrionId) {
+    return this.anfitrion.equals(anfitrionId)
+  }
+
   estasDisponibleEn(rangoDeFechas) {
     return this.reservas.every(
       (reserva) => (reserva.reservaValida(rangoDeFechas))

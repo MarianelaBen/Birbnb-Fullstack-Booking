@@ -59,6 +59,16 @@ routes.forEach(r => {
 server.configureRoutes();
 server.launch();
 
+// nodeCron("* * * *", async () => {
+//     reservas = reservaRepo.findAll()
+//     reservas.forEach(reserva => {
+//         const fechaAValidar = new Date()
+//         fechaAValidar.setDate(fechaAValidar.getDate() + 1)
+//         if(reserva.fechaInicio.getTime() <  fechaAValidar.getTime()) {
+//             Notifica.createNotificaion
+//         }
+//     })
+// })
 
 
 /*app.get("/healthcheck", (req, res) => {

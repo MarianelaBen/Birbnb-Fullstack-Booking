@@ -1,4 +1,7 @@
+import { ReservaNotFoundError } from "../../exceptions/reservaNotFound.js";
 import { EstadoReserva } from "../enums/EstadoReserva.js";
+import { cambioEstadoReservaSchema } from "../schemas/cambioEstadoReservaSchema.js";
+import { CambioEstadoReserva } from "./CambioEstadoReserva.js";
 import { FactoryNotificacion } from "./FactoryNotificacion.js";
 import { RangoFechas } from "./RangoFechas.js";
 
@@ -16,9 +19,13 @@ export class Reserva {
     }
 
     actualizarEstado(estadoReserva) {
-        this.estado = estadoReserva;
+        this.estado = estadoReserva.estado;
         this.registroDeCambiosDeEstado.push(estadoReserva);
         FactoryNotificacion.crearSegunReserva(this);
+    }
+
+    tieneAnfitrionA(anfitrionId) {
+        return this.alojamiento.esDeAnfitrion(anfitrionId)
     }
 
     reservaValida(nuevoRango) {

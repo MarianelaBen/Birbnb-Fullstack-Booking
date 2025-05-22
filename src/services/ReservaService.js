@@ -6,6 +6,7 @@ import { EstadoReserva } from "../models/enums/EstadoReserva.js";
 import { modelNames } from "../models/schemas/constants.js";
 import { ReservaIsCancelled } from "../exceptions/reservaExceptions.js";
 import { ReservaNotFoundError } from "../exceptions/reservaNotFound.js";
+import { CambioEstadoReserva } from "../models/entities/CambioEstadoReserva.js";
 
 export class ReservaService {
 
@@ -29,12 +30,15 @@ export class ReservaService {
         const disponible = _alojamiento.estasDisponibleEn(_rangoFechas);
         if (!disponible) { throw new AlojamientoNotAvailableError(_alojamiento) }; //error se arroja aca porque se relaciona con nuestra logica de negocio
 
-        const nuevaReserva = await this.reservaRepository.save(new Reserva(huesped, _alojamiento, _rangoFechas))
+        const reserva = new Reserva(huesped, _alojamiento, _rangoFechas)
 
+        reserva.actualizarEstado(new CambioEstadoReserva(new Date(), EstadoReserva.PENDIENTE, huesped))
+
+        const nuevaReserva = await this.reservaRepository.save(reserva)
         return this.toDTO(nuevaReserva)
     }
 
-    async delete(id) {
+    async delete(id, huespedId) {
         const reserva = await this.reservaRepository.findById(id);
 
         if (!reserva) {
@@ -47,10 +51,20 @@ export class ReservaService {
         }
 
         // Cambio de estado en lugar de borrado
-        reserva.actualizarEstado(EstadoReserva.CANCELADA)
+        reserva.actualizarEstado(new CambioEstadoReserva(new Date(), EstadoReserva.CANCELADA, huespedId))
         await this.reservaRepository.save(reserva);
 
         return true;
+    }
+
+    async confirmarReserva(reservaId, userId) {
+        const reserva = await this.reservaRepository.findByIdPopulatedAlojamiento(reservaId)
+        if (!reserva.tieneAnfitrionA(userId) || reserva.estado === EstadoReserva.CANCELADA) {
+            throw new ReservaNotFoundError()
+        }
+        reserva.actualizarEstado(new CambioEstadoReserva(new Date(), EstadoReserva.CONFIRMADA, userId))
+        await this.reservaRepository.save(reserva)
+        return this.toDTO(reserva)
     }
 
 

@@ -49,6 +49,15 @@ export default function reservaRoutes(getController) {
     }
   });
 
+  // Confirmar reserva
+  router.put('/reservas/:id/confirm', validateJwt, validateAnfitrion, async (req, res, next) => {
+    try {
+      await getController(ReservaController).confirm(req, res);
+    } catch (err) {
+      next(err);
+    }
+  });
+
   // Actualizar fechas de una reserva existente
   router.put('/reservas/:id', validateJwt, validateHuesped, async (req, res, next) => {
     try {
@@ -59,7 +68,7 @@ export default function reservaRoutes(getController) {
   });
 
   // Cancelar/eliminar una reserva
-  router.delete('/reservas/:id', async (req, res, next) => {
+  router.delete('/reservas/:id', validateJwt, validateHuesped, async (req, res, next) => {
     try {
       await getController(ReservaController).delete(req, res);
     } catch (err) {
