@@ -9,7 +9,7 @@ export class AlojamientoController {
   async create(req, res, next) {
     try {
       const alojamiento = await this.alojamientoService.create({ ...req.body }, req.user.id)
-      res.send({ res: 'ok', data: alojamiento })
+      res.send(alojamiento)
 
     } catch (error) {
       next(error)
@@ -54,7 +54,7 @@ export class AlojamientoController {
       if (alojamientos.data.length === 0) {
         res.status(204)
       }
-      res.json({ res: 'ok', data: alojamientos });
+      res.json(alojamientos);
     } catch (error) {
       next(error);
     }

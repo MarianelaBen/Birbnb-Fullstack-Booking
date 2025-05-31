@@ -28,7 +28,7 @@ export class ReservaController {
     async findByAnfitrion(req, res) {
         const userId = req.user.id
         const reservas = await this.reservaService.findByAnfitrion(userId)
-        res.json({ res: 'ok', data: reservas })
+        res.json(reservas)
     }
 
     async create(req, res, next) {
@@ -44,7 +44,7 @@ export class ReservaController {
 
         const nuevaReserva = await this.reservaService.create(req.user.id, alojamiento, rangoFechas)
 
-        res.status(200).json({ data: nuevaReserva }); //si salio todo bien
+        res.status(200).json(nuevaReserva); //si salio todo bien
     }
 
     async delete(req, res) { //agregar middlewares
@@ -60,7 +60,7 @@ export class ReservaController {
     async confirm(req, res) { //agregar middlewares
         const id = req.params.id;
         const reserva = await this.reservaService.confirmarReserva(id, req.user.id);
-        res.status(204).send({ res: 'ok', data: reserva });
+        res.status(204).send(reserva);
     };
 
     async update(req, res) {
@@ -81,7 +81,7 @@ export class ReservaController {
             return res.status(400).json({ error: "No se puede modificar la reserva" });
         }
 
-        return res.status(200).json({ data: modificacion });
+        return res.status(200).json(modificacion);
 
     }
 

@@ -22,7 +22,7 @@ export class UsuarioController {
             maxAge: 24 * 60 * 60 * 1000 * 15
         });
 
-        res.send({ res: 'ok', data: user })
+        res.send(user)
     }
 
     async login(req, res) {
@@ -36,7 +36,7 @@ export class UsuarioController {
                 maxAge: 24 * 60 * 60 * 1000 * 15
             });
 
-            return res.send({ res: 'ok', data: user })
+            return res.send(user)
         }
         res.status(500).send({ res: 'err', code: "UNEXPECTED_ERROR" })
     }
@@ -47,7 +47,7 @@ export class UsuarioController {
             if (user == null) {
                 throw new Error("usuario no encontrado")
             }
-            res.send({ res: 'ok', data: user })
+            res.send(user)
         } else {
             res.status(403).send({ res: 'err', code: 'UNAUTHORIZED', msg: 'this endpoint is not available without being logged in' })
         }
