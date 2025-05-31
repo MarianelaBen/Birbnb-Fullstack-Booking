@@ -51,7 +51,7 @@ export class AlojamientoController {
       const alojamientos = await this.alojamientoService.findAll(filtros);
 
       //si no hay datos, lanzo Not Found
-      if (Array.isArray(alojamientos.data) && alojamientos.data.length === 0) {
+      if (alojamientos.data.length === 0) {
         res.status(204)
       }
       res.json({ res: 'ok', data: alojamientos });

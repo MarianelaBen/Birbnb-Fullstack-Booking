@@ -51,7 +51,6 @@ export class AlojamientoService {
 
     // Filtro de características
     if (
-      Array.isArray(caracteristicasEspeciales) &&
       caracteristicasEspeciales.length > 0
     ) {
       alojamientos = alojamientos.filter((a) =>
