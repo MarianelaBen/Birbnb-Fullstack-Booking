@@ -6,3 +6,37 @@
     --azulito: #1B4079;
     --grisesito: #3C3C3C;
 }
+
+
+.footer{
+    display: flex;
+    justify-content:space-evenly;
+    padding: 20px 40px;
+    align-items: flex-start;
+    color: var(--cremita);
+    background-color: var(--azulito);
+}
+
+.footer-section{
+    display: flex;
+    gap: 10px;
+    background: transparent;
+    flex-direction: column;
+}
+
+
+.footer-section .redes {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.footer-section .contacto {
+    padding-bottom: 15px;
+}
+
+.center svg {
+    width: 32px;
+    height: 32px; 
+}
+
