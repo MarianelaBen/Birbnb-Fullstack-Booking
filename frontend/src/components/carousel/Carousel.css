@@ -6,3 +6,9 @@
     --azulito: #1B4079;
     --grisesito: #3C3C3C;
 }
+
+.alojamientos-carousel{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}

@@ -11,9 +11,9 @@ function App() {
     <div className="App">
       <Header></Header>
       <main className="main">
-
-      </main>
       <Carousel></Carousel>
+      </main>
+
       <Footer></Footer>
     </div>
   );
