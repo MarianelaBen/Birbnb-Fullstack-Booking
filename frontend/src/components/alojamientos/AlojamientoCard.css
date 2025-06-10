@@ -1,3 +1,12 @@
+:root {
+    --sombra: 0 1px 2px #0080001a;
+    --celestito: #00BBF9;
+    --cremita: #eef5f7;
+    --rosita: #EE4266;
+    --azulito: #1B4079;
+    --grisesito: #3C3C3C;
+}
+
 .card {
   max-width: 24rem;
   border-radius: 0.5rem;
@@ -40,7 +49,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   background-color: #cffafe; /* cyan-100 */
-  color: #155e75; /* cyan-800 */
+  color: var(--azulito); /* cyan-800 */
   border-radius: 0.25rem;
 }
 
@@ -58,7 +67,7 @@
 
 .card-button {
   padding: 0.625rem 1.25rem;
-  background-color: #0e7490; /* cyan-700 */
+  background-color: var(--azulito);
   color: white;
   font-size: 0.875rem;
   font-weight: 500;
@@ -67,5 +76,6 @@
 }
 
 .card-button:hover {
-  background-color: #155e75; /* cyan-800 */
+    transition: 0.5s;
+  background-color: var(--celestito); /* cyan-800 */
 }

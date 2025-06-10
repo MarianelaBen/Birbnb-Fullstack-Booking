@@ -1,16 +1,16 @@
 import './AlojamientoCard.css'
 
-export default function AlojamientoCard(){
+export default function AlojamientoCard({aAlojamiento}){
     return (
     <div className="card">
       <img
-        src="/images/products/apple-watch.png"
-        alt="Apple Watch Series 7 in colors pink, silver, and black"
+        src={aAlojamiento.image}
+        alt= {aAlojamiento.title}
         className="card-image"
       />
       <a href="#">
         <h5 className="card-title">
-          Apple Watch Series 7 GPS, Aluminium Case, Starlight Sport
+          {aAlojamiento.title}
         </h5>
       </a>
       <div className="card-rating">
@@ -35,8 +35,8 @@ export default function AlojamientoCard(){
         <span className="rating-text">5.0</span>
       </div>
       <div className="card-footer">
-        <span className="card-price">$599</span>
-        <a href="#" className="card-button">Add to cart</a>
+        <span className="card-price">{aAlojamiento.price}</span>
+        <a href="#" className="card-button">Reservar</a>
       </div>
     </div>
   );
