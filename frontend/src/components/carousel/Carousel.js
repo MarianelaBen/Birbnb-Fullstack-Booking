@@ -2,11 +2,11 @@ import { alojamientos } from '../../mockData/alojamientos';
 import AlojamientoCard from '../alojamientos/AlojamientoCard';
 import './Carousel.css'
 
-function Carousel(){
-    return(
+function Carousel({ alojamientos }) {
+    return (
         <div className="alojamientos-carousel">
-            {alojamientos.map((alojamiento) =>
-                <AlojamientoCard aAlojamiento = {alojamiento}/>
+            {alojamientos.map((alojamiento, index) =>
+                <AlojamientoCard key={index} aAlojamiento={alojamiento} />
             )}
         </div>
     )
