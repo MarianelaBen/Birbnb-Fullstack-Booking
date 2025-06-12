@@ -1,19 +1,19 @@
-import Header from '../../components/header/Header'
+import Header from "../../components/header/Header";
 import { useParams } from "react-router-dom";
-import { alojamientos } from "../../mockData/alojamientos"
+import { alojamientos } from "../../mockData/alojamientos";
 
-export function AlojamientoDetailPage(){
+export function AlojamientoDetailPage() {
   const { title } = useParams();
-  const alojamiento = alojamientos.find(a => a.title.toLowerCase() === title.toLowerCase());
+  const alojamiento = alojamientos.find(
+    (a) => a.title.toLowerCase() === title.toLowerCase()
+  );
 
   if (!alojamiento) return <div>Alojamiento no encontrado</div>;
 
-    return(
+  return (
     <>
-    <Header></Header>
-    <div>
-
-    </div>
+      <Header></Header>
+      <div></div>
     </>
-    )
+  );
 }

@@ -1,14 +1,15 @@
-import Header from "../../components/header/Header"
+import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
 import Carousel from "../../components/carousel/Carousel";
 import React, { useState, useEffect } from "react";
-import {alojamientos} from "../../mockData/alojamientos";
+import { alojamientos as alojamientosMock  } from "../../mockData/alojamientos";
+import "./HomePage.css"
 
 export function HomePage() {
   const [alojamientos, setAlojamientos] = useState([]);
 
   useEffect(() => {
-    setAlojamientos(alojamientos);
+    setAlojamientos(alojamientosMock);
   }, []);
 
   const fetchAlojamientos = ({
@@ -18,7 +19,7 @@ export function HomePage() {
     max,
     caracteristicas,
   }) => {
-    const resultados = alojamientos.filter((a) => {
+    const resultados = alojamientosMock.filter((a) => {
       const titleLower = a.title.toLowerCase();
 
       const coincideLugar = !lugar || titleLower.includes(lugar.toLowerCase());
@@ -48,17 +49,19 @@ export function HomePage() {
     setAlojamientos(resultados);
   };
   return (
-    <>
-      {" "}
+    <div className="App">
+      {/* Usamos Header con logo + navbar */}
       <Header onSearch={fetchAlojamientos} />
+
       <main className="alojamientos-container">
-        {alojamientos.length === 0 ? (
+        {alojamientosMock.length === 0 ? (
           <p>No se encontraron alojamientos con esos filtros.</p>
         ) : (
-          <Carousel alojamientos={alojamientos} />
+          <Carousel alojamientos={alojamientosMock} />
         )}
       </main>
+
       <Footer />
-    </>
+    </div>
   );
 }
