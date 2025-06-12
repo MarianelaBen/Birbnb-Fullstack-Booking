@@ -11,7 +11,7 @@ function Header({onSearch}){
         </div>
         <Navbar onSearch={onSearch} />
             <div className='header-section right'>
-                <button className='menu-icon'>Convertite en anfitrion</button>
+                <button className='menu-icon'>Convertite en anfitrión</button>
                 <button className='menu-icon'>☰</button>
             </div>
         </header>

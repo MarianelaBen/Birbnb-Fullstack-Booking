@@ -29,9 +29,12 @@ button{
     background-color: transparent;
     font-weight: bold;
     font-size: 0.875rem;
+    color: var(--azulito);
 
 }
 
 button:hover{
     cursor: pointer;
+    transition: 1s;
+    color: #0d51b7;
 }
