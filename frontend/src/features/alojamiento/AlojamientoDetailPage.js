@@ -1,6 +1,7 @@
-import Header from "../../components/header/Header";
 import { useParams } from "react-router-dom";
 import { alojamientos } from "../../mockData/alojamientos";
+import "./alojamientoDetailPage.css"
+import HeaderAlt from "../../components/header/HeaderAlt"
 
 export function AlojamientoDetailPage() {
   const { title } = useParams();
@@ -12,8 +13,8 @@ export function AlojamientoDetailPage() {
 
   return (
     <>
-      <Header></Header>
-      <div></div>
+        <HeaderAlt></HeaderAlt>
+
     </>
   );
 }

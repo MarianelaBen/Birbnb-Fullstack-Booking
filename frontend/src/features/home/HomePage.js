@@ -1,5 +1,4 @@
 import Header from "../../components/header/Header";
-import Footer from "../../components/footer/Footer";
 import Carousel from "../../components/carousel/Carousel";
 import React, { useState, useEffect } from "react";
 import { alojamientos as alojamientosMock  } from "../../mockData/alojamientos";
@@ -60,8 +59,6 @@ export function HomePage() {
           <Carousel alojamientos={alojamientosMock} />
         )}
       </main>
-
-      <Footer />
     </div>
   );
 }
