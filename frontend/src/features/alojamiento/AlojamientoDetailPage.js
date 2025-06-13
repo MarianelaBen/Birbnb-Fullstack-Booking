@@ -11,10 +11,28 @@ export function AlojamientoDetailPage() {
 
   if (!alojamiento) return <div>Alojamiento no encontrado</div>;
 
+
   return (
     <>
         <HeaderAlt></HeaderAlt>
+    <div className="detalle-container">
 
+      <div className="galeria">
+        <div className="column">
+          <img alt="" src={alojamiento.image}></img>
+        </div>
+        <div className="column">
+          <img alt="" src={alojamiento.image2}></img>
+          <img alt="" src={alojamiento.image3}></img>
+
+        </div>
+        <div className="column">
+          <img alt="" src={alojamiento.image4}></img>
+          <img alt="" src={alojamiento.image5}></img>
+
+        </div>
+      </div>
+    </div>
     </>
   );
 }
