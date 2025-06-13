@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { alojamientos } from "../../mockData/alojamientos";
 import "./alojamientoDetailPage.css"
 import HeaderAlt from "../../components/header/HeaderAlt"
+import FormularioReserva from "../reserva/formularioReserva";
 
 export function AlojamientoDetailPage() {
   const { title } = useParams();
@@ -33,6 +34,7 @@ export function AlojamientoDetailPage() {
         </div>
       </div>
       <h2>{alojamiento.title}</h2>
+      <FormularioReserva />
     </div>
     </>
   );
