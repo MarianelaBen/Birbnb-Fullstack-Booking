@@ -1,9 +1,13 @@
+.detalle-container{
+    margin: 0px 150px;
+}
+
 .galeria{
     display: flex;
     flex-wrap: wrap;
     padding: 5px;
-    border-radius: 20px;
-    margin: 0px 80px;
+    justify-content: center;
+
 }
 
 img{
@@ -19,12 +23,12 @@ img{
     margin-top: 5px;
 }
 
-
 @media (max-width: 800px){
     .column{
         flex: 50%;
     }
 }
+
 
 @media (max-width: 600px){
     .column{
@@ -32,6 +36,3 @@ img{
     }
 }
 
-.detalle-container{
-    padding: 0px 80px;
-}

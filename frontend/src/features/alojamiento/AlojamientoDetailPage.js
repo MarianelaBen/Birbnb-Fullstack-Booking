@@ -32,6 +32,7 @@ export function AlojamientoDetailPage() {
 
         </div>
       </div>
+      <h2>{alojamiento.title}</h2>
     </div>
     </>
   );
