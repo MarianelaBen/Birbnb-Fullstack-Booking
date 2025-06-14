@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./formularioReserva.css";
 
-export default function FormularioReserva() {
+function FormularioReserva( {onSubmit} ) {
 //useState agrega estado  a un componente 
     const [nombre, setNombre] = useState("");
     const [email, setEmail] = useState("");
@@ -9,65 +9,76 @@ export default function FormularioReserva() {
     const [fechaFin, setFechaFin] = useState("");
     const [cantPersonas, setCantPersonas] = useState(1); //que empiece en 1
 
-    const handleSubmit = (e) => {
+    const handleSubmit = (e) => { //e de evento, contiene info sobre la accion del usuario
         e.preventDefault(); //si no ponemos esto cada vez que apretas reservar se recarga la pagina
-        console.log("reserva enviada", {
+        if(onSubmit) {
+            onSubmit({
             nombre,
             email,
             fechaInicio,
             fechaFin,
             cantPersonas,
-        });
-
+            });   
+        }
     };
 
     return (
     <div className="formulario-reserva">
-        <h3>Reservar este alojamiento</h3>
         <form onSubmit={handleSubmit}>
+        <div className="fila-doble">
         <div>
-            <label>Nombre:</label>
+            <label className="form-label">Nombre: </label>
             <input
+                className="form-input"
                 type="text"
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
-                required //obligatorio
+                placeholder="Tu nombre"
+                required //obligatorio, se usa con form
             />
         </div>
 
         <div>
-            <label>Email:</label>
+            <label className="form-label">Email: </label>
             <input
+                className="form-input"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder="ejemplo@gmail.com"
+                required
+            />
+        </div>
+        </div>
+
+        <div className="fila-doble">
+        <div>
+            <label className="form-label">Fecha de inicio: </label>
+            <input
+                className="form-input"
+                type="date"
+                value={fechaInicio}
+                onChange={(e) => setFechaInicio(e.target.value)}
                 required
             />
         </div>
 
         <div>
-            <label>Fecha de inicio:</label>
+            <label className="form-label">Fecha de fin: </label>
             <input
-            type="date"
-            value={fechaInicio}
-            onChange={(e) => setFechaInicio(e.target.value)}
-            required
-            />
-        </div>
-
-        <div>
-            <label>Fecha de fin:</label>
-            <input
+                className="form-input"
                 type="date"
                 value={fechaFin}
                 onChange={(e) => setFechaFin(e.target.value)}
                 required
             />
         </div>
+        </div>
 
         <div>
-            <label>CantPersonas:</label>
+            <label className="form-label">Cantidad de personas: </label>
             <input
+                className="form-input"
                 type="number"
                 min="1"
                 value={cantPersonas}
@@ -76,10 +87,12 @@ export default function FormularioReserva() {
             />
         </div>
 
-        <button type="submit">Reservar</button>
+        <button type="submit" className="botonDeReservar">Reservar</button>
         
         </form>
     </div>
     
 );
 }
+
+export default FormularioReserva;

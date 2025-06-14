@@ -34,8 +34,10 @@ export function AlojamientoDetailPage() {
         </div>
       </div>
       <h2>{alojamiento.title}</h2>
-      <FormularioReserva />
+      <FormularioReserva /> 
     </div>
     </>
   );
 }
+
+//Linea 37 -> cuando integremos con backend vamos a poner una funcion que maneje que pasa si tocamos reservar
