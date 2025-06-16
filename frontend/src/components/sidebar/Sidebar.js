@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { alojamientos } from "../../mockData/alojamientos";
 import "./sidebar.css";
 import Col from "react-bootstrap/Col";
@@ -7,6 +7,7 @@ import Form from "react-bootstrap/Form";
 import ListGroup from "react-bootstrap/ListGroup";
 
 export function Sidebar() {
+  const navigate = useNavigate();
   const { title } = useParams();
   const alojamiento = alojamientos.find(
     (a) => a.title.toLowerCase() === title.toLowerCase()
@@ -22,7 +23,10 @@ export function Sidebar() {
     setSelectedImage(src);
     setShowModal(true);
   };
-
+  const handleReserve = () => {
+    // Redirige a la ruta /reserva donde sólo se renderiza el formulario
+    navigate("/reserva");
+  };
   return (
     <>
       {" "}
@@ -49,7 +53,8 @@ export function Sidebar() {
                 ))}
               </Form.Control>
             </Form.Group>
-        <button type="submit" className="botonDeReservar">Reservar ahora</button>
+        <button type="submit" className="botonDeReservar" onClick={handleReserve}>
+            Reservar ahora</button>
           </div>
           {/* Amenities */}
           <div className="amenities mb-4">
