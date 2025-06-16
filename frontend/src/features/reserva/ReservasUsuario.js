@@ -53,9 +53,7 @@ export function ReservasUsuario() {
 
             return (
               <Card key={idx} className="card-reservas bg-dark text-white mb-4"                   
-              onClick={()=>
-                    navigate(`/alojamiento/${reserva.alojamiento.nombre}`)
-                  }>
+>
        
                 <Card.Img
                   className="card-image-reservas"
@@ -66,7 +64,9 @@ export function ReservasUsuario() {
                 />
                 
                 <Card.ImgOverlay className="d-flex flex-column justify-content-between">
-                  <Card.Title className="text-shadow">
+                  <Card.Title className="text-shadow"               onClick={()=>
+                    navigate(`/alojamiento/${reserva.alojamiento.nombre}`)
+                  }>
                     {alojamiento.nombre}
                   </Card.Title>
 
