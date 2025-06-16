@@ -1,0 +1,102 @@
+.sidebar-col {
+  display: flex;
+  justify-content: center;
+}
+.sidebar {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.price-section {
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.amount {
+  font-size: 32px;
+  font-weight: 700;
+}
+.currency {
+  font-size: 18px;
+  color: #666;
+}
+.per-night {
+  font-size: 14px;
+  color: #999;
+}
+.huespedes-group .form-label,
+.huespedes-group .form-control {
+  font-size: 14px;
+}
+.reserve-btn {
+  width: 100%;
+  border-radius: 8px;
+  font-size: 16px;
+  padding: 12px 0;
+}
+
+.rating-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stars {
+  color: #ffc107;
+  font-size: 18px;
+}
+.reviews {
+  font-size: 14px;
+  color: #666;
+}
+
+.amenities-section h5 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.amenities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.amenity-item {
+  background-color: #f1f1f1;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.host-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.host-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.host-details .host-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+.host-details .host-since {
+  font-size: 14px;
+  color: #999;
+}
