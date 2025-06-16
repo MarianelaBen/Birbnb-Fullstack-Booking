@@ -34,11 +34,13 @@ export function Sidebar() {
         <div className="sidebar">
           {/* Precio y huéspedes */}
           <div className="price-box mb-4">
-                      <div className="price">
-            <span className="amount">{alojamiento.price.split(' USD')[0]}</span>
-            <span className="currency">USD</span>
-            <small className="per-night">/ 2 noches</small>
-          </div>
+            <div className="price">
+              <span className="amount">
+                {alojamiento.price.split(" USD")[0]}
+              </span>
+              <span className="currency">USD</span>
+              <small className="per-night">/ 2 noches</small>
+            </div>
             <Form.Group controlId="huespedesSelect" className="mb-3">
               <Form.Label>Huéspedes</Form.Label>
               <Form.Control
@@ -53,19 +55,22 @@ export function Sidebar() {
                 ))}
               </Form.Control>
             </Form.Group>
-        <button type="submit" className="botonDeReservar" onClick={handleReserve}>
-            Reservar ahora</button>
+            <button
+              type="submit"
+              className="botonDeReservar"
+              onClick={handleReserve}
+            >
+              Reservar ahora
+            </button>
           </div>
           {/* Amenities */}
-          <div className="amenities mb-4">
-            <h5>Amenities</h5>
-            <ListGroup variant="flush">
-              {alojamiento.caracteristicas.map((item, idx) => (
-                <ListGroup.Item key={idx} className="amenity-item">
-                  {item.replace(/_/g, " ")}
-                </ListGroup.Item>
-              ))}
-            </ListGroup>
+          <h5>Amenities</h5>
+          <div className="amenities-list">
+            {alojamiento.caracteristicas.map((item, idx) => (
+              <div key={idx} className="amenity-item">
+                {item.replace(/_/g, " ")}
+              </div>
+            ))}
           </div>
 
           {/* Anfitrión */}
@@ -82,7 +87,7 @@ export function Sidebar() {
               </div>
             </div>
           </div>
-          
+
           {/* Reseñas */}
           <div className="reviews mb-4">
             <span className="stars">
@@ -94,8 +99,6 @@ export function Sidebar() {
             </small>
           </div>
         </div>
-
-        
       </Col>
     </>
   );
