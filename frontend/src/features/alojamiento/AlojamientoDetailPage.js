@@ -25,8 +25,9 @@ export function AlojamientoDetailPage() {
   return (
     <>
       <HeaderAlt />
-              <h2 className="mt-4">{alojamiento.title}</h2>
+
       <Container className="detalle-container">
+              <h3 className="mt-4">{alojamiento.title}</h3>
         <Row className="content-row">
           <Gallery/>
           <Sidebar/>

@@ -4,7 +4,6 @@ import { alojamientos } from "../../mockData/alojamientos";
 import "./sidebar.css";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
 import ListGroup from "react-bootstrap/ListGroup";
 
 export function Sidebar() {
@@ -31,7 +30,11 @@ export function Sidebar() {
         <div className="sidebar">
           {/* Precio y huéspedes */}
           <div className="price-box mb-4">
-            <h3 className="mb-2">{alojamiento.price}</h3>
+                      <div className="price">
+            <span className="amount">{alojamiento.price.split(' USD')[0]}</span>
+            <span className="currency">USD</span>
+            <small className="per-night">/ 2 noches</small>
+          </div>
             <Form.Group controlId="huespedesSelect" className="mb-3">
               <Form.Label>Huéspedes</Form.Label>
               <Form.Control
@@ -46,22 +49,8 @@ export function Sidebar() {
                 ))}
               </Form.Control>
             </Form.Group>
-            <Button variant="primary" size="lg" block>
-              Reservar ahora
-            </Button>
+        <button type="submit" className="botonDeReservar">Reservar ahora</button>
           </div>
-
-          {/* Reseñas */}
-          <div className="reviews mb-4">
-            <span className="stars">
-              {"★".repeat(Math.round(alojamiento.rating))}
-              {"☆".repeat(5 - Math.round(alojamiento.rating))}
-            </span>
-            <small className="text-muted ml-2">
-              ({alojamiento.reviews} reseñas)
-            </small>
-          </div>
-
           {/* Amenities */}
           <div className="amenities mb-4">
             <h5>Amenities</h5>
@@ -88,7 +77,20 @@ export function Sidebar() {
               </div>
             </div>
           </div>
+          
+          {/* Reseñas */}
+          <div className="reviews mb-4">
+            <span className="stars">
+              {"★".repeat(Math.round(alojamiento.rating))}
+              {"☆".repeat(5 - Math.round(alojamiento.rating))}
+            </span>
+            <small className="text-muted ml-2">
+              ({alojamiento.reviews} reseñas)
+            </small>
+          </div>
         </div>
+
+        
       </Col>
     </>
   );
