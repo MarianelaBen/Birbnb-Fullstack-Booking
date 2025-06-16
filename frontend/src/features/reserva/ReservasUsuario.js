@@ -3,11 +3,15 @@ import "./reservasUsuario.css";
 import { Card, Button, Modal } from "react-bootstrap";
 import { reservas as reservasIniciales } from "../../mockData/reservas";
 import Header from "../../components/header/HeaderAlt";
+import { useNavigate, useParams } from "react-router-dom";
+import { alojamientos } from "../../mockData/alojamientos";
+
 
 export function ReservasUsuario() {
   const [reservas, setReservas] = useState(reservasIniciales);
   const [showModal, setShowModal] = useState(false);
   const [reservaSeleccionada, setReservaSeleccionada] = useState(null);
+
 
   const calcularNoches = (desde, hasta) => {
     const d = new Date(desde);
@@ -33,6 +37,8 @@ export function ReservasUsuario() {
     setReservaSeleccionada(null);
   };
 
+  const navigate = useNavigate();
+
   return (
     <>
       <Header />
@@ -44,13 +50,21 @@ export function ReservasUsuario() {
             const noches = calcularNoches(rangoFechas.desde, rangoFechas.hasta);
             const total = noches * alojamiento.precioPorNoche;
 
+
             return (
-              <Card key={idx} className="card-reservas bg-dark text-white mb-4">
+              <Card key={idx} className="card-reservas bg-dark text-white mb-4"                   
+              onClick={()=>
+                    navigate(`/alojamiento/${reserva.alojamiento.nombre}`)
+                  }>
+       
                 <Card.Img
                   className="card-image-reservas"
                   src={alojamiento.fotos[0]}
                   alt={alojamiento.nombre}
+
+                  style={{cursor: "pointer"}}
                 />
+                
                 <Card.ImgOverlay className="d-flex flex-column justify-content-between">
                   <Card.Title className="text-shadow">
                     {alojamiento.nombre}
