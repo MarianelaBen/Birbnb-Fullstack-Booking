@@ -1,16 +1,38 @@
-import React from "react";
+import React, { useState } from "react";
 import "./reservasUsuario.css";
-import { Card, Button } from "react-bootstrap";
-import { reservas } from "../../mockData/reservas";
+import { Card, Button, Modal } from "react-bootstrap";
+import { reservas as reservasIniciales } from "../../mockData/reservas";
 import Header from "../../components/header/HeaderAlt";
 
 export function ReservasUsuario() {
-  // Helper para calcular noches
+  const [reservas, setReservas] = useState(reservasIniciales);
+  const [showModal, setShowModal] = useState(false);
+  const [reservaSeleccionada, setReservaSeleccionada] = useState(null);
+
   const calcularNoches = (desde, hasta) => {
     const d = new Date(desde);
     const h = new Date(hasta);
-    const diffMs = h - d;
-    return Math.round(diffMs / (1000 * 60 * 60 * 24));
+    return Math.round((h - d) / (1000 * 60 * 60 * 24));
+  };
+
+  const handleCancelarClick = (reserva) => {
+    setReservaSeleccionada(reserva);
+    setShowModal(true);
+  };
+
+  const handleConfirmarCancel = () => {
+    // Acá podés invocar tu API o lógica de cancelación.
+    // Para mock: simplemente removemos del array local:
+    setReservas((prev) =>
+      prev.filter((r) => r !== reservaSeleccionada)
+    );
+    setShowModal(false);
+    setReservaSeleccionada(null);
+  };
+
+  const handleCerrarModal = () => {
+    setShowModal(false);
+    setReservaSeleccionada(null);
   };
 
   return (
@@ -19,7 +41,7 @@ export function ReservasUsuario() {
 
       <div className="contenedor-reservas">
         {reservas.map((reserva, idx) => {
-          const { alojamiento, rangoFechas, fechaAlta, estado } = reserva;
+          const { alojamiento, rangoFechas, estado } = reserva;
           const noches = calcularNoches(rangoFechas.desde, rangoFechas.hasta);
           const total = noches * alojamiento.precioPorNoche;
 
@@ -31,12 +53,10 @@ export function ReservasUsuario() {
                 alt={alojamiento.nombre}
               />
               <Card.ImgOverlay className="d-flex flex-column justify-content-between">
-                {/* Arriba-izquierda: Nombre del alojamiento */}
                 <Card.Title className="text-shadow">
                   {alojamiento.nombre}
                 </Card.Title>
 
-                {/* Abajo: fechas, estado y total + botón */}
                 <div className="d-flex justify-content-between align-items-end w-100">
                   <div className="info-fechas">
                     <div>
@@ -45,15 +65,21 @@ export function ReservasUsuario() {
                         {new Date(rangoFechas.hasta).toLocaleDateString()}
                       </strong>
                     </div>
-                    <div>{noches} noches · {estado}</div>
+                    <div>
+                      {noches} noches · {estado}
+                    </div>
                   </div>
 
-                  <div className="info-accion text-right">
+                  <div className="info-accion">
                     <div className="total">
                       Total: ${total.toLocaleString()} {alojamiento.moneda}
                     </div>
-                    <Button variant="light" size="sm">
-                      Ver más
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      onClick={() => handleCancelarClick(reserva)}
+                    >
+                      Cancelar reserva
                     </Button>
                   </div>
                 </div>
@@ -62,6 +88,37 @@ export function ReservasUsuario() {
           );
         })}
       </div>
+
+      {/* Modal de confirmación */}
+      <Modal show={showModal} onHide={handleCerrarModal} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Confirmar cancelación</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          {reservaSeleccionada && (
+            <>
+              ¿Estás seguro que querés cancelar la reserva en{" "}
+              <strong>{reservaSeleccionada.alojamiento.nombre}</strong> del{" "}
+              {new Date(
+                reservaSeleccionada.rangoFechas.desde
+              ).toLocaleDateString()}{" "}
+              al{" "}
+              {new Date(
+                reservaSeleccionada.rangoFechas.hasta
+              ).toLocaleDateString()}
+              ?
+            </>
+          )}
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleCerrarModal}>
+            Volver
+          </Button>
+          <Button variant="danger" onClick={handleConfirmarCancel}>
+            Sí, cancelar reserva
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </>
   );
 }
