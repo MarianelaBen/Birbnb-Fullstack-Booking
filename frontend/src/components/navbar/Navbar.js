@@ -23,18 +23,20 @@ function Navbar({ onSearch }) {
 
     return (
         <nav className="navbar">
-            <ul>
-                <li>
-                    <p>Lugar</p>
+            <ul className='lista-desordenada'>
+                <li className='nav-li'>
+                    <p className='nav-seccion'>Lugar</p>
                     <input 
+                        className='nav-input'
                         placeholder="Explorar destinos"
                         value={lugar}
                         onChange={(e) => setLugar(e.target.value)}
                     />
                 </li>
-                <li>
-                    <p>Viajeros</p>
+                <li className='nav-li'>
+                    <p className='nav-seccion'>Viajeros</p>
                     <input 
+                        className='nav-input'
                         type="number"
                         placeholder="¿Cuántos?"
                         value={viajeros}
@@ -42,9 +44,10 @@ function Navbar({ onSearch }) {
                     />
                 </li>
                 <li className="rango-precio">
-                    <p>Rango de precio</p>
+                    <p className='nav-seccion'>Rango de precio</p>
                     <div className="input-group">
                         <input 
+                            className='nav-input'
                             type="number"
                             placeholder="Mín"
                             value={min}
@@ -52,6 +55,7 @@ function Navbar({ onSearch }) {
                         />
                         <span>–</span>
                         <input
+                            className='nav-input'
                             type="number"
                             placeholder="Máx"
                             value={max}
@@ -59,15 +63,18 @@ function Navbar({ onSearch }) {
                         />
                     </div>
                 </li>
-                <li>
-                    <p>Características</p>
+                <li className='nav-li'>
+                    <p className='nav-seccion'>Características</p>
                     <input 
+                        className='nav-input'
                         placeholder="Características"
                         value={caracteristicas}
                         onChange={(e) => setCaracteristicas(e.target.value)}
                     />
                 </li>
-                <li>
+
+            </ul>
+            
                     <button className="search-button" onClick={handleSearch}>
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -79,8 +86,6 @@ function Navbar({ onSearch }) {
                             <path d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z" />
                         </svg>
                     </button>
-                </li>
-            </ul>
         </nav>
     );
 }

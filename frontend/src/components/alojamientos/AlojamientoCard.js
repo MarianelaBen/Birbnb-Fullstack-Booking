@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 export default function AlojamientoCard({ aAlojamiento }) {
   return (
     <>
-      <Link to={`/alojamiento/${aAlojamiento.title.toLowerCase()}`}>
+      <Link className="link-card" to={`/alojamiento/${aAlojamiento.title.toLowerCase()}`}>
         <div className="card">
             <img
               src={aAlojamiento.image}
