@@ -6,6 +6,7 @@ import { Layout } from "./features/layout/Layout";
 import { RegisterPage } from "./features/Register";
 import { LoginPage } from "./features/Login";
 import FormularioReserva from "./features/reserva/formularioReserva";
+import { ReservasUsuario } from "./features/reserva/ReservasUsuario";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           />
           <Route path="*" element={<Navigate to={"/"} />} />
           <Route path="/reserva" element={<FormularioReserva />} />
+          <Route path="misReservas" element={<ReservasUsuario/>}/>
         </Route>
       </Routes>
     </BrowserRouter>
