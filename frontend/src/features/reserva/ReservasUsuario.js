@@ -21,8 +21,6 @@ export function ReservasUsuario() {
   };
 
   const handleConfirmarCancel = () => {
-    // Acá podés invocar tu API o lógica de cancelación.
-    // Para mock: simplemente removemos del array local:
     setReservas((prev) =>
       prev.filter((r) => r !== reservaSeleccionada)
     );
@@ -39,54 +37,60 @@ export function ReservasUsuario() {
     <>
       <Header />
 
-      <div className="contenedor-reservas">
-        {reservas.map((reserva, idx) => {
-          const { alojamiento, rangoFechas, estado } = reserva;
-          const noches = calcularNoches(rangoFechas.desde, rangoFechas.hasta);
-          const total = noches * alojamiento.precioPorNoche;
+      <div className="reservas-body">
+        {reservas.length > 0 ? (
+          reservas.map((reserva, idx) => {
+            const { alojamiento, rangoFechas, estado } = reserva;
+            const noches = calcularNoches(rangoFechas.desde, rangoFechas.hasta);
+            const total = noches * alojamiento.precioPorNoche;
 
-          return (
-            <Card key={idx} className="card-reservas bg-dark text-white mb-4">
-              <Card.Img
-                className="card-image-reservas"
-                src={alojamiento.fotos[0]}
-                alt={alojamiento.nombre}
-              />
-              <Card.ImgOverlay className="d-flex flex-column justify-content-between">
-                <Card.Title className="text-shadow">
-                  {alojamiento.nombre}
-                </Card.Title>
+            return (
+              <Card key={idx} className="card-reservas bg-dark text-white mb-4">
+                <Card.Img
+                  className="card-image-reservas"
+                  src={alojamiento.fotos[0]}
+                  alt={alojamiento.nombre}
+                />
+                <Card.ImgOverlay className="d-flex flex-column justify-content-between">
+                  <Card.Title className="text-shadow">
+                    {alojamiento.nombre}
+                  </Card.Title>
 
-                <div className="d-flex justify-content-between align-items-end w-100">
-                  <div className="info-fechas">
-                    <div>
-                      <strong>
-                        {new Date(rangoFechas.desde).toLocaleDateString()} –{" "}
-                        {new Date(rangoFechas.hasta).toLocaleDateString()}
-                      </strong>
+                  <div className="d-flex justify-content-between align-items-end w-100">
+                    <div className="info-fechas">
+                      <div>
+                        <strong>
+                          {new Date(rangoFechas.desde).toLocaleDateString()} –{" "}
+                          {new Date(rangoFechas.hasta).toLocaleDateString()}
+                        </strong>
+                      </div>
+                      <div>
+                        {noches} noches · {estado}
+                      </div>
                     </div>
-                    <div>
-                      {noches} noches · {estado}
+
+                    <div className="info-accion">
+                      <div className="total">
+                        Total: ${total.toLocaleString()} {alojamiento.moneda}
+                      </div>
+                      <Button
+                        variant="danger"
+                        size="sm"
+                        onClick={() => handleCancelarClick(reserva)}
+                      >
+                        Cancelar reserva
+                      </Button>
                     </div>
                   </div>
-
-                  <div className="info-accion">
-                    <div className="total">
-                      Total: ${total.toLocaleString()} {alojamiento.moneda}
-                    </div>
-                    <Button
-                      variant="danger"
-                      size="sm"
-                      onClick={() => handleCancelarClick(reserva)}
-                    >
-                      Cancelar reserva
-                    </Button>
-                  </div>
-                </div>
-              </Card.ImgOverlay>
-            </Card>
-          );
-        })}
+                </Card.ImgOverlay>
+              </Card>
+            );
+          })
+        ) : (
+          <div className="sin-reservas">
+            No tenés reservas.
+          </div>
+        )}
       </div>
 
       {/* Modal de confirmación */}
