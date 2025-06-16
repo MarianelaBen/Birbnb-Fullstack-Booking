@@ -1,10 +1,20 @@
 import "./Header.css";
 import logo from "../../logo.png";
 import Navbar from "../navbar/Navbar";
+import { useNavigate } from "react-router-dom";
 import { DropdownButton } from "react-bootstrap";
 import Dropdown from "react-bootstrap/Dropdown";
 
 function Header({ onSearch }) {
+  const navigate = useNavigate();
+
+  const handleLogin = () => {
+    navigate("/login");
+  };
+
+  const handleRegister = () => {
+    navigate("/register");
+  };
   return (
     <header className="header">
       <div className="header-section left">
@@ -19,8 +29,12 @@ function Header({ onSearch }) {
           </Dropdown.Toggle>
 
           <Dropdown.Menu>
-            <Dropdown.Item href="#/action-1">Iniciá sesión</Dropdown.Item>
-            <Dropdown.Item href="#/action-2">Registrate</Dropdown.Item>
+            <Dropdown.Item onClick={handleLogin} href="#/action-1">
+              Iniciá sesión
+            </Dropdown.Item>
+            <Dropdown.Item onClick={handleRegister} href="#/action-2">
+              Registrate
+            </Dropdown.Item>
           </Dropdown.Menu>
         </Dropdown>
       </div>
