@@ -32,7 +32,6 @@ export function AlojamientoDetailPage() {
           <Gallery/>
           <Sidebar/>
         </Row>
-        <FormularioReserva />
       </Container>
 
 

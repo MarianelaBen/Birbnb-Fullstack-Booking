@@ -3,10 +3,11 @@
   padding: 0 10px;
   display: flex;
   flex-direction: column;
+  margin-bottom: 20px;
 }
 
 .fila {
-  height: 280px;
+    height: 280px;
   display: flex;
   margin-top: 8px !important;
   gap: 8px;
