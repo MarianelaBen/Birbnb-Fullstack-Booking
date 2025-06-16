@@ -24,7 +24,7 @@
     gap: 10px;
 }
 
-button{
+.menu-icon{
     border: none;
     background-color: transparent;
     font-weight: bold;
@@ -38,4 +38,16 @@ button{
     cursor: pointer;
     transition: 1s;
     color: #264e8a;
+}
+
+#dropdown-basic{
+    background-color: white;
+    color: var(--azulito);
+    font-weight: 700;
+    border: none;
+    
+}
+
+.dropdown-toggle::after {
+  display: none !important;
 }

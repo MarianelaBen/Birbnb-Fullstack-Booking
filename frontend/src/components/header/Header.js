@@ -1,21 +1,31 @@
-import './Header.css'
-import logo from '../../logo.svg'
-import Navbar from '../navbar/Navbar';
+import "./Header.css";
+import logo from "../../logo.png";
+import Navbar from "../navbar/Navbar";
+import { DropdownButton } from "react-bootstrap";
+import Dropdown from "react-bootstrap/Dropdown";
 
-function Header({onSearch}){
-    return (
-        <header className = "header">
+function Header({ onSearch }) {
+  return (
+    <header className="header">
+      <div className="header-section left">
+        <img src={logo} alt="Birbnb logo" width={100} height={80} />
+      </div>
+      <Navbar onSearch={onSearch} />
+      <div className="header-section right">
+        <button className="menu-icon">Convertite en anfitrión</button>
+        <Dropdown>
+          <Dropdown.Toggle variant="success" id="dropdown-basic">
+            ☰
+          </Dropdown.Toggle>
 
-        <div className='header-section left'>
-            <img src={logo} alt="Birbnb logo" width={126} height={56} />
-        </div>
-        <Navbar onSearch={onSearch} />
-            <div className='header-section right'>
-                <button className='menu-icon'>Convertite en anfitrión</button>
-                <button className='menu-icon'>☰</button>
-            </div>
-        </header>
-    );
-};
+          <Dropdown.Menu>
+            <Dropdown.Item href="#/action-1">Iniciá sesión</Dropdown.Item>
+            <Dropdown.Item href="#/action-2">Registrate</Dropdown.Item>
+          </Dropdown.Menu>
+        </Dropdown>
+      </div>
+    </header>
+  );
+}
 
 export default Header;
