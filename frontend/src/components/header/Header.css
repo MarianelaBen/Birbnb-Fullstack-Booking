@@ -28,7 +28,7 @@
     border: none;
     background-color: transparent;
     font-weight: bold;
-    font-size: 0.875rem;
+
     color: var(--azulito);
     transition: 1s;
 
@@ -45,6 +45,7 @@
     color: var(--azulito);
     font-weight: 700;
     border: none;
+        font-size: 25px;
     
 }
 

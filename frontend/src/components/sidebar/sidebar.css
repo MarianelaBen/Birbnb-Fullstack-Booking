@@ -123,6 +123,7 @@
 	width: 100%;
     cursor: pointer;
     transition: 1s;
+    border: none;
 }
 
 .botonDeReservar:hover{

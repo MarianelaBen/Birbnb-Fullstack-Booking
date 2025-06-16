@@ -11,7 +11,7 @@ export const reservas = [
         nombre: "Carlos Gómez",
         email: "carlos.gomez@example.com"
       },
-      nombre: "Cabaña en el bosque",
+      nombre: "Departamento con servicios incluidos entero en Buenos Aires, Argentina",
       descripcion: "Una cabaña acogedora rodeada de naturaleza.",
       precioPorNoche: 15000,
       moneda: "ARS",
@@ -41,7 +41,7 @@ export const reservas = [
         nombre: "Ana Torres",
         email: "ana.torres@example.com"
       },
-      nombre: "Departamento moderno en Palermo",
+      nombre: "Departamento en complejo residencial entero en Buenos Aires, Argentina",
       descripcion: "Moderno y luminoso, cerca del subte y bares.",
       precioPorNoche: 20000,
       moneda: "ARS",
@@ -71,7 +71,7 @@ export const reservas = [
         nombre: "Pedro Fernández",
         email: "pedro.fernandez@example.com"
       },
-      nombre: "Casa con pileta en Córdoba",
+      nombre: "Vivienda alquilada entero en Buenos Aires, Argentina",
       descripcion: "Ideal para vacaciones familiares.",
       precioPorNoche: 18000,
       moneda: "ARS",
