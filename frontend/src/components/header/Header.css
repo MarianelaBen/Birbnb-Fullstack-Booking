@@ -30,11 +30,12 @@ button{
     font-weight: bold;
     font-size: 0.875rem;
     color: var(--azulito);
+    transition: 1s;
 
 }
 
-button:hover{
+.menu-icon:hover{
     cursor: pointer;
     transition: 1s;
-    color: #0d51b7;
+    color: #264e8a;
 }
