@@ -13,7 +13,7 @@
     justify-content: space-between;
     padding: 10px 15px;
     box-shadow: var(--sombra);
-    background: var(--search-input_background, linear-gradient(180deg, #ffffff 39.9%, #f8f8f8 100%));
+    background: var(--search-input_background, linear-gradient(180deg, #FAFEFE 39.9%, #FAFEFE 100%));
     align-items: center;
 }
 

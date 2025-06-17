@@ -1,5 +1,5 @@
 import "./Header.css";
-import logo from "../../logo.png";
+import logo from "../../logo.svg";
 import Navbar from "../navbar/Navbar";
 import { useNavigate } from "react-router-dom";
 import React, { useState } from 'react';
@@ -31,7 +31,7 @@ return (
     <>
       <header className="header">
         <div className="header-section left">
-          <img src={logo} alt="Birbnb logo" width={100} height={80} />
+          <img src={logo} alt="Birbnb logo" width={120} height={100} />
         </div>
         <Navbar onSearch={onSearch} />
         <div className="header-section right">
