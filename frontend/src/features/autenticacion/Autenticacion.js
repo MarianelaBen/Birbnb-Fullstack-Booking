@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Modal, Button, Card, Form } from 'react-bootstrap';
-import './AuthModal.css';
+import './Autenticacion.css';
 
-export function AuthModal({ show, onHide }) {
+export function Autenticacion({ show, onHide }) {
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
     email: '',

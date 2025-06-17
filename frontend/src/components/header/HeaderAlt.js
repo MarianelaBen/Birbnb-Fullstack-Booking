@@ -1,20 +1,20 @@
 import "./Header.css";
 import logo from "../../logo.png";
-import Navbar from "../navbar/Navbar";
-import { useNavigate } from "react-router-dom";
+// import Navbar from "../navbar/Navbar";
+// import { useNavigate } from "react-router-dom";
 import React, { useState } from 'react';
 import Dropdown from "react-bootstrap/Dropdown";
-import { AuthModal } from "../../features/auth/AuthModal";
+import { Autenticacion } from "../../features/autenticacion/Autenticacion";
 
 function HeaderAlt() {
-  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showAutenticacion, setShowAutenticacion] = useState(false);
 
   const handleAuthClick = () => {
-    setShowAuthModal(true);
+    setShowAutenticacion(true);
   };
 
-  const handleCloseAuthModal = () => {
-    setShowAuthModal(false);
+  const handleCloseAutenticacion = () => {
+    setShowAutenticacion(false);
   };
 
 return (
@@ -37,9 +37,9 @@ return (
         </div>
       </header>
 
-      <AuthModal 
-        show={showAuthModal} 
-        onHide={handleCloseAuthModal} 
+      <Autenticacion 
+        show={showAutenticacion} 
+        onHide={handleCloseAutenticacion} 
       />
     </>
   );
