@@ -9,6 +9,7 @@
 
 .sidebar-col {
   display: flex;
+
   justify-content: center;
 }
 .sidebar {

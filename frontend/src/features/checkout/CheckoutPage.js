@@ -1,6 +1,5 @@
-// src/pages/CheckoutPage.jsx
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Container,
   Row,
@@ -17,42 +16,63 @@ import { Autenticacion } from '../autenticacion/Autenticacion';
 
 export default function CheckoutPage() {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   
   const [selectedPayment, setSelectedPayment] = useState('full');
   const [showAuth, setShowAuth] = useState(false);
 
+  // obtenemos fechas y huéspedes desde la URL
+  const startStr = searchParams.get("start");
+  const endStr = searchParams.get("end");
+  const guests = searchParams.get("guests");
+
   // buscamos el alojamiento
   const alojamiento = alojamientos.find(a => a.id === +id);
 
-  // si no existe, redirigimos
   useEffect(() => {
-    if (!alojamiento) navigate('/', { replace: true });
-  }, [alojamiento, navigate]);
-  if (!alojamiento) return null;
+    // redirige si no hay alojamiento o faltan datos clave
+    if (!alojamiento || !startStr || !endStr || !guests) {
+      navigate('/', { replace: true });
+    }
+  }, [alojamiento, startStr, endStr, guests, navigate]);
 
-  // extraemos precio y noches
-  const [, precioTotalStr, nochesStr] = alojamiento.price.match(/\$(\d+)\s+USD\s+por\s+(\d+)/);
-  const precioTotal = +precioTotalStr;
-  const noches = +nochesStr;
-  const precioPorNoche = precioTotal / noches;
+  if (!alojamiento || !startStr || !endStr || !guests) return null;
+
+  // calculamos noches a partir de fechas
+  const startDate = new Date(startStr);
+  const endDate = new Date(endStr);
+  const diffInMs = endDate - startDate;
+  const noches = Math.max(1, Math.ceil(diffInMs / (1000 * 60 * 60 * 24)));
+
+  // obtenemos precio por noche desde alojamiento.price (ej. "$150 USD")
+  const precioPorNoche = +alojamiento.price.split(" USD")[0].replace("$", "");
+  const precioTotal = precioPorNoche * noches;
 
   // mock auth
   const isLoggedIn = false; // después reemplazamos con useAuth()
 
   const handleContinue = () => {
     if (!isLoggedIn) setShowAuth(true);
-    else console.log('Reservando:', alojamiento.id, selectedPayment);
+    else console.log('Reservando:', alojamiento.id, selectedPayment, startStr, endStr, guests);
   };
 
   return (
     <>
-    <HeaderAlt/>
+      <HeaderAlt />
       <Container className="checkout-container">
         <Row className="gx-5">
           {/* === COLUMNA IZQUIERDA === */}
           <Col lg={7}>
             <h4 className="checkout-title">Solicitá una reserva</h4>
+
+            {/* Fechas y huéspedes seleccionados */}
+            <section className="mb-4">
+              <h5>Detalles de la estadía</h5>
+              <p><strong>Desde:</strong> {startStr}</p>
+              <p><strong>Hasta:</strong> {endStr}</p>
+              <p><strong>Huéspedes:</strong> {guests}</p>
+            </section>
 
             {/* Pago */}
             <section className="mb-4">
@@ -98,8 +118,9 @@ export default function CheckoutPage() {
                     <strong>Pagá una parte ahora y otra más adelante</strong>
                     {selectedPayment === 'partial' && (
                       <p className="mt-2 mb-0 small">
-                        Pagá ${(precioTotal * 0.2).toFixed(2)} USD hoy y $
-                        {(precioTotal * 0.8).toFixed(2)} USD más tarde
+                        Pagá ${(precioTotal * 0.2).toFixed(2)} USD hoy y ${(
+                          precioTotal * 0.8
+                        ).toFixed(2)} USD más tarde
                       </p>
                     )}
                   </div>
@@ -163,8 +184,7 @@ export default function CheckoutPage() {
           <Modal.Title>Iniciá sesión para reservar</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          {/* <Autenticacion /> */}
-          <Autenticacion/>
+          <Autenticacion />
         </Modal.Body>
       </Modal>
     </>

@@ -33,7 +33,7 @@ return (
     <>
       <header className="header">
         <div className="header-section left">
-          <img src={logo} alt="Birbnb logo" width={120} height={100} />
+          <img src={logo} alt="Birbnb logo" width={120} height={110} />
         </div>
         <div className="header-section right">
           <Dropdown>

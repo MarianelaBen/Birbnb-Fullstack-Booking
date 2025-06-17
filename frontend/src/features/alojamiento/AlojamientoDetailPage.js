@@ -7,8 +7,10 @@ import FormularioReserva from "../reserva/formularioReserva";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 
+
 import { Gallery } from "../../components/alojamientos/Gallery";
 import { Sidebar } from "../../components/sidebar/Sidebar";
+
 
 export function AlojamientoDetailPage() {
   const { title } = useParams();
@@ -26,13 +28,14 @@ export function AlojamientoDetailPage() {
     <>
       <HeaderAlt />
 
-      <Container className="detalle-container">
+      <Container className=".container-sm">
               <h3 className="mt-4">{alojamiento.title}</h3>
         <Row className="content-row">
           <Gallery/>
           <Sidebar/>
         </Row>
       </Container>
+
 
 
     </>
