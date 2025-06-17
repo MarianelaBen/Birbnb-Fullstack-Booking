@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { Modal, Button, Card, Form } from 'react-bootstrap';
 import './Autenticacion.css';
+import { useAuth } from '../../context/AuthContext';
 
 export function Autenticacion({ show, onHide }) {
+    const auth = useAuth();
+  console.log('🔍 auth.signIn:', auth.signIn, '– type:', typeof auth.signIn);
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
     email: '',
@@ -20,19 +23,19 @@ export function Autenticacion({ show, onHide }) {
     }));
   };
 
+    const { signIn } = useAuth();
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (isLogin) {
-      // Lógica de login
-      console.log('Login:', { email: formData.email, password: formData.password });
+      // mock login
+      signIn({ email: formData.email, password: formData.password });
     } else {
-      // Lógica de registro
-      console.log('Registro:', formData);
+      // mock registro: directamente logueamos también
+      signIn({ email: formData.email, password: formData.password });
     }
-    // Aquí integrarás con tu backend cuando llegue el momento
     onHide();
   };
-
   const switchToRegister = () => {
     setIsLogin(false);
     setFormData({

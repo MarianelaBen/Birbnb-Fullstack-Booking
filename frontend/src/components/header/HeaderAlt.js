@@ -5,8 +5,10 @@ import { useNavigate } from "react-router-dom";
 import React, { useState } from 'react';
 import Dropdown from "react-bootstrap/Dropdown";
 import { Autenticacion } from "../../features/autenticacion/Autenticacion";
+import { useAuth } from '../../context/AuthContext';
 
 function Header({ onSearch }) {
+    const { isAuthenticated, signOut } = useAuth();
   const [showAutenticacion, setShowAutenticacion] = useState(false);
 
   const handleAuthClick = () => {
@@ -39,21 +41,28 @@ return (
               ☰
             </Dropdown.Toggle>
             <Dropdown.Menu>
-              <Dropdown.Item onClick={handleAuthClick} href="">
-                Iniciar sesión o registrarse
-              </Dropdown.Item>
-              <Dropdown.Divider />
-              <Dropdown.Item onClick={handleMisReservas} href="">
-                Mis reservas
-              </Dropdown.Item>
+              { !isAuthenticated
+                ? <Dropdown.Item onClick={handleAuthClick}>
+                    Iniciar sesión o registrarse
+                  </Dropdown.Item>
+                : <>
+                    <Dropdown.Item onClick={handleMisReservas}>
+                      Mis reservas
+                    </Dropdown.Item>
+                    <Dropdown.Divider />
+                    <Dropdown.Item onClick={signOut}>
+                      Cerrar sesión
+                    </Dropdown.Item>
+                  </> }
             </Dropdown.Menu>
           </Dropdown>
         </div>
       </header>
 
+
       <Autenticacion
-        show={showAutenticacion} 
-        onHide={handleCloseAutenticacion} 
+        show={showAutenticacion}
+        onHide={handleCloseAutenticacion}
       />
     </>
   );
