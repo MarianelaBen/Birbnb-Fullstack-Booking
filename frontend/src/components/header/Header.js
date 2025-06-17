@@ -1,7 +1,7 @@
 import "./Header.css";
 import logo from "../../logo.png";
 import Navbar from "../navbar/Navbar";
-// import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import React, { useState } from 'react';
 import Dropdown from "react-bootstrap/Dropdown";
 import { Autenticacion } from "../../features/autenticacion/Autenticacion";
@@ -17,6 +17,16 @@ function Header({ onSearch }) {
     setShowAutenticacion(false);
   };
 
+  const navigate = useNavigate();
+  
+  const handleAutenticacion = () => {
+    navigate("/autenticacion");
+  };
+  
+  const handleMisReservas = () => {
+    navigate("/misReservas");
+  };
+
 return (
     <>
       <header className="header">
@@ -30,8 +40,12 @@ return (
               ☰
             </Dropdown.Toggle>
             <Dropdown.Menu>
-              <Dropdown.Item onClick={handleAuthClick}>
+              <Dropdown.Item onClick={handleAuthClick} href="">
                 Iniciar sesión o registrarse
+              </Dropdown.Item>
+              <Dropdown.Divider />
+              <Dropdown.Item onClick={handleMisReservas} href="">
+                Mis reservas
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>
