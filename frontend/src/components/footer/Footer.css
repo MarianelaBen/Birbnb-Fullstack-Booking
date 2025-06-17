@@ -27,6 +27,10 @@
     list-style: none;
 }
 
+.footer-section.center {
+    align-items: center;       
+    text-align: center;       
+}
 
 .footer-section .redes {
     display: flex;
