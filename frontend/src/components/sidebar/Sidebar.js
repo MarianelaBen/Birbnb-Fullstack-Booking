@@ -25,7 +25,7 @@ export function Sidebar() {
   };
   const handleReserve = () => {
     // Redirige a la ruta /reserva donde sólo se renderiza el formulario
-    navigate("/reserva");
+    navigate(`/reserva/${alojamiento.id}`);
   };
   return (
     <>
