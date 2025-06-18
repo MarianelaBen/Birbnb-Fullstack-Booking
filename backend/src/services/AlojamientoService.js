@@ -32,14 +32,13 @@ export class AlojamientoService {
       limitNum
     );
 
-
     // 1) Filtrar por ubicación (ciudad o país, case-insensitive)
     if (ubicacion) {
       const loc = ubicacion.toLowerCase();
       alojamientos = alojamientos.filter(
         (a) =>
-          a.direccion.ciudad.toLowerCase().includes(loc) ||
-          a.direccion.pais.toLowerCase().includes(loc)
+          a.direccion.ciudad?.toLowerCase().includes(loc) ||
+          a.direccion.pais?.toLowerCase().includes(loc)
       );
     }
 
