@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
 import { registerUser } from './api/register';
+import { useToast } from '../Toast';
 
 // 1. Creamos el contexto
 const AuthContext = createContext();
@@ -7,6 +8,7 @@ const AuthContext = createContext();
 // 2. Proveedor que envuelve la app
 export function AuthProvider({ children }) {
   // user = null | { nombre, email, tipo }
+  const addToast = useToast()
   const [user, setUser] = useState(null);
 
   //sign in es registro de usuario
@@ -20,11 +22,21 @@ export function AuthProvider({ children }) {
     registerUser({
       email, contrasena: password, confirmarContrasena: confirmPassword, nombre: name, tipo: isAnfitrion ? "ANFITRION" : "HUESPED"
     }).then(res => {
+      addToast({
+        title: "",
+        content: "Usuario creado exitosamente",
+        durationMs: 3000,
+        type: "success"
+      })
       console.log(res)
-      debugger
     }).catch((err) => {
+      addToast({
+        title: "Error",
+        content: "Ocurrió un error al crear un usuario",
+        durationMs: 3000,
+        type: "danger"
+      })
       console.error(err)
-      debugger
     })
 
   };

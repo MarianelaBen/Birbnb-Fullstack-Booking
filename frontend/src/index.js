@@ -5,13 +5,16 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./index.css";
 import App from "./App";
 import { AuthProvider } from './context/Auth';
+import { ToastContextProvider } from "./context/Toast";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <AuthProvider>
-      <App />
-    </AuthProvider>
+    <ToastContextProvider>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </ToastContextProvider>
   </React.StrictMode>
 );
 
