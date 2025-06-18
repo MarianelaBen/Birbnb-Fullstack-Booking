@@ -21,7 +21,7 @@ export function HomePage() {
   const precioMaximo = params.get("precioMaximo")
   const cantHuespedesPermitidos = params.get("cantHuespedesPermitidos")
   const caracteristicasEspeciales = params.get("caracteristicasEspeciales")
-  const limit = params.get("limit") || 2
+  const limit = params.get("limit") 
 
   const alojamientosByPage = alojamientosState.getAlojamientoStateByPage(page)
   useEffect(() => {

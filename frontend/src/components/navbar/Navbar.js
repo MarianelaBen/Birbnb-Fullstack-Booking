@@ -1,7 +1,10 @@
 import './Navbar.css';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 function Navbar({ onSearch }) {
+
+    const [searchParams, setSearchParams] = useSearchParams();
     // estado de los inputs
     const [lugar, setLugar] = useState('');
     const [viajeros, setViajeros] = useState('');
@@ -9,7 +12,25 @@ function Navbar({ onSearch }) {
     const [max, setMax] = useState('');
     const [caracteristicas, setCaracteristicas] = useState('');
 
+    useEffect(() => {
+        setSearchParams({});
+    }, []);
+
+
     const handleSearch = () => {
+        const filters = {};
+
+        if (lugar.trim()) filters.ubicacion = lugar.trim();
+        if (viajeros) filters.cantHuespedesPermitidos = viajeros;
+        if (min) filters.precioMinimo = min;
+        if (max) filters.precioMaximo = max;
+        if (caracteristicas.trim()) filters.caracteristicasEspeciales = caracteristicas.trim();
+
+        // Resetear página a 1 cuando se aplican filtros
+        filters.page = '1';
+
+        // Actualizar URL con los nuevos filtros
+        setSearchParams(filters);
         if (onSearch) {
             onSearch({
                 lugar,
@@ -20,13 +41,22 @@ function Navbar({ onSearch }) {
             });
         }
     };
+    //para limpiaar los filtros
+    const handleClearFilters = () => {
+    setLugar('');
+    setViajeros('');
+    setMin('');
+    setMax('');
+    setCaracteristicas('');
+    setSearchParams({}); 
+  };
 
     return (
         <nav className="navbar">
             <ul className='lista-desordenada'>
                 <li className='nav-li'>
                     <p className='nav-seccion'>Lugar</p>
-                    <input 
+                    <input
                         className='nav-input'
                         placeholder="Explorar destinos"
                         value={lugar}
@@ -35,7 +65,7 @@ function Navbar({ onSearch }) {
                 </li>
                 <li className='nav-li'>
                     <p className='nav-seccion'>Viajeros</p>
-                    <input 
+                    <input
                         className='nav-input'
                         type="number"
                         placeholder="¿Cuántos?"
@@ -46,7 +76,7 @@ function Navbar({ onSearch }) {
                 <li className="rango-precio">
                     <p className='nav-seccion'>Rango de precio</p>
                     <div className="input-group">
-                        <input 
+                        <input
                             className='nav-input'
                             type="number"
                             placeholder="Mín"
@@ -65,7 +95,7 @@ function Navbar({ onSearch }) {
                 </li>
                 <li className='nav-li'>
                     <p className='nav-seccion'>Características</p>
-                    <input 
+                    <input
                         className='nav-input'
                         placeholder="Características"
                         value={caracteristicas}
@@ -74,18 +104,18 @@ function Navbar({ onSearch }) {
                 </li>
 
             </ul>
-            
-                    <button className="search-button" onClick={handleSearch}>
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
-                            fill="white"
-                            viewBox="0 0 24 24"
-                        >
-                            <path d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z" />
-                        </svg>
-                    </button>
+
+            <button className="search-button" onClick={handleSearch}>
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="white"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z" />
+                </svg>
+            </button>
         </nav>
     );
 }

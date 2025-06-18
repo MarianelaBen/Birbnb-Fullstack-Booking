@@ -6,6 +6,7 @@
     "concurrently": "^9.1.2"
   },
   "dependencies": {
+    "dayjs": "^1.11.13",
     "react-datepicker": "^8.4.0"
   }
 }
