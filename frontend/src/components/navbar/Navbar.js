@@ -13,8 +13,12 @@ function Navbar({ onSearch }) {
     const [caracteristicas, setCaracteristicas] = useState('');
 
     useEffect(() => {
-        setSearchParams({});
-    }, []);
+        setLugar(searchParams.get('ubicacion') || '');
+        setViajeros(searchParams.get('cantHuespedesPermitidos') || '');
+        setMin(searchParams.get('precioMinimo') || '');
+        setMax(searchParams.get('precioMaximo') || '');
+        setCaracteristicas(searchParams.get('caracteristicasEspeciales') || '');
+    }, [searchParams]);
 
 
     const handleSearch = () => {
