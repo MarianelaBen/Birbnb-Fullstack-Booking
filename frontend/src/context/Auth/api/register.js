@@ -18,6 +18,8 @@ export async function registerUser(params) {
             contrasena,
             confirmarContrasena,
             nombre, tipo
+        }, {
+            withCredentials: true
         })
     }
 }

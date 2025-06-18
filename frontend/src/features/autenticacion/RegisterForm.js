@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { useAuth } from "../../context/Auth";
 import { Button, Form, OverlayTrigger, Tooltip } from "react-bootstrap";
+import { Loader } from "../../components/shared/Loader";
 
-export const RegisterForm = () => {
+export const RegisterForm = ({ onHide }) => {
+
+    const [loading, setLoading] = useState(false)
 
     const [values, setValues] = useState({
         name: '',
@@ -31,11 +34,15 @@ export const RegisterForm = () => {
     }
 
     function handleSubmit(e) {
+        setLoading(true)
         e.preventDefault()
 
-        console.log({ values })
-
-        signUp(values)
+        signUp(values, (res) => {
+            if (res === true) {
+                onHide()
+            }
+            setLoading(false)
+        })
     }
 
     return <Form onSubmit={handleSubmit}>
@@ -113,8 +120,8 @@ export const RegisterForm = () => {
             />
 
         </Form.Group>
-        <Button variant="primary" type="submit" className="w-100 auth-submit-btn">
-            Registrate
+        <Button disabled={loading} variant="primary" type="submit" className="w-100 auth-submit-btn">
+            {loading ? <Loader /> : "Registrate"}
         </Button>
     </Form>
 }

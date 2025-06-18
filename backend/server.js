@@ -10,7 +10,10 @@ export class Server {
   constructor(app, port = 3000) {
     this.#app = app;
     this.port = port;
-    this.#app.use(cors());
+    this.#app.use(cors({
+      origin: 'http://localhost:3000',
+      credentials: true
+    }));
     this.#app.use(express.json());
     this.#app.use(cookieParser());
   }

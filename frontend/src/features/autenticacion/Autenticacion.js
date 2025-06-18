@@ -25,17 +25,6 @@ export function Autenticacion({ show, onHide }) {
 
   const { signIn } = useAuth();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (isLogin) {
-      // mock login
-      signIn({ email: formData.email, password: formData.password });
-    } else {
-      // mock registro: directamente logueamos también
-      signIn({ email: formData.email, password: formData.password });
-    }
-    onHide();
-  };
   const switchToRegister = () => {
     setIsLogin(false);
     setFormData({
@@ -66,7 +55,7 @@ export function Autenticacion({ show, onHide }) {
         </Modal.Title>
       </Modal.Header>
       <Modal.Body className="auth-modal-body">
-        {isLogin ? <LoginForm /> : <RegisterForm />}
+        {isLogin ? <LoginForm /> : <RegisterForm onHide={onHide} />}
         {/* <Form onSubmit={handleSubmit}>
           {!isLogin && (
             <Form.Group className="mb-3" controlId="name">

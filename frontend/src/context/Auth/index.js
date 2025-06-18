@@ -1,6 +1,8 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { registerUser } from './api/register';
 import { useToast } from '../Toast';
+import { getuserdata } from './api/getuserdata';
+import { getCookie } from '../../utils/getCookie';
 
 // 1. Creamos el contexto
 const AuthContext = createContext();
@@ -11,6 +13,25 @@ export function AuthProvider({ children }) {
   const addToast = useToast()
   const [user, setUser] = useState(null);
 
+  useEffect(() => {
+    const controller = new AbortController()
+    const signal = controller.signal
+    const token = getCookie('com.birbnb.auth')
+    if (token != null) {
+      getuserdata({ signal })
+        .then(res => {
+          setUser(res.data)
+        })
+        .catch(err => {
+          if (err.name !== 'ERR_CANCELED') { setUser(null) }
+          console.error(err)
+        })
+    }
+    return () => {
+      controller.abort()
+    }
+  }, [])
+
   //sign in es registro de usuario
   const signUp = ({
     name,
@@ -18,7 +39,9 @@ export function AuthProvider({ children }) {
     password,
     confirmPassword,
     isAnfitrion
-  }) => {
+  },
+    callback
+  ) => {
     registerUser({
       email, contrasena: password, confirmarContrasena: confirmPassword, nombre: name, tipo: isAnfitrion ? "ANFITRION" : "HUESPED"
     }).then(res => {
@@ -28,7 +51,13 @@ export function AuthProvider({ children }) {
         durationMs: 3000,
         type: "success"
       })
-      console.log(res)
+      callback(true)
+      setUser({
+        nombre: res.data.nombre,
+        email: res.data.email,
+        tipo: res.data.tipo,
+        id: res.data.id,
+      })
     }).catch((err) => {
       addToast({
         title: "Error",
@@ -36,7 +65,8 @@ export function AuthProvider({ children }) {
         durationMs: 3000,
         type: "danger"
       })
-      console.error(err)
+      setUser(null)
+      callback(false)
     })
 
   };
