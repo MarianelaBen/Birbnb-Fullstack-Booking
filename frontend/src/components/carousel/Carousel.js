@@ -1,4 +1,3 @@
-import { alojamientos } from '../../mockData/alojamientos';
 import AlojamientoCard from '../alojamientos/AlojamientoCard';
 import './Carousel.css'
 

@@ -58,7 +58,7 @@ export const ToastContextProvider = ({ children }) => {
 
 
 /**
- * Retorna el modelo de reserva según la conexión pasada como parámetro.
+ * Retorna una función para agregar toasts.
  * @returns {function({
  * content: string,
  * title: string,

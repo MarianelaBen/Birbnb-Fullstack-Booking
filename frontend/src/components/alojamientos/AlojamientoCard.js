@@ -4,19 +4,19 @@ import { Link } from "react-router-dom";
 export default function AlojamientoCard({ aAlojamiento }) {
   return (
     <>
-      <Link className="link-card" to={`/alojamiento/${aAlojamiento.title.toLowerCase()}`}>
+      <Link className="link-card" to={`/alojamiento/${aAlojamiento.id}`}>
         <div className="card">
-            <img
-              src={aAlojamiento.image}
-              alt={aAlojamiento.title}
-              className="card-image"
-            />
+          <img
+            src={aAlojamiento.fotos?.[0]?.path}
+            alt={aAlojamiento.fotos?.[0]?.description}
+            className="card-image"
+          />
 
-            <div className="card-footer">
-              <h5 className="card-title">{aAlojamiento.title}</h5>
+          <div className="card-footer">
+            <h5 className="card-title">{aAlojamiento.nombre}</h5>
 
-              <span className="card-price">{aAlojamiento.price}</span>
-            </div>
+            <span className="card-price">{aAlojamiento.precioPorNoche}</span>
+          </div>
         </div>
       </Link>
     </>

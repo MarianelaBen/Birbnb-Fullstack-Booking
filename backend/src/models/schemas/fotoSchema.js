@@ -9,4 +9,4 @@ export const fotoSchema = new mongoose.Schema({
     description: {
         type: String
     }
-})
+}, { _id: false })

@@ -7,9 +7,6 @@ export async function registerUser(params) {
         email, contrasena, confirmarContrasena, nombre, tipo = "HUESPED"
     } = params
 
-    console.log({ params })
-
-
     if (!TIPOS_USUARIO.includes(tipo)) {
         throw new Error("Tipo de usuario no válido")
     } else {

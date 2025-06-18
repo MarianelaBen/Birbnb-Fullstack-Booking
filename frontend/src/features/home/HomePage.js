@@ -1,62 +1,78 @@
-import Header from "../../components/header/Header";
 import Carousel from "../../components/carousel/Carousel";
-import React, { useState, useEffect } from "react";
-import { alojamientos as alojamientosMock } from "../../mockData/alojamientos";
+import React, { useEffect } from "react";
 import "./HomePage.css"
+import { useSearchParams } from "react-router-dom";
+import { getAlojamientosPaginated } from "./api/getAlojamientosPaginated";
+import { useAlojamientos, useAlojamientosFilters } from "../../context/Alojamientos";
 
 export function HomePage() {
-  const [alojamientos, setAlojamientos] = useState([]);
+  const [params, setParams] = useSearchParams()
+
+  // useEffect(() => {
+  //   setAlojamientos(alojamientosMock);
+  // }, []);
+
+  const alojamientosState = useAlojamientos()
+  const [filters, setFilters] = useAlojamientosFilters()
+
+  const page = Number.isNaN(Number(params.get("page") ?? undefined)) ? 1 : Number(params.get("page"))
+  const ubicacion = params.get("ubicacion")
+  const precioMinimo = params.get("precioMinimo")
+  const precioMaximo = params.get("precioMaximo")
+  const cantHuespedesPermitidos = params.get("cantHuespedesPermitidos")
+  const caracteristicasEspeciales = params.get("caracteristicasEspeciales")
+  const limit = params.get("limit") || 20
+
+  const alojamientosByPage = alojamientosState.getAlojamientoStateByPage(page)
+  useEffect(() => {
+    const _page = page
+    if (alojamientosByPage == null || (alojamientosByPage.loading !== true && alojamientosByPage.data?.length === 0)) {
+      alojamientosState.startFetchingAlojamientos(page)
+      getAlojamientosPaginated({
+        ubicacion: filters.ubicacion,
+        precioMinimo: filters.precioMinimo,
+        precioMaximo: filters.precioMaximo,
+        cantHuespedesPermitidos: filters.cantHuespedesPermitidos,
+        caracteristicasEspeciales: filters.caracteristicasEspeciales,
+        page,
+        limit
+      }).then(res => {
+        alojamientosState.receiveAlojamientos(res.data.data, _page)
+      })
+    }
+  }, [
+    page, alojamientosByPage == null
+  ])
 
   useEffect(() => {
-    setAlojamientos(alojamientosMock);
-  }, []);
+    setFilters({
+      ubicacion, precioMaximo, precioMinimo, cantHuespedesPermitidos, caracteristicasEspeciales, limit
+    })
+  }, [`${ubicacion}${precioMaximo}${precioMinimo}${cantHuespedesPermitidos}${caracteristicasEspeciales}${limit}`])
 
-  const fetchAlojamientos = ({
-    lugar,
-    capacidad,
-    min,
-    max,
-    caracteristicas,
-  }) => {
-    const resultados = alojamientosMock.filter((a) => {
-      const titleLower = a.title.toLowerCase();
+  useEffect(() => {
+    alojamientosState.resetAlojamientos()
+  }, [filters])
 
-      const coincideLugar = !lugar || titleLower.includes(lugar.toLowerCase());
-      const coincideCaracteristica =
-        !caracteristicas ||
-        a.caracteristicas.some((c) =>
-          c.toLowerCase().includes(caracteristicas.toLowerCase())
-        );
+  console.log({ alojamientosByPage })
 
-      const precioMatch = a.price.match(/\$([\d]+)/);
-      const precioNum = precioMatch ? parseInt(precioMatch[1]) : 0;
-
-      const coincideMin = !min || precioNum >= parseInt(min);
-      const coincideMax = !max || precioNum <= parseInt(max);
-      const coincideCapacidad =
-        !capacidad || a.capacidad >= parseInt(capacidad);
-
-      return (
-        coincideLugar &&
-        coincideCaracteristica &&
-        coincideMin &&
-        coincideMax &&
-        coincideCapacidad
-      );
-    });
-
-    setAlojamientos(resultados);
-  };
   return (
     <div className="App">
       {/* Usamos Header con logo + navbar */}
 
       <main className="alojamientos-container">
-        {alojamientosMock.length === 0 ? (
-          <p>No se encontraron alojamientos con esos filtros.</p>
-        ) : (
-          <Carousel alojamientos={alojamientosMock} />
-        )}
+
+        {alojamientosByPage == null
+          ? null
+          : alojamientosByPage.loading === true
+            ? "cargando" :
+            alojamientosByPage.length === 0 ? (
+              <p>No se encontraron alojamientos con esos filtros.</p>
+            ) : (
+              <Carousel alojamientos={alojamientosByPage.data} />
+            )
+        }
+
       </main>
     </div>
   );

@@ -1,16 +1,21 @@
-import { createContext, useState } from "react";
-import { alojamientos } from "../../mockData/alojamientos";
+import { createContext, useContext, useState } from "react";
 
 // Los alojamientos los guardamos en un array donde cada posición del array es una página.
 // Cada posición tiene estado de loading, error y su información
 
 export const AlojamientosContext = createContext({
-    alojamientos: []
+    alojamientos: [],
+    startFetchingAlojamientos: () => { },
+    receiveAlojamientos: () => { },
+    setAlojamientosError: () => { },
+    getAlojamientoStateByPage: () => { },
+    resetAlojamientos: () => { }
 })
 
 export const AlojamientosContextProvider = ({ children }) => {
 
     const [state, setState] = useState([])
+    const [filters, setFilters] = useState({})
 
     function startFetchingAlojamientos(page) {
         setState((prev) => {
@@ -36,8 +41,12 @@ export const AlojamientosContextProvider = ({ children }) => {
         })
     }
 
+    function resetAlojamientos() {
+        setState([])
+    }
+
     function getAlojamientoStateByPage(page) {
-        return alojamientos[page]
+        return state[page]
     }
 
     return <AlojamientosContext.Provider value={{
@@ -45,8 +54,23 @@ export const AlojamientosContextProvider = ({ children }) => {
         startFetchingAlojamientos,
         receiveAlojamientos,
         setAlojamientosError,
-        getAlojamientoStateByPage
+        getAlojamientoStateByPage,
+        resetAlojamientos,
+        filters, setFilters
     }}>
         {children}
     </AlojamientosContext.Provider>
+}
+
+export function useAlojamientos() {
+    return useContext(AlojamientosContext)
+}
+
+/**
+ * Retorna estado y dispatch action de los filtros de los alojamientos
+ * @returns {[{[key: string]: string}, import("react").Dispatch<import("react").SetStateAction<{[key: string]: string}>>]} modelo de mongose para ejecutar operaciones
+ */
+export function useAlojamientosFilters() {
+    const { filters, setFilters } = useContext(AlojamientosContext)
+    return [filters, setFilters]
 }
