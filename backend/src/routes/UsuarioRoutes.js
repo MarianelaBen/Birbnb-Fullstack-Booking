@@ -30,6 +30,14 @@ export default function usuarioRoutes(getController) {
         }
     })
 
+    router.post('/users/logout', async (req, res, next) => {
+        try {
+            await getController(UsuarioController).logout(req, res, next);
+        } catch (error) {
+            next(error);
+        }
+    })
+
     router.use(userExceptionMiddleware);
 
     return router;

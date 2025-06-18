@@ -4,6 +4,7 @@ import { useToast } from '../Toast';
 import { getuserdata } from './api/getuserdata';
 import { getCookie } from '../../utils/getCookie';
 import { loginUser } from './api/login';
+import { logoutUser } from './api/logout';
 
 // 1. Creamos el contexto
 const AuthContext = createContext();
@@ -74,7 +75,18 @@ export function AuthProvider({ children }) {
 
   // Función de logout
   const signOut = () => {
-    setUser(null);
+    logoutUser().then((res) => {
+      if (res.status === 200) {
+        setUser(null);
+        addToast({
+          title: "",
+          content: "Sesión cerrada exitosamente",
+          durationMs: 3000,
+          type: "success"
+        })
+        window.location.replace(window.location.origin)
+      }
+    })
   };
 
   const login = ({ email, password }, callback) => {

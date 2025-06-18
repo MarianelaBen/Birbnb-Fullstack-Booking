@@ -45,6 +45,15 @@ export class UsuarioController {
         res.status(500).send({ res: 'err', code: "UNEXPECTED_ERROR" })
     }
 
+    async logout(_, res) {
+        try {
+            res.clearCookie('com.birbnb.auth')
+            res.status(200).send()
+        } catch (error) {
+            res.status(500).send({ res: "ERROR", code: "UNEXPECTED_ERROR" })
+        }
+    }
+
     async getUser(req, res) {
         if (req.user?.id != null) {
             const user = await this.usuarioService.getUserById(req.user.id)
