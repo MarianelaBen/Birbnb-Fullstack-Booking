@@ -55,7 +55,7 @@ export function Autenticacion({ show, onHide }) {
         </Modal.Title>
       </Modal.Header>
       <Modal.Body className="auth-modal-body">
-        {isLogin ? <LoginForm /> : <RegisterForm onHide={onHide} />}
+        {isLogin ? <LoginForm onHide={onHide} /> : <RegisterForm onHide={onHide} />}
         {/* <Form onSubmit={handleSubmit}>
           {!isLogin && (
             <Form.Group className="mb-3" controlId="name">

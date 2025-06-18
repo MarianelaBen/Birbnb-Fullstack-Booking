@@ -3,6 +3,7 @@ import { registerUser } from './api/register';
 import { useToast } from '../Toast';
 import { getuserdata } from './api/getuserdata';
 import { getCookie } from '../../utils/getCookie';
+import { loginUser } from './api/login';
 
 // 1. Creamos el contexto
 const AuthContext = createContext();
@@ -32,7 +33,7 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
-  //sign in es registro de usuario
+  //sign up es registro de usuario
   const signUp = ({
     name,
     email,
@@ -76,8 +77,37 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
-  const login = (params) => {
-    console.log(params);
+  const login = ({ email, password }, callback) => {
+    loginUser({
+      email, contrasena: password
+    }).then(res => {
+      addToast({
+        title: "",
+        content: "Inicio de sesión exitoso!",
+        durationMs: 3000,
+        type: "success"
+      })
+      if (callback != null) {
+        callback(true)
+      }
+      setUser({
+        nombre: res.data.nombre,
+        email: res.data.email,
+        tipo: res.data.tipo,
+        id: res.data.id,
+      })
+    }).catch((err) => {
+      addToast({
+        title: "Error",
+        content: "Ocurrió un error al crear un usuario",
+        durationMs: 3000,
+        type: "danger"
+      })
+      setUser(null)
+      if (callback != null) {
+        callback(false)
+      }
+    })
   };
 
   return (
