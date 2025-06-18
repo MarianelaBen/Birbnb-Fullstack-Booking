@@ -13,11 +13,15 @@ import { alojamientos } from '../../mockData/alojamientos';
 import './checkoutPage.css';
 import Header from '../../components/header/Header';
 import { Autenticacion } from '../autenticacion/Autenticacion';
+import { useAlojamientos } from '../../context/Alojamientos';
+import { useAlojamiento } from '../alojamiento/hooks/useAlojamiento';
+import { moneda } from '../../components/alojamientos/AlojamientoCard';
 
 export default function CheckoutPage() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const alojamiento = useAlojamiento(id)
 
   const [selectedPayment, setSelectedPayment] = useState('full');
   const [showAuth, setShowAuth] = useState(false);
@@ -27,12 +31,9 @@ export default function CheckoutPage() {
   const endStr = searchParams.get("end");
   const guests = searchParams.get("guests");
 
-  // buscamos el alojamiento
-  const alojamiento = alojamientos.find(a => a.id === +id);
-
   useEffect(() => {
     // redirige si no hay alojamiento o faltan datos clave
-    if (!alojamiento || !startStr || !endStr || !guests) {
+    if ((alojamiento.data == null && alojamiento.loading === false) || !startStr || !endStr || !guests) {
       navigate('/', { replace: true });
     }
   }, [alojamiento, startStr, endStr, guests, navigate]);
@@ -46,8 +47,9 @@ export default function CheckoutPage() {
   const noches = Math.max(1, Math.ceil(diffInMs / (1000 * 60 * 60 * 24)));
 
   // obtenemos precio por noche desde alojamiento.price (ej. "$150 USD")
-  const precioPorNoche = +alojamiento.price.split(" USD")[0].replace("$", "");
+  const precioPorNoche = +alojamiento?.data?.precioPorNoche
   const precioTotal = precioPorNoche * noches;
+  const _moneda = moneda[(alojamiento.data?.moneda) ?? "DOLAR_USA"]
 
   // mock auth
   const isLoggedIn = false; // después reemplazamos con useAuth()
@@ -92,7 +94,7 @@ export default function CheckoutPage() {
                     readOnly
                   />
                   <div>
-                    <strong>Pagá ${precioTotal.toFixed(2)} USD ahora</strong>
+                    <strong>Pagá {precioTotal.toFixed(2)} {_moneda} ahora</strong>
                   </div>
                 </Card.Body>
               </Card>
@@ -115,9 +117,9 @@ export default function CheckoutPage() {
                     <strong>Pagá una parte ahora y otra más adelante</strong>
                     {selectedPayment === 'partial' && (
                       <p className="mt-2 mb-0 small">
-                        Pagá ${(precioTotal * 0.2).toFixed(2)} USD hoy y ${(
+                        Pagá ${(precioTotal * 0.2).toFixed(2)} {_moneda} hoy y ${(
                           precioTotal * 0.8
-                        ).toFixed(2)} USD más tarde
+                        ).toFixed(2)} {_moneda} más tarde
                       </p>
                     )}
                   </div>
@@ -159,9 +161,9 @@ export default function CheckoutPage() {
                 <hr />
                 <div className="d-flex justify-content-between mb-2">
                   <span>
-                    ${precioPorNoche.toFixed(2)} USD × {noches} noches
+                    ${precioPorNoche.toFixed(2)} {_moneda} x {noches} noches
                   </span>
-                  <span>${precioTotal.toFixed(2)} USD</span>
+                  <span>${precioTotal.toFixed(2)} {_moneda}</span>
                 </div>
                 <hr />
                 <div className="text-end">

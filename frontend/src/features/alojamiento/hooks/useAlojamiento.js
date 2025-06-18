@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { getAlojamientoById } from "../api/getAlojamientoById";
 
 export function useAlojamiento() {
-    const [state, setState] = useState({ loading: false, error: false, data: undefined })
+    const [state, setState] = useState({ loading: true, error: false, data: undefined })
 
     const { id } = useParams();
 
