@@ -17,7 +17,7 @@ function App() {
           <Route index element={<HomePage />} />
 
           <Route
-            path="/alojamiento/:title"
+            path="/alojamiento/:id"
             element={<AlojamientoDetailPage />}
           />
         </Route>

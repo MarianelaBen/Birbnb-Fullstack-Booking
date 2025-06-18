@@ -1,18 +1,15 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { alojamientos } from "../../mockData/alojamientos";
 import "./sidebar.css";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
 import { Amenities } from "../alojamientos/Amenities";
 import { Host } from "../alojamientos/Host";
+import { moneda } from "../alojamientos/AlojamientoCard";
 
-export function Sidebar() {
+export function Sidebar({ alojamiento }) {
   const navigate = useNavigate();
   const { title } = useParams();
-  const alojamiento = alojamientos.find(
-    (a) => a.title.toLowerCase() === title.toLowerCase()
-  );
 
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
@@ -55,10 +52,10 @@ export function Sidebar() {
           <div className="price-box mb-4">
             <div className="price">
               <span className="amount">
-                {alojamiento.price.split(" USD")[0]}
+                {alojamiento.precioPorNoche}
               </span>
-              <span className="currency">USD</span>
-              <small className="per-night">/ 2 noches</small>
+              <span className="currency">{moneda[alojamiento.moneda]}</span>
+              <small className="per-night">/noche</small>
             </div>
           </div>
           <div>

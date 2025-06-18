@@ -3,8 +3,9 @@ import { Direccion } from "../models/entities/Direccion.js";
 import { Foto } from "../models/entities/Foto.js";
 
 export class AlojamientoService {
-  constructor(alojamientoRepository) {
+  constructor(alojamientoRepository, usuarioRepo) {
     this.alojamientoRepository = alojamientoRepository;
+    this.usuarioRepository = usuarioRepo;
   }
 
   async create(alojamiento, userId) {
@@ -77,7 +78,24 @@ export class AlojamientoService {
     };
   }
 
-  toDto(alojamiento) {
+  toDto(alojamiento, anfitrion = null) {
+    console.log(alojamiento)
+    if (anfitrion) {
+      return {
+        anfitrion: anfitrion,
+        nombre: alojamiento.nombre,
+        descripcion: alojamiento.descripcion,
+        precioPorNoche: alojamiento.precioPorNoche,
+        moneda: alojamiento.moneda,
+        checkin: alojamiento.horarioCheckIn,
+        checkout: alojamiento.horarioCheckOut,
+        cantHuespedesMax: alojamiento.cantHuespedesMax,
+        caracteristicas: alojamiento.caracteristicas,
+        direccion: alojamiento.direccion,
+        fotos: alojamiento.fotos,
+        id: alojamiento._id,
+      };
+    }
     return {
       nombre: alojamiento.nombre,
       precioPorNoche: alojamiento.precioPorNoche,
@@ -92,6 +110,9 @@ export class AlojamientoService {
 
   async findById(id) {
     const alojamiento = await this.alojamientoRepository.findById(id);
-    return alojamiento ? this.toDto(alojamiento) : null;
+    const anfitrionData = await this.usuarioRepository.findById(alojamiento.anfitrion)
+
+    const { nombre, createdAt } = anfitrionData
+    return alojamiento ? this.toDto(alojamiento, { nombre, createdAt }) : null;
   }
 }

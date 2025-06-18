@@ -1,4 +1,4 @@
-
+import dayjs from 'dayjs'
 
 export function Host({ alojamiento }) {
   return (
@@ -22,9 +22,9 @@ export function Host({ alojamiento }) {
       </div>
 
       <div className="host-info ml-3">
-        <div className="host-name">{alojamiento.anfitrion.name}</div>
+        <div className="host-name">{alojamiento.anfitrion.nombre}</div>
         <div className="host-since text-muted">
-          Miembro desde {alojamiento.anfitrion.memberSince}
+          Miembro desde {dayjs(alojamiento.anfitrion.createdAt).format("MMMM YYYY")}
         </div>
       </div>
     </div>)

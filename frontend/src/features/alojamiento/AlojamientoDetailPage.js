@@ -1,26 +1,22 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { alojamientos } from "../../mockData/alojamientos";
 import "./alojamientoDetailPage.css";
-import Header from "../../components/header/Header";
-import FormularioReserva from "../reserva/formularioReserva";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 
 
 import { Gallery } from "../../components/alojamientos/Gallery";
 import { Sidebar } from "../../components/sidebar/Sidebar";
+import { useAlojamiento } from "./hooks/useAlojamiento";
 
 
 export function AlojamientoDetailPage() {
-  const { title } = useParams();
-  const alojamiento = alojamientos.find(
-    (a) => a.title.toLowerCase() === title.toLowerCase()
-  );
 
   const [showModal, setShowModal] = useState(false);
   const [selectedImage, setSelectedImage] = useState("");
   const [huespedes, setHuespedes] = useState(1);
+
+  const alojamiento = useAlojamiento()
 
   if (!alojamiento) return <div>Alojamiento no encontrado</div>;
 
@@ -28,10 +24,10 @@ export function AlojamientoDetailPage() {
     <>
       <Container className=".container-sm">
         <h3 className="mt-4">{alojamiento.title}</h3>
-        <Row className="content-row">
-          <Gallery />
-          <Sidebar />
-        </Row>
+        {alojamiento.data != null && <Row className="content-row">
+          <Gallery alojamiento={alojamiento.data} />
+          <Sidebar alojamiento={alojamiento.data} />
+        </Row>}
       </Container>
 
 

@@ -1,7 +1,7 @@
 import "./AlojamientoCard.css";
 import { Link } from "react-router-dom";
 
-const moneda = {
+export const moneda = {
   DOLAR_USA: "USD",
   PESO_ARG: "ARS",
   REALES: "RR"

@@ -37,7 +37,7 @@ const notificacionRepo = new NotificacionRepository();
 const reservaRepo = new ReservaRepository();
 const usuarioRepo = new UsuariosRepository();
 
-const alojamientoService = new AlojamientoService(alojamientoRepo, reservaRepo);
+const alojamientoService = new AlojamientoService(alojamientoRepo, usuarioRepo);
 const notificacionService = new NotificacionService(notificacionRepo);
 const reservaService = new ReservaService(reservaRepo, alojamientoRepo, notificacionRepo);
 const usuarioService = new UsuarioService(usuarioRepo);
