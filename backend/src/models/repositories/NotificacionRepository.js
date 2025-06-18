@@ -1,28 +1,21 @@
 import path from "node:path";
 import fs from "node:fs/promises";
 import { Notificacion } from "../entities/Notificacion.js";
-import {
-  getNotificacionModel,
-  notificacionSchema,
-} from "../schemas/notificacionSchema.js";
-import { MongoDBClient } from "../../config/dbManager.js";
 import mongoose from "mongoose";
 import { NotificacionNotFoundError } from "../../exceptions/notificacionNotFound.js";
+import { NotificacionModel } from "../schemas/notificacionSchema.js";
 export class NotificacionRepository {
   static notificacionesPath = path.join("data", "notificaciones.json");
 
   async findAll() {
-    const readConnection = MongoDBClient.getReadConnection();
-    readConnection.model("Notificacion", notificacionSchema);
-    const notificacion = await getNotificacionModel(readConnection).find();
+    const notificacion = await NotificacionModel.find();
 
     return notificacion;
   }
 
   async findByPage(pageNum, limitNum, userId) {
-    const readConnection = MongoDBClient.getReadConnection();
     const offset = (pageNum - 1) * limitNum;
-    const notificaciones = await getNotificacionModel(readConnection)
+    const notificaciones = await NotificacionModel
       .find({
         usuario: userId,
       })
@@ -34,29 +27,25 @@ export class NotificacionRepository {
   }
 
   async findById(id) {
-    const readConnection = MongoDBClient.getReadConnection();
-    readConnection.model("Notificacion", notificacionSchema);
-    const notificacion = await getNotificacionModel(readConnection).findById(id);
+    const notificacion = NotificacionModel.findById(id);
     if (!notificacion) {
-      throw new notificacionNotFoundError(id);
+      throw new NotificacionNotFoundError(id);
     }
     return notificacion;
   }
 
   async save(notificacion) {
-    const writeConnection = MongoDBClient.getWriteConnection();
     if (notificacion.id) {
       await notificacion.save();
     } else {
-      const model = getNotificacionModel(writeConnection);
+      const model = NotificacionModel
       const _notificacion = await new model(notificacion).save();
       return _notificacion;
     }
   }
 
   async update(notificacion) {
-    const writeConnection = MongoDBClient.getWriteConnection();
-    const model = getNotificacionModel(writeConnection);
+    const model = NotificacionModel
 
     const { id, ...rest } = notificacion;
     const updated = await model
@@ -75,8 +64,6 @@ export class NotificacionRepository {
   }
 
   async create(notificationData) {
-    const writeConnection = MongoDBClient.getWriteConnection();
-    const NotificacionModel = getNotificacionModel(writeConnection);
     const created = new NotificacionModel(notificationData);
     await created.save();
     return created;

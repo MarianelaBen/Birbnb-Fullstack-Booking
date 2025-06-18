@@ -1,38 +1,43 @@
 import path from "node:path";
 import { Alojamiento } from "../entities/Alojamiento.js";
-import { getAlojamientoModel } from "../schemas/alojamientoSchema.js";
-import { MongoDBClient } from "../../config/dbManager.js";
 import { modelNames } from "../schemas/constants.js";
 import mongoose from "mongoose";
+import { AlojamientoModel } from "../schemas/alojamientoSchema.js";
+import * as _ from "../schemas/ciudadSchema.js";
+import * as __ from "../schemas/paisSchema.js";
 
 export class AlojamientoRepository {
   static alojamientosPath = path.join("data", "alojamientos.json");
 
   async findAll() {
-    const readConnection = MongoDBClient.getReadConnection()
-    const alojamientos = await getAlojamientoModel(readConnection).find()
+    const alojamientos = await AlojamientoModel.find()
     return alojamientos;
   }
 
   async save(alojamiento) {
-    const writeConnection = MongoDBClient.getWriteConnection()
     if (alojamiento.id) {
       // actualizacion
     } else {
-      const model = getAlojamientoModel(writeConnection)
+      const model = AlojamientoModel
       const _alojamiento = await new model(alojamiento).save()
       return _alojamiento
     }
   }
 
   async findByPage(pageNum, limitNum) {
-    const readConnection = MongoDBClient.getReadConnection()
-    const offset = (pageNum - 1) * limitNum;
-    const alojamientos = await getAlojamientoModel(readConnection)
+    // const offset = (pageNum - 1) * limitNum;
+    const alojamientos = await AlojamientoModel
       .find()
+      .populate({
+        path: 'direccion',
+        populate: {
+          path: 'ciudad',
+          populate: 'pais'
+        },
+      })
       .sort({ createdAt: 1 })
-      .skip(offset)
-      .limit(limitNum)
+      // .skip(offset)
+      // .limit(limitNum)
       .exec();
     return alojamientos
   }
@@ -43,20 +48,17 @@ export class AlojamientoRepository {
   }
 
   async findById(id) {
-    const readConnection = MongoDBClient.getReadConnection()
-    const alojamiento = await getAlojamientoModel(readConnection).findById(id)
+    const alojamiento = await AlojamientoModel.findById(id)
     return alojamiento;
   }
 
   async findByIdPopulateReservas(id) {
-    const readConnection = MongoDBClient.getReadConnection()
-    const alojamiento = await getAlojamientoModel(readConnection).findById(id).populate('reservas')
+    const alojamiento = await AlojamientoModel.findById(id).populate('reservas')
     return alojamiento;
   }
 
   async findByAnfitrion(userId) {
-    const readConnection = MongoDBClient.getReadConnection()
-    const alojamientos = await getAlojamientoModel(readConnection).find({
+    const alojamientos = await AlojamientoModel.find({
       anfitrion: userId
     }).populate('reservas')
     return alojamientos;

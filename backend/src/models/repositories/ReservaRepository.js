@@ -3,32 +3,25 @@ import { Reserva } from "../entities/Reserva.js";
 import { Alojamiento } from "../entities/Alojamiento.js";
 import { RangoFechas } from "../entities/RangoFechas.js";
 import { ReservaNotFoundError } from "../../exceptions/reservaNotFound.js";
-import { getReservaModel } from "../schemas/reservaSchema.js";
-import { MongoDBClient } from "../../config/dbManager.js";
-import { alojamientoSchema } from "../schemas/alojamientoSchema.js";
+import { AlojamientoModel } from "../schemas/alojamientoSchema.js";
+import { ReservaModel } from "../schemas/reservaSchema.js";
 export class ReservaRepository {
 
   static reservasPath = path.join("data", "reservas.json"); //eliminé el constructor porque como ahora vamos a trabajar con archivos, no necesitamos el array.
 
   async findAll() {
-    const readConnection = MongoDBClient.getReadConnection()
-    readConnection.model('Alojamiento', alojamientoSchema)
-    const reserva = await getReservaModel(readConnection).find().populate('alojamiento')
+    const reserva = await AlojamientoModel.find().populate('alojamiento')
     return reserva;
   }
 
   async findById(id) {
-    const readConnection = MongoDBClient.getReadConnection()
-    readConnection.model('Alojamiento', alojamientoSchema)
-    const reserva = await getReservaModel(readConnection).findById(id).populate('alojamiento')
+    const reserva = await AlojamientoModel.findById(id).populate('alojamiento')
     if (!reserva) { throw new ReservaNotFoundError(id) }
     return reserva;
   }
 
   async findByIdPopulatedAlojamiento(id) {
-    const readConnection = MongoDBClient.getReadConnection()
-    readConnection.model('Alojamiento', alojamientoSchema)
-    const reserva = await getReservaModel(readConnection).findById(id).populate({
+    const reserva = await AlojamientoModel.findById(id).populate({
       path: 'alojamiento',
       populate: {
         path: 'reservas',
@@ -39,9 +32,8 @@ export class ReservaRepository {
   }
 
   async findByPage(pageNum, limitNum, userId) {
-    const readConnection = MongoDBClient.getReadConnection()
     const offset = (pageNum - 1) * limitNum;
-    const reservas = await getReservaModel(readConnection)
+    const reservas = await AlojamientoModel
       .find({
         huespedReservador: userId
       })
@@ -53,11 +45,10 @@ export class ReservaRepository {
   }
 
   async save(reserva) {
-    const writeConnection = MongoDBClient.getWriteConnection()
     if (reserva.id) {
       await reserva.save()
     } else {
-      const model = getReservaModel(writeConnection)
+      const model = ReservaModel
       const _reserva = await new model(reserva).save()
       return _reserva
     }

@@ -28,8 +28,8 @@ export class AlojamientoService {
     const limitNum = Math.min(Math.max(Number(limit), 1), 100);
 
     let alojamientos = await this.alojamientoRepository.findByPage(
-      pageNum,
-      limitNum
+      // pageNum,
+      // limitNum
     );
 
     // 1) Filtrar por ubicación (ciudad o país, case-insensitive)
@@ -37,8 +37,8 @@ export class AlojamientoService {
       const loc = ubicacion.toLowerCase();
       alojamientos = alojamientos.filter(
         (a) =>
-          a.direccion.ciudad?.toLowerCase().includes(loc) ||
-          a.direccion.pais?.toLowerCase().includes(loc)
+          a.direccion.ciudad?.nombre?.toLowerCase().includes(loc) ||
+          a.direccion.ciudad?.pais?.nombre?.toLowerCase().includes(loc)
       );
     }
 
@@ -65,7 +65,10 @@ export class AlojamientoService {
       );
     }
 
-    const total = await this.alojamientoRepository.countAll();
+    const offset = (pageNum - 1) * limitNum;
+    alojamientos = (alojamientos ?? []).slice(offset, offset + limitNum)
+
+    const total = alojamientos?.length ?? 0;
     const total_pages = Math.ceil(total / limitNum);
 
     return {
@@ -78,7 +81,6 @@ export class AlojamientoService {
   }
 
   toDto(alojamiento, anfitrion = null) {
-    console.log(alojamiento)
     if (anfitrion) {
       return {
         anfitrion: anfitrion,

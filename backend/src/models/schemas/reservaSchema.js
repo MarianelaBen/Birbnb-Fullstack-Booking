@@ -41,11 +41,4 @@ const reservaSchema = new mongoose.Schema({
 
 reservaSchema.loadClass(Reserva)
 
-/**
- * Retorna el modelo de reserva según la conexión pasada como parámetro.
- * @param {import('mongoose').Connection} connection: Conexión a usar en el modelo. MongoDbClient.get<x>Connection();
- * @returns {import('mongoose').Model<Reserva>} modelo de mongose para ejecutar operaciones
- */
-export function getReservaModel(connection) {
-    return connection.model(modelNames.reserva, reservaSchema)
-}
+export const ReservaModel = mongoose.model(modelNames.reserva, reservaSchema)

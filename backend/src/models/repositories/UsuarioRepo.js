@@ -1,11 +1,6 @@
 import path from "node:path"
 import fs from "node:fs/promises" //este modulo trabaja con callbacks, al agregarle /promises trabaja con promesas
-import { Reserva } from "../entities/Reserva.js";
-import { Alojamiento } from "../entities/Alojamiento.js";
-import { RangoFechas } from "../entities/RangoFechas.js";
-import { ReservaNotFoundError } from "../../exceptions/reservaNotFound.js";
-import { MongoDBClient } from "../../config/dbManager.js";
-import { getUsuarioModel } from "../schemas/usuarioSchema.js";
+import { UsuarioModel } from "../schemas/usuarioSchema.js";
 
 export class UsuariosRepository {
   async save(reserva) {
@@ -18,8 +13,7 @@ export class UsuariosRepository {
   }
 
   async findByEmail(email) {
-    const connection = MongoDBClient.getReadConnection()
-    const model = await getUsuarioModel(connection).findOne({
+    const model = await UsuarioModel.findOne({
       email
     })
 
@@ -27,15 +21,13 @@ export class UsuariosRepository {
   }
 
   async findById(id) {
-    const connection = MongoDBClient.getReadConnection()
-    const model = await getUsuarioModel(connection).findById(id)
+    const model = await UsuarioModel.findById(id)
 
     return model
   }
 
   async create(usuario) {
-    const connection = MongoDBClient.getWriteConnection()
-    const model = getUsuarioModel(connection)
+    const model = UsuarioModel
     return await new model(usuario).save()
   }
 }

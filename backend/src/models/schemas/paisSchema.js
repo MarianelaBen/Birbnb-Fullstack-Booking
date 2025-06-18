@@ -1,6 +1,6 @@
 import mongoose from "mongoose"
-import { modelNames } from "./constants"
-import { Pais } from "../entities/Pais"
+import { modelNames } from "./constants.js"
+import { Pais } from "../entities/Pais.js"
 
 const paisSchema = new mongoose.Schema({
     nombre: { type: String, required: true, trim: true },
@@ -8,6 +8,4 @@ const paisSchema = new mongoose.Schema({
 
 paisSchema.loadClass(Pais)
 
-export function getPaisModel(connection) {
-    return connection.model(modelNames.pais, paisSchema)
-}
+export const PaisModel = mongoose.model(modelNames.pais, paisSchema)

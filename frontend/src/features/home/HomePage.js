@@ -21,10 +21,12 @@ export function HomePage() {
   const precioMaximo = params.get("precioMaximo")
   const cantHuespedesPermitidos = params.get("cantHuespedesPermitidos")
   const caracteristicasEspeciales = params.get("caracteristicasEspeciales")
-  const limit = params.get("limit") || 20
+  const limit = params.get("limit") || 2
 
   const alojamientosByPage = alojamientosState.getAlojamientoStateByPage(page)
   useEffect(() => {
+    const abortController = new AbortController()
+    const signal = abortController.signal
     const _page = page
     if (alojamientosByPage == null || (alojamientosByPage.loading !== true && alojamientosByPage.data?.length === 0)) {
       alojamientosState.startFetchingAlojamientos(page)
@@ -36,12 +38,15 @@ export function HomePage() {
         caracteristicasEspeciales: filters.caracteristicasEspeciales,
         page,
         limit
-      }).then(res => {
-        alojamientosState.receiveAlojamientos(res.data.data, _page)
+      }, { signal }).then(res => {
+        alojamientosState.receiveAlojamientos(res.data.data ?? [], _page)
       })
     }
+    return () => {
+      abortController.abort()
+    }
   }, [
-    page, alojamientosByPage == null
+    filters, page, alojamientosByPage == null
   ])
 
   useEffect(() => {
@@ -55,7 +60,6 @@ export function HomePage() {
   }, [filters])
 
   console.log({ alojamientosByPage })
-
   return (
     <div className="App">
       {/* Usamos Header con logo + navbar */}
@@ -66,7 +70,7 @@ export function HomePage() {
           ? null
           : alojamientosByPage.loading === true
             ? "cargando" :
-            alojamientosByPage.length === 0 ? (
+            alojamientosByPage.data.length === 0 ? (
               <p>No se encontraron alojamientos con esos filtros.</p>
             ) : (
               <Carousel alojamientos={alojamientosByPage.data} />

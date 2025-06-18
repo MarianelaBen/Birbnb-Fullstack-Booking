@@ -6,7 +6,6 @@ import { Caracteristica } from "../enums/Caracteristica.js"
 import { modelNames } from "./constants.js"
 import { direccionSchema } from "./direccionSchema.js"
 import { fotoSchema } from "./fotoSchema.js"
-import { getReservaModel } from "./reservaSchema.js"
 
 export const alojamientoSchema = new mongoose.Schema({
     anfitrion: {
@@ -80,12 +79,4 @@ alojamientoSchema.set("toJSON", { virtuals: true });
 
 alojamientoSchema.loadClass(Alojamiento)
 
-/**
- * Retorna el modelo de alojamiento según la conexión pasada como parámetro.
- * @param {import('mongoose').Connection} connection: Conexión a usar en el modelo. MongoDbClient.get<x>Connection();
- * @returns {import('mongoose').Model<Alojamiento>} modelo de mongose para ejecutar operaciones
- */
-export function getAlojamientoModel(connection) {
-    getReservaModel(connection)
-    return connection.model('Alojamiento', alojamientoSchema)
-}
+export const AlojamientoModel = mongoose.model(modelNames.alojamiento, alojamientoSchema)

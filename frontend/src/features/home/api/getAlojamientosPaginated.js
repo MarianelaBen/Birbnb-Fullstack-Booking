@@ -11,7 +11,7 @@ const availableFilters = [
 ]
 
 
-export async function getAlojamientosPaginated(filters) {
+export async function getAlojamientosPaginated(filters, { signal }) {
     const params = {}
 
     Object.keys(filters).forEach(filter => {
@@ -22,5 +22,5 @@ export async function getAlojamientosPaginated(filters) {
 
     return axios.get("http://localhost:8080/alojamientos", {
         params
-    })
+    }, { signal })
 }

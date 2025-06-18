@@ -1,6 +1,6 @@
 import mongoose from "mongoose"
-import { modelNames } from "./constants"
-import { Ciudad } from "../entities/Ciudad"
+import { modelNames } from "./constants.js"
+import { Ciudad } from "../entities/Ciudad.js"
 
 const ciudadSchema = new mongoose.Schema({
     nombre: { type: String, required: true, trim: true },
@@ -13,6 +13,4 @@ const ciudadSchema = new mongoose.Schema({
 
 ciudadSchema.loadClass(Ciudad)
 
-export function getCiudadModel(connection) {
-    return connection.model(modelNames.ciudad, ciudadSchema)
-}
+export const CiudadModel = mongoose.model(modelNames.ciudad, ciudadSchema)

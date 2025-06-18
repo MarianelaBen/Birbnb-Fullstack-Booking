@@ -57,12 +57,7 @@ notificacionSchema.set("toJSON", {
   },
 });
 
-function getNotificacionModel(connection) {
-  return (
-    connection.models.Notificacion ||
-    connection.model("Notificacion", notificacionSchema)
-  );
-}
+export const NotificacionModel = mongoose.model(modelNames.notificacion, notificacionSchema)
 
-export { notificacionSchema, getNotificacionModel };
+export { notificacionSchema };
 
