@@ -43,9 +43,14 @@ export class AlojamientoService {
     }
 
     // Filtro de precio
-    if (precioMinimo != null && precioMaximo != null) {
+    if (precioMinimo != null) {
       alojamientos = alojamientos.filter((a) =>
-        a.tuPrecioEstaDentroDe(precioMinimo, precioMaximo)
+        a.tuPrecioEsMayorA(precioMinimo)
+      );
+    }
+    if (precioMaximo != null) {
+      alojamientos = alojamientos.filter((a) =>
+        a.tuPrecioEsMenorA(precioMaximo)
       );
     }
 

@@ -28,6 +28,13 @@ export class Alojamiento {
     return this.precioPorNoche >= valorMinimo && this.precioPorNoche <= valorMaximo
   }
 
+  tuPrecioEsMenorA(valor) {
+    return this.precioPorNoche <= valor
+  }
+  tuPrecioEsMayorA(valor) {
+    return this.precioPorNoche >= valor
+  }
+
   tenesCaracteristica(caracteristica) {
     return this.caracteristicas.includes(caracteristica);
   }
