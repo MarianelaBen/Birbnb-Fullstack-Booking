@@ -57,3 +57,13 @@
   background-color: var(--azulito);  
   color: #fff;            
 }
+
+/* por defecto (móvil) */
+.d-mobile  { display: block; }
+.d-desktop { display: none; }
+
+@media (min-width: 1000px) {
+  /* en desktop, el botón desaparece y aparece el navbar */
+  .d-mobile  { display: none; }
+  .d-desktop { display: block; }
+}

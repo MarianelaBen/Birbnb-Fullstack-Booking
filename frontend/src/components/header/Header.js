@@ -6,10 +6,13 @@ import React, { useState } from 'react';
 import Dropdown from "react-bootstrap/Dropdown";
 import { Autenticacion } from "../../features/autenticacion/Autenticacion";
 import { useAuth } from '../../context/Auth';
+import Button from "react-bootstrap/Button";
+import Modal from "react-bootstrap/Modal";
 
 function Header({ onSearch, filters }) {
   const { isAuthenticated, signOut, user } = useAuth();
   const [showAutenticacion, setShowAutenticacion] = useState(false);
+    const [showFilters, setShowFilters] = useState(false);
   const navigate = useNavigate();
 
   const handleAuthClick = () => setShowAutenticacion(true);
@@ -30,7 +33,20 @@ function Header({ onSearch, filters }) {
             style={{ cursor: 'pointer' }}
           />
         </div>
-        {filters && <Navbar onSearch={onSearch} />}
+        {/* -- Escritorio: muestro Navbar -- */}
+        {filters && <div className="header-section center d-desktop">
+          <Navbar onSearch={onSearch} />
+        </div>}
+
+        {/* -- Móvil: muestro solo el botón -- */}
+        {filters && <div className="header-section center d-mobile">
+          <Button
+            variant="outline-primary"
+            onClick={() => setShowFilters(true)}
+          >
+            🔍 Filtros
+          </Button>
+        </div>}
         <div className="header-section right">
           <Dropdown>
             <Dropdown.Toggle variant="success" id="dropdown-basic">
@@ -57,6 +73,25 @@ function Header({ onSearch, filters }) {
           </Dropdown>
         </div>
       </header>
+
+            {/* --- Modal de filtros para móvil --- */}
+      <Modal show={showFilters} onHide={() => setShowFilters(false)} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Filtros de búsqueda</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          {/* Reutilizo tu componente Navbar: pasándole onSearch y 
+              un callback para cerrar el modal tras buscar */}
+          <Navbar
+            onSearch={(filtroValues) => {
+              onSearch && onSearch(filtroValues);
+              setShowFilters(false);
+            }}
+          />
+          <div className="mt-2 text-right">
+          </div>
+        </Modal.Body>
+      </Modal>
 
 
       <Autenticacion

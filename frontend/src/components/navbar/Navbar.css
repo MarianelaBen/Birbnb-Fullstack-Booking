@@ -96,3 +96,22 @@ width: 155px;
 .input-group input {
   width: 60px;
 }
+
+/* dentro de Modal, adapta tu lista a columna */
+.modal-body .navbar .lista-desordenada {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.modal-body .navbar{
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+
+}
+
+.modal-body .navbar .search-button {
+  width: fit-content;
+}
