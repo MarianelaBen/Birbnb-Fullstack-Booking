@@ -6,13 +6,16 @@ import "./index.css";
 import App from "./App";
 import { AuthProvider } from './context/Auth';
 import { ToastContextProvider } from "./context/Toast";
+import { AlojamientosContextProvider } from "./context/Alojamientos";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
     <ToastContextProvider>
       <AuthProvider>
-        <App />
+        <AlojamientosContextProvider>
+          <App />
+        </AlojamientosContextProvider>
       </AuthProvider>
     </ToastContextProvider>
   </React.StrictMode>

@@ -73,7 +73,7 @@ export class AlojamientoService {
       per_page: limitNum,
       total,
       total_pages,
-      list: alojamientos.map((a) => this.toDto(a)),
+      data: alojamientos.map((a) => this.toDto(a)),
     };
   }
 
