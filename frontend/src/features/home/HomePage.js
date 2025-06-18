@@ -43,7 +43,7 @@ export function HomePage() {
       }).catch(() => { })
     }
     return () => {
-      abortController.abort()
+      // abortController.abort()
     }
   }, [
     filters, page, alojamientosByPage == null
