@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { alojamientos } from "../../mockData/alojamientos";
 import "./alojamientoDetailPage.css";
-import HeaderAlt from "../../components/header/HeaderAlt";
+import Header from "../../components/header/Header";
 import FormularioReserva from "../reserva/formularioReserva";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
@@ -26,13 +26,11 @@ export function AlojamientoDetailPage() {
 
   return (
     <>
-      <HeaderAlt />
-
       <Container className=".container-sm">
-              <h3 className="mt-4">{alojamiento.title}</h3>
+        <h3 className="mt-4">{alojamiento.title}</h3>
         <Row className="content-row">
-          <Gallery/>
-          <Sidebar/>
+          <Gallery />
+          <Sidebar />
         </Row>
       </Container>
 

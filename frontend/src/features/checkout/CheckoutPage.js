@@ -10,15 +10,15 @@ import {
   Modal
 } from 'react-bootstrap';
 import { alojamientos } from '../../mockData/alojamientos';
-import './checkoutPage.css';  
-import HeaderAlt from '../../components/header/HeaderAlt';
+import './checkoutPage.css';
+import Header from '../../components/header/Header';
 import { Autenticacion } from '../autenticacion/Autenticacion';
 
 export default function CheckoutPage() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  
+
   const [selectedPayment, setSelectedPayment] = useState('full');
   const [showAuth, setShowAuth] = useState(false);
 
@@ -59,7 +59,6 @@ export default function CheckoutPage() {
 
   return (
     <>
-      <HeaderAlt />
       <Container className="checkout-container">
         <Row className="gx-5">
           {/* === COLUMNA IZQUIERDA === */}
@@ -77,11 +76,10 @@ export default function CheckoutPage() {
             {/* Pago */}
             <section className="mb-4">
               <h5>Elegí cómo pagar</h5>
-              
+
               <Card
-                className={`payment-card mb-3 ${
-                  selectedPayment === 'full' ? 'selected' : ''
-                }`}
+                className={`payment-card mb-3 ${selectedPayment === 'full' ? 'selected' : ''
+                  }`}
                 onClick={() => setSelectedPayment('full')}
               >
                 <Card.Body className="d-flex align-items-center">
@@ -100,9 +98,8 @@ export default function CheckoutPage() {
               </Card>
 
               <Card
-                className={`payment-card ${
-                  selectedPayment === 'partial' ? 'selected' : ''
-                }`}
+                className={`payment-card ${selectedPayment === 'partial' ? 'selected' : ''
+                  }`}
                 onClick={() => setSelectedPayment('partial')}
               >
                 <Card.Body>

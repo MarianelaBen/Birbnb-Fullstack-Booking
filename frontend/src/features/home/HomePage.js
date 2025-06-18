@@ -1,7 +1,7 @@
 import Header from "../../components/header/Header";
 import Carousel from "../../components/carousel/Carousel";
 import React, { useState, useEffect } from "react";
-import { alojamientos as alojamientosMock  } from "../../mockData/alojamientos";
+import { alojamientos as alojamientosMock } from "../../mockData/alojamientos";
 import "./HomePage.css"
 
 export function HomePage() {
@@ -50,7 +50,6 @@ export function HomePage() {
   return (
     <div className="App">
       {/* Usamos Header con logo + navbar */}
-      <Header onSearch={fetchAlojamientos} />
 
       <main className="alojamientos-container">
         {alojamientosMock.length === 0 ? (

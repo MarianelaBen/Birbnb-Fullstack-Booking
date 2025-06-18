@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import "./reservasUsuario.css";
 import { Card, Button, Modal } from "react-bootstrap";
 import { reservas as reservasIniciales } from "../../mockData/reservas";
-import Header from "../../components/header/HeaderAlt";
+import Header from "../../components/header/Header";
 import { useNavigate } from "react-router-dom";
 import { alojamientos } from "../../mockData/alojamientos";
 
@@ -41,9 +41,9 @@ export function ReservasUsuario() {
     // Buscar el alojamiento que coincida con el nombre de la reserva
     const alojamientoEncontrado = alojamientos.find(
       (aloj) => aloj.title.toLowerCase().includes(nombreReserva.toLowerCase()) ||
-                nombreReserva.toLowerCase().includes(aloj.title.toLowerCase())
+        nombreReserva.toLowerCase().includes(aloj.title.toLowerCase())
     );
-    
+
     if (alojamientoEncontrado) {
       // Navegar usando el title del alojamiento encontrado
       navigate(`/alojamiento/${alojamientoEncontrado.title.toLowerCase()}`);
@@ -60,14 +60,13 @@ export function ReservasUsuario() {
 
   return (
     <>
-      <Header />
       <div className="reservas-body">
         {reservas.length > 0 ? (
           reservas.map((reserva, idx) => {
             const { alojamiento, rangoFechas, estado } = reserva;
             const noches = calcularNoches(rangoFechas.desde, rangoFechas.hasta);
             const total = noches * alojamiento.precioPorNoche;
-            
+
             return (
               <Card key={idx} className="card-reservas bg-dark text-white mb-4">
                 <div
@@ -79,42 +78,42 @@ export function ReservasUsuario() {
                     className="card-image-reservas"
                     src={alojamiento.fotos[0]}
                     alt={alojamiento.nombre}
-                />
-                <Card.ImgOverlay className="d-flex flex-column justify-content-between">
-                <Card.Title className="text-shadow">
-                  {alojamiento.nombre}
-                </Card.Title>
-                <div className="d-flex justify-content-between align-items-end w-100">
-                  <div className="info-fechas">
-                    <div>
-                      <strong>
-                        {new Date(rangoFechas.desde).toLocaleDateString()} –{" "}
-                        {new Date(rangoFechas.hasta).toLocaleDateString()}
-                      </strong>
+                  />
+                  <Card.ImgOverlay className="d-flex flex-column justify-content-between">
+                    <Card.Title className="text-shadow">
+                      {alojamiento.nombre}
+                    </Card.Title>
+                    <div className="d-flex justify-content-between align-items-end w-100">
+                      <div className="info-fechas">
+                        <div>
+                          <strong>
+                            {new Date(rangoFechas.desde).toLocaleDateString()} –{" "}
+                            {new Date(rangoFechas.hasta).toLocaleDateString()}
+                          </strong>
+                        </div>
+                        <div>
+                          {noches} noches · {estado}
+                        </div>
+                      </div>
+                      <div className="info-accion">
+                        <div className="total">
+                          Total: ${total.toLocaleString()} {alojamiento.moneda}
+                        </div>
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation(); // Esto es para evitar que propague el click
+                            handleCancelarClick(reserva);
+                          }}
+                        >
+                          Cancelar reserva
+                        </Button>
+                      </div>
                     </div>
-                  <div>
-                    {noches} noches · {estado}
-                  </div>
+                  </Card.ImgOverlay>
                 </div>
-                <div className="info-accion">
-                  <div className="total">
-                    Total: ${total.toLocaleString()} {alojamiento.moneda}
-                  </div>
-                  <Button
-                    variant="danger"
-                    size="sm"
-                    onClick={(e) => {
-                      e.stopPropagation(); // Esto es para evitar que propague el click
-                      handleCancelarClick(reserva);
-                    }}
-                  >
-                    Cancelar reserva
-                  </Button>
-                </div>
-              </div>
-            </Card.ImgOverlay>
-          </div>
-        </Card>
+              </Card>
             );
           })
         ) : (

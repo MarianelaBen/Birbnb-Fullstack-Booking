@@ -7,41 +7,49 @@ import Dropdown from "react-bootstrap/Dropdown";
 import { Autenticacion } from "../../features/autenticacion/Autenticacion";
 import { useAuth } from '../../context/AuthContext';
 
-function Header({ onSearch }) {
+function Header({ onSearch, filters }) {
   const { isAuthenticated, signOut } = useAuth();
   const [showAutenticacion, setShowAutenticacion] = useState(false);
   const navigate = useNavigate();
 
   const handleAuthClick = () => setShowAutenticacion(true);
   const handleCloseAutenticacion = () => setShowAutenticacion(false);
-  const handleMisReservas = () => navigate("/misReservas");
+  const handleMisReservas = () => navigate("/mis-reservas");
 
-return (
+  const handleClickLogo = () => navigate("/")
+
+  return (
     <>
       <header className="header">
         <div className="header-section left">
-          <img src={logo} alt="Birbnb logo" width={120} height={110} />
+          <img src={logo}
+            alt="Birbnb logo"
+            width={120}
+            height={110}
+            onClick={handleClickLogo}
+            style={{ cursor: 'pointer' }}
+          />
         </div>
-        <Navbar onSearch={onSearch} />
+        {filters && <Navbar onSearch={onSearch} />}
         <div className="header-section right">
           <Dropdown>
             <Dropdown.Toggle variant="success" id="dropdown-basic">
               ☰
             </Dropdown.Toggle>
             <Dropdown.Menu>
-              { !isAuthenticated
+              {!isAuthenticated
                 ? <Dropdown.Item onClick={handleAuthClick}>
-                    Iniciar sesión o registrarse
-                  </Dropdown.Item>
+                  Iniciar sesión o registrarse
+                </Dropdown.Item>
                 : <>
-                    <Dropdown.Item onClick={handleMisReservas}>
-                      Mis reservas
-                    </Dropdown.Item>
-                    <Dropdown.Divider />
-                    <Dropdown.Item onClick={signOut}>
-                      Cerrar sesión
-                    </Dropdown.Item>
-                  </> }
+                  <Dropdown.Item onClick={handleMisReservas}>
+                    Mis reservas
+                  </Dropdown.Item>
+                  <Dropdown.Divider />
+                  <Dropdown.Item onClick={signOut}>
+                    Cerrar sesión
+                  </Dropdown.Item>
+                </>}
             </Dropdown.Menu>
           </Dropdown>
         </div>

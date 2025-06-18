@@ -13,21 +13,25 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Layout></Layout>}>
+        <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
 
           <Route
             path="/alojamiento/:title"
             element={<AlojamientoDetailPage />}
           />
-          <Route path="*" element={<Navigate to={"/"} />} />
-          <Route path="/reserva" element={<FormularioReserva />} />
-          <Route path="misReservas" element={<ReservasUsuario/>}/>
-                  <Route 
-          path="/reserva/:id" 
-          element={<CheckoutPage/>} 
-        />
         </Route>
+        <Route path="/reserva" element={<Layout filters={false} />}>
+          <Route path="" element={<FormularioReserva />} />
+          <Route
+            path=":id"
+            element={<CheckoutPage />}
+          />
+        </Route>
+        <Route path="/mis-reservas" element={<Layout filters={false} />}>
+          <Route path="" element={<ReservasUsuario />} />
+        </Route>
+        <Route path="*" element={<Navigate to={"/"} />} />
       </Routes>
     </BrowserRouter>
   );

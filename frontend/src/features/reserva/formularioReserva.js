@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./formularioReserva.css";
-import Header from "../../components/header/HeaderAlt";
+import Header from "../../components/header/Header";
 
 function FormularioReserva({ onSubmit }) {
   //useState agrega estado  a un componente
@@ -26,7 +26,6 @@ function FormularioReserva({ onSubmit }) {
 
   return (
     <>
-    <Header/>
       <div className="formulario-reserva">
         <form onSubmit={handleSubmit}>
           <div className="fila-doble">
