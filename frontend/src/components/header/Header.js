@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import React, { useState } from 'react';
 import Dropdown from "react-bootstrap/Dropdown";
 import { Autenticacion } from "../../features/autenticacion/Autenticacion";
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/Auth';
 
 function Header({ onSearch, filters }) {
   const { isAuthenticated, signOut } = useAuth();

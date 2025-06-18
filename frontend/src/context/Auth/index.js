@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
+import { registerUser } from './api/register';
 
 // 1. Creamos el contexto
 const AuthContext = createContext();
@@ -8,16 +9,24 @@ export function AuthProvider({ children }) {
   // user = null | { nombre, email, tipo }
   const [user, setUser] = useState(null);
 
-  // Función de login "mock"
-  const signIn = ({ email, password }) => {
-    // Aquí podrías validar contra un arreglo de usuarios hardcodeados,
-    // o simplemente aceptar cualquier credencial:
-    const mockUser = {
-      nombre: 'Usuario de Prueba',
-      email,
-      tipo: 'INVITADO'
-    };
-    setUser(mockUser);
+  //sign in es registro de usuario
+  const signUp = ({
+    name,
+    email,
+    password,
+    confirmPassword,
+    isAnfitrion
+  }) => {
+    registerUser({
+      email, contrasena: password, confirmarContrasena: confirmPassword, nombre: name, tipo: isAnfitrion ? "ANFITRION" : "HUESPED"
+    }).then(res => {
+      console.log(res)
+      debugger
+    }).catch((err) => {
+      console.error(err)
+      debugger
+    })
+
   };
 
   // Función de logout
@@ -25,11 +34,16 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const login = (params) => {
+    console.log(params);
+  };
+
   return (
     <AuthContext.Provider value={{
+      signUp,
+      login,
       user,
       isAuthenticated: !!user,
-      signIn,
       signOut
     }}>
       {children}

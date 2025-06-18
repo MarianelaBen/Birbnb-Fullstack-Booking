@@ -24,6 +24,8 @@ import { UsuarioService } from "./src/services/UsuarioService.js";
 const app = express()
 const port = Number.isNaN(Number(process.env.PORT)) ? 3000 : process.env.PORT
 
+console.log("PORT: ", port)
+
 await MongoDBClient.connect()
 
 const server = new Server(app, port);

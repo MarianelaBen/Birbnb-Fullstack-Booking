@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Modal, Button, Card, Form, OverlayTrigger, Tooltip } from 'react-bootstrap';
 import './Autenticacion.css';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/Auth';
+import { LoginForm } from './LoginForm';
+import { RegisterForm } from './RegisterForm';
 
 export function Autenticacion({ show, onHide }) {
-  const auth = useAuth();
-  console.log('🔍 auth.signIn:', auth.signIn, '– type:', typeof auth.signIn);
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
     email: '',
@@ -66,7 +66,8 @@ export function Autenticacion({ show, onHide }) {
         </Modal.Title>
       </Modal.Header>
       <Modal.Body className="auth-modal-body">
-        <Form onSubmit={handleSubmit}>
+        {isLogin ? <LoginForm /> : <RegisterForm />}
+        {/* <Form onSubmit={handleSubmit}>
           {!isLogin && (
             <Form.Group className="mb-3" controlId="name">
               <Form.Label>Nombre</Form.Label>
@@ -155,7 +156,7 @@ export function Autenticacion({ show, onHide }) {
           <Button variant="primary" type="submit" className="w-100 auth-submit-btn">
             {isLogin ? 'Iniciar sesión' : 'Registrarse'}
           </Button>
-        </Form>
+        </Form> */}
 
         <div className="auth-switch-container">
           {isLogin ? (
