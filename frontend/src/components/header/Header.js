@@ -8,7 +8,7 @@ import { Autenticacion } from "../../features/autenticacion/Autenticacion";
 import { useAuth } from '../../context/Auth';
 
 function Header({ onSearch, filters }) {
-  const { isAuthenticated, signOut } = useAuth();
+  const { isAuthenticated, signOut, user } = useAuth();
   const [showAutenticacion, setShowAutenticacion] = useState(false);
   const navigate = useNavigate();
 
@@ -42,10 +42,13 @@ function Header({ onSearch, filters }) {
                   Iniciar sesión o registrarse
                 </Dropdown.Item>
                 : <>
+                  <div style={{ padding: "0 16px", fontWeight: 600 }}>
+                    {user.nombre}
+                  </div>
+                  <Dropdown.Divider />
                   <Dropdown.Item onClick={handleMisReservas}>
                     Mis reservas
                   </Dropdown.Item>
-                  <Dropdown.Divider />
                   <Dropdown.Item onClick={signOut}>
                     Cerrar sesión
                   </Dropdown.Item>
