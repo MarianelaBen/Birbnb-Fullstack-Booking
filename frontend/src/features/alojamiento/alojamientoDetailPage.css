@@ -2,3 +2,9 @@
     display: flex;
     
 }
+
+@media (max-width:600px) {
+    .detail-aloj{
+        margin: 10px;
+    }
+}

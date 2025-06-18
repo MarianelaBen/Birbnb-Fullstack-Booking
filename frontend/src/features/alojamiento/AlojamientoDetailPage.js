@@ -23,8 +23,8 @@ export function AlojamientoDetailPage() {
 
   return (
     <>
-      <Container className=".container-sm">
-        <h3 className="mt-4">{alojamiento.title}</h3>
+      <Container className=".container-sm detail-aloj">
+        <h3 className="mt-4">{alojamiento?.data?.nombre ?? "– sin nombre –"}</h3>
 
         {alojamiento.loading && <AlojamientoSkeleton />}
         {alojamiento.data != null

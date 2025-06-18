@@ -149,13 +149,13 @@ export default function CheckoutPage() {
             <Card className="checkout-summary-card shadow-sm">
               <Card.Img
                 variant="top"
-                src={alojamiento.image}
-                alt={alojamiento.title}
+                src={alojamiento?.data?.fotos[0]?.path?? "– sin foto –"}
+                alt={alojamiento?.data?.fotos[0]?.description?? "– sin nombre –"}
                 className="summary-image"
               />
               <Card.Body>
                 <Card.Title className="mb-1 summary-title">
-                  {alojamiento.title}
+                  {alojamiento?.data?.nombre?? "– sin nombre –"}
                 </Card.Title>
 
                 <hr />
