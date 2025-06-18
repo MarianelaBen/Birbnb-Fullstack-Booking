@@ -9,7 +9,7 @@ export function useAlojamiento() {
 
 
     useEffect(() => {
-        setState({ loading: false, error: false, data: undefined })
+        setState({ loading: true, error: false, data: undefined })
         getAlojamientoById(id).then(res => {
             if (res.status === 200) {
                 setState({ loading: false, error: false, data: res.data })

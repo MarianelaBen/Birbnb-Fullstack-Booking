@@ -3,11 +3,13 @@ import { useParams } from "react-router-dom";
 import "./alojamientoDetailPage.css";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
+import { Sk } from "react-bootstrap"
 
 
 import { Gallery } from "../../components/alojamientos/Gallery";
 import { Sidebar } from "../../components/sidebar/Sidebar";
 import { useAlojamiento } from "./hooks/useAlojamiento";
+import { AlojamientoSkeleton } from "./Skeleton";
 
 
 export function AlojamientoDetailPage() {
@@ -18,16 +20,19 @@ export function AlojamientoDetailPage() {
 
   const alojamiento = useAlojamiento()
 
-  if (!alojamiento) return <div>Alojamiento no encontrado</div>;
 
   return (
     <>
       <Container className=".container-sm">
         <h3 className="mt-4">{alojamiento.title}</h3>
-        {alojamiento.data != null && <Row className="content-row">
-          <Gallery alojamiento={alojamiento.data} />
-          <Sidebar alojamiento={alojamiento.data} />
-        </Row>}
+
+        {alojamiento.loading && <AlojamientoSkeleton />}
+        {alojamiento.data != null
+          ? <Row className="content-row">
+            <Gallery alojamiento={alojamiento.data} />
+            <Sidebar alojamiento={alojamiento.data} />
+          </Row>
+          : <div>Alojamiento no encontrado</div>}
       </Container>
 
 

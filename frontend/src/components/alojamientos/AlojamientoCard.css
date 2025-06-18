@@ -1,10 +1,10 @@
 :root {
-    --sombra: 0 1px 2px #0080001a;
-    --celestito: #00BBF9;
-    --cremita: #eef5f7;
-    --rosita: #EE4266;
-    --azulito: #1B4079;
-    --grisesito: #3C3C3C;
+  --sombra: 0 1px 2px #0080001a;
+  --celestito: #00BBF9;
+  --cremita: #eef5f7;
+  --rosita: #EE4266;
+  --azulito: #1B4079;
+  --grisesito: #3C3C3C;
 }
 
 .card {
@@ -15,23 +15,23 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   padding: 6px;
   margin: 8px;
-transition: 1s
+  transition: 1s
 }
 
 
-.link-card{
-    text-decoration: none;
-      transition: 1s;
+.link-card {
+  text-decoration: none;
+  transition: 1s;
 }
 
-.card:hover{
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-  transform: translateY(-4px);  
+.card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
 }
 
 
 .card-image {
-  width: 200px;
+  /* width: 200px; */
   height: 200px;
   border-radius: 0.5rem;
   object-fit: cover;
@@ -51,9 +51,9 @@ transition: 1s
 .card-footer {
   display: flex;
   flex-direction: column;
-  align-items:start;
+  align-items: start;
   justify-content: space-between;
-    background-color: white;
+  background-color: white;
 }
 
 .card-price {
@@ -61,4 +61,3 @@ transition: 1s
   font-weight: 600;
   color: var(--grisesito);
 }
-
