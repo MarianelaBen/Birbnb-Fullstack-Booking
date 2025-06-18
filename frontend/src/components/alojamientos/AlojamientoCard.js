@@ -1,6 +1,12 @@
 import "./AlojamientoCard.css";
 import { Link } from "react-router-dom";
 
+const moneda = {
+  DOLAR_USA: "USD",
+  PESO_ARG: "ARS",
+  REALES: "RR"
+}
+
 export default function AlojamientoCard({ aAlojamiento }) {
   return (
     <>
@@ -15,7 +21,7 @@ export default function AlojamientoCard({ aAlojamiento }) {
           <div className="card-footer">
             <h5 className="card-title">{aAlojamiento.nombre}</h5>
 
-            <span className="card-price">{aAlojamiento.precioPorNoche}</span>
+            <span className="card-price"><strong>{moneda[aAlojamiento.moneda]} {aAlojamiento.precioPorNoche}</strong> por noche</span>
           </div>
         </div>
       </Link>

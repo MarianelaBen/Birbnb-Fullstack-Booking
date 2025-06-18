@@ -85,7 +85,8 @@ export class AlojamientoService {
       caracteristicas: alojamiento.caracteristicas,
       direccion: alojamiento.direccion,
       fotos: alojamiento.fotos,
-      id: alojamiento._id
+      id: alojamiento._id,
+      moneda: alojamiento.moneda
     };
   }
 
