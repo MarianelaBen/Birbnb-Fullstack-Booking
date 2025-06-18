@@ -21,6 +21,7 @@ export async function getAlojamientosPaginated(filters, { signal }) {
     });
 
     return axios.get("http://localhost:8080/alojamientos", {
-        params
-    }, { signal })
+        params,
+        signal
+    })
 }
