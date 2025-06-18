@@ -12,17 +12,21 @@ export class UsuarioController {
     }
 
     async createUser(req, res) {
-        const { nombre, email, tipo, contrasena } = req.body
-        const { user, jwt } = await this.usuarioService.create({ nombre, email, contrasena, tipo })
+        const { nombre, email, tipo, contrasena, confirmarContrasena } = req.body
+        if (contrasena !== confirmarContrasena) {
+            res.status(400).send({ res: 'err', msg: "contraseñas diferentes" })
+        } else {
+            const { user, jwt } = await this.usuarioService.create({ nombre, email, contrasena, tipo })
 
-        res.cookie('com.birbnb.auth', jwt, {
-            httpOnly: false,
-            secure: false,
-            sameSite: 'strict',
-            maxAge: 24 * 60 * 60 * 1000 * 15
-        });
+            res.cookie('com.birbnb.auth', jwt, {
+                httpOnly: false,
+                secure: false,
+                sameSite: 'strict',
+                maxAge: 24 * 60 * 60 * 1000 * 15
+            });
 
-        res.send(user)
+            res.send(user)
+        }
     }
 
     async login(req, res) {
