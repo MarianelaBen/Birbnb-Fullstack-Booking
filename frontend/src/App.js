@@ -7,7 +7,7 @@ import { Layout } from "./features/layout/Layout";
 //import { LoginPage } from "./features/Login";
 import FormularioReserva from "./features/reserva/formularioReserva";
 import { ReservasUsuario } from "./features/reserva/ReservasUsuario";
-import CheckoutPage from './features/checkout/CheckoutPage';
+import CheckoutPage from "./features/checkout/CheckoutPage";
 
 function App() {
   return (
@@ -15,18 +15,13 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
-
-          <Route
-            path="/alojamiento/:id"
-            element={<AlojamientoDetailPage />}
-          />
         </Route>
         <Route path="/reserva" element={<Layout filters={false} />}>
           <Route path="" element={<FormularioReserva />} />
-          <Route
-            path=":id"
-            element={<CheckoutPage />}
-          />
+          <Route path=":id" element={<CheckoutPage />} />
+        </Route>
+        <Route path="/alojamiento" element={<Layout filters={false} />}>
+          <Route path=":id" element={<AlojamientoDetailPage />} />
         </Route>
         <Route path="/mis-reservas" element={<Layout filters={false} />}>
           <Route path="" element={<ReservasUsuario />} />

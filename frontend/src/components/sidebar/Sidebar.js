@@ -25,16 +25,15 @@ export function Sidebar({ alojamiento }) {
       setErrorMessage("Completar fechas de llegada y salida para continuar.");
       setShowError(true);
       setTimeout(() => {
-
         setShowError(false);
 
         setTimeout(() => {
           setErrorMessage("");
         }, 300);
       }, 3000);
+
       return;
     }
-
 
     setErrorMessage("");
 
@@ -51,9 +50,7 @@ export function Sidebar({ alojamiento }) {
           {/* Precio y huéspedes */}
           <div className="price-box mb-4">
             <div className="price">
-              <span className="amount">
-                {alojamiento.precioPorNoche}
-              </span>
+              <span className="amount">{alojamiento.precioPorNoche}</span>
               <span className="currency">{moneda[alojamiento.moneda]}</span>
               <small className="per-night">/noche</small>
             </div>
@@ -95,18 +92,20 @@ export function Sidebar({ alojamiento }) {
             <button
               className="botonDeReservar"
               onClick={handleReserve}
-            //disabled={!startDate || !endDate}
+              //disabled={!startDate || !endDate}
             >
               Reservar ahora
             </button>
-
-            { }
+            {}
             {(errorMessage || showError) && (
-              <div className={`error-message ${showError ? 'error-message-show' : 'error-message-hide'}`}>
+              <div
+                className={`error-message ${
+                  showError ? "error-message-show" : "error-message-hide"
+                }`}
+              >
                 {errorMessage}
               </div>
             )}
-
             <Amenities alojamiento={alojamiento} />
             <Host alojamiento={alojamiento} />
           </div>
