@@ -17,11 +17,31 @@ export function Sidebar() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [huespedes, setHuespedes] = useState(1);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [showError, setShowError] = useState(false);
 
   if (!alojamiento) return <div>Alojamiento no encontrado</div>;
 
   const handleReserve = () => {
-    // Navegar pasando fechas y huéspedes como query params
+    //Validar campos
+    if (!startDate || !endDate) {
+      setErrorMessage("Completar fechas de llegada y salida para continuar.");
+      setShowError(true);
+      setTimeout(() => {
+
+        setShowError(false);
+
+        setTimeout(() => {
+          setErrorMessage("");
+        }, 300);
+      }, 3000);
+      return;
+    }
+
+
+    setErrorMessage("");
+
+    // Navegar pasando fechas y huespedes como query params
     navigate(
       `/reserva/${alojamiento.id}?start=${startDate}&end=${endDate}&guests=${huespedes}`
     );
@@ -78,10 +98,18 @@ export function Sidebar() {
             <button
               className="botonDeReservar"
               onClick={handleReserve}
-              disabled={!startDate || !endDate}
+            //disabled={!startDate || !endDate}
             >
               Reservar ahora
             </button>
+
+            { }
+            {(errorMessage || showError) && (
+              <div className={`error-message ${showError ? 'error-message-show' : 'error-message-hide'}`}>
+                {errorMessage}
+              </div>
+            )}
+
             <Amenities alojamiento={alojamiento} />
             <Host alojamiento={alojamiento} />
           </div>

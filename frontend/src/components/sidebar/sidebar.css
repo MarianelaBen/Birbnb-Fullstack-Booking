@@ -1,10 +1,10 @@
 :root {
-    --sombra: 0 1px 2px #0080001a;
-    --celestito: #00BBF9;
-    --cremita: #eef5f7;
-    --rosita: #EE4266;
-    --azulito: #1B4079;
-    --grisesito: #3C3C3C;
+  --sombra: 0 1px 2px #0080001a;
+  --celestito: #00BBF9;
+  --cremita: #eef5f7;
+  --rosita: #EE4266;
+  --azulito: #1B4079;
+  --grisesito: #3C3C3C;
 }
 
 .sidebar-col {
@@ -12,6 +12,7 @@
 
   justify-content: center;
 }
+
 .sidebar {
   background-color: #ffffff;
   border-radius: 16px;
@@ -31,27 +32,33 @@
   flex-direction: column;
   gap: 16px;
 }
+
 .price {
   display: flex;
   align-items: baseline;
   gap: 8px;
 }
+
 .amount {
   font-size: 32px;
   font-weight: 700;
 }
+
 .currency {
   font-size: 18px;
   color: #666;
 }
+
 .per-night {
   font-size: 14px;
   color: #999;
 }
+
 .huespedes-group .form-label,
 .huespedes-group .form-control {
   font-size: 14px;
 }
+
 .reserve-btn {
   width: 100%;
   border-radius: 8px;
@@ -64,10 +71,12 @@
   align-items: center;
   gap: 8px;
 }
+
 .stars {
   color: #ffc107;
   font-size: 18px;
 }
+
 .reviews {
   font-size: 14px;
   color: #666;
@@ -78,12 +87,14 @@
   font-size: 18px;
   font-weight: 600;
 }
+
 .amenities-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 30px;
 }
+
 .amenity-item {
   background-color: #f2f2f2;
   padding: 10px 12px;
@@ -98,6 +109,7 @@
   align-items: center;
   gap: 16px;
 }
+
 .host-avatar {
   width: 56px;
   height: 56px;
@@ -105,29 +117,56 @@
   object-fit: cover;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
+
 .host-details .host-name {
   font-size: 16px;
   font-weight: 600;
 }
+
 .host-details .host-since {
   font-size: 14px;
   color: #999;
 }
 
 .botonDeReservar {
-	color: var(--cremita);
-	background-color: var(--rosita);
-	font-weight: 500;
-	height: 40px;
-	font-size: 20px;
-    border-radius: 999px;
-	width: 100%;
-    cursor: pointer;
-    transition: 1s;
-    border: none;
+  color: var(--cremita);
+  background-color: var(--rosita);
+  font-weight: 500;
+  height: 40px;
+  font-size: 20px;
+  border-radius: 999px;
+  width: 100%;
+  cursor: pointer;
+  transition: 1s;
+  border: none;
 }
 
-.botonDeReservar:hover{
-    background-color: #d12449;
-    transition: 1s;
+.botonDeReservar:hover {
+  background-color: #d12449;
+  transition: 1s;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 14px;
+  margin-top: 10px;
+  padding: 8px;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  transition: all 0.3s ease-in-out;
+
+  /* Estado inicial (entrada) */
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.error-message-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.error-message-hide {
+  opacity: 0;
+  transform: translateY(-10px);
 }
