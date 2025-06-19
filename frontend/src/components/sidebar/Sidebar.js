@@ -10,7 +10,6 @@ import { moneda } from "../alojamientos/AlojamientoCard";
 export function Sidebar({ alojamiento }) {
   const navigate = useNavigate();
   const { title } = useParams();
-
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [huespedes, setHuespedes] = useState(1);
@@ -19,15 +18,37 @@ export function Sidebar({ alojamiento }) {
 
   if (!alojamiento) return <div>Alojamiento no encontrado</div>;
 
+  // Obtengo fecha actual
+  const getTodayDate = () => {
+    const today = new Date();
+    return today.toISOString().split('T')[0];
+  };
+
+  const handleStartDateChange = (e) => {
+    const selectedStartDate = e.target.value;
+    setStartDate(selectedStartDate);
+    
+    // Si la fecha de salida es anterior a la nueva fecha de llegada, resetearla
+    if (endDate && endDate <= selectedStartDate) {
+      setEndDate("");
+    }
+  };
+
+  const handleEndDateChange = (e) => {
+    setEndDate(e.target.value);
+  };
+
   const handleReserve = () => {
-    //Validar campos
+    
+    setErrorMessage("");
+    setShowError(false);
+
+    // Validar que ambas fechas estén seleccionadas
     if (!startDate || !endDate) {
       setErrorMessage("Completar fechas de llegada y salida para continuar.");
       setShowError(true);
       setTimeout(() => {
-
         setShowError(false);
-
         setTimeout(() => {
           setErrorMessage("");
         }, 300);
@@ -35,17 +56,42 @@ export function Sidebar({ alojamiento }) {
       return;
     }
 
+    // Validar que la fecha de llegada no sea anterior a hoy
+    const today = getTodayDate();
+    if (startDate < today) {
+      setErrorMessage("La fecha de llegada no puede ser anterior a hoy.");
+      setShowError(true);
+      setTimeout(() => {
+        setShowError(false);
+        setTimeout(() => {
+          setErrorMessage("");
+        }, 300);
+      }, 3000);
+      return;
+    }
 
+    // Validar que la fecha de salida sea posterior a la fecha de llegada
+    if (endDate <= startDate) {
+      setErrorMessage("La fecha de salida debe ser posterior a la fecha de llegada.");
+      setShowError(true);
+      setTimeout(() => {
+        setShowError(false);
+        setTimeout(() => {
+          setErrorMessage("");
+        }, 300);
+      }, 3000);
+      return;
+    }
+
+    // Si todas las validaciones pasan, navegar a la reserva
     setErrorMessage("");
-
-    // Navegar pasando fechas y huespedes como query params
     navigate(
       `/reserva/${alojamiento.id}?start=${startDate}&end=${endDate}&guests=${huespedes}`
     );
   };
+
   return (
     <>
-      {" "}
       <Col md={4} className="sidebar-col">
         <div className="sidebar">
           {/* Precio y huéspedes */}
@@ -58,25 +104,29 @@ export function Sidebar({ alojamiento }) {
               <small className="per-night">/noche</small>
             </div>
           </div>
+          
           <div>
-            {" "}
             {/* Fechas de reserva */}
             <Form.Group controlId="fechaStart" className="mb-3">
               <Form.Label>Fecha de llegada</Form.Label>
               <Form.Control
                 type="date"
                 value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
+                min={getTodayDate()} // No puede ser anterior a hoy
+                onChange={handleStartDateChange}
               />
             </Form.Group>
+            
             <Form.Group controlId="fechaEnd" className="mb-3">
               <Form.Label>Fecha de salida</Form.Label>
               <Form.Control
                 type="date"
                 value={endDate}
-                onChange={(e) => setEndDate(e.target.value)}
+                min={startDate || getTodayDate()} // No puede ser anterior a la fecha de llegada (o hoy si no hay fecha de llegada)
+                onChange={handleEndDateChange}
               />
             </Form.Group>
+            
             {/* Cantidad de huéspedes */}
             <Form.Group controlId="huespedesSelect" className="mb-3">
               <Form.Label>Huéspedes</Form.Label>
@@ -92,21 +142,21 @@ export function Sidebar({ alojamiento }) {
                 ))}
               </Form.Control>
             </Form.Group>
+            
             <button
               className="botonDeReservar"
               onClick={handleReserve}
-            //disabled={!startDate || !endDate}
             >
               Reservar ahora
             </button>
-
-            { }
+            
+            {/* Mensaje de error */}
             {(errorMessage || showError) && (
-              <div className={`error-message ${showError ? 'error-message-show' : 'error-message-hide'}`}>
+              <div className={`error-message ${showError ? 'error-message-show' : ''}`}>
                 {errorMessage}
               </div>
             )}
-
+            
             <Amenities alojamiento={alojamiento} />
             <Host alojamiento={alojamiento} />
           </div>
