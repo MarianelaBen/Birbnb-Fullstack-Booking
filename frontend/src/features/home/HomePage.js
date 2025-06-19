@@ -6,6 +6,7 @@ import { getAlojamientosPaginated } from "./api/getAlojamientosPaginated";
 import { useAlojamientos, useAlojamientosFilters } from "../../context/Alojamientos";
 import { MenuAccesible } from "../../components/MenuAccesible";
 import { Pager } from "../../components/Pager";
+import { SkeletonAlojamientos } from "./Skeleton";
 
 export function HomePage() {
   const [params, setParams] = useSearchParams()
@@ -76,18 +77,16 @@ export function HomePage() {
         },
       ]} />
       <main className="alojamientos-container" id="alojamientos">
-
         {alojamientosByPage == null
-          ? null
+          ? <SkeletonAlojamientos />
           : alojamientosByPage.loading === true
-            ? "cargando" :
+            ? <SkeletonAlojamientos /> :
             alojamientosByPage.data.length === 0 ? (
               <p>No se encontraron alojamientos con esos filtros.</p>
             ) : (
               <Carousel alojamientos={alojamientosByPage.data} />
             )
         }
-
       </main>
       <Pager />
     </div>
