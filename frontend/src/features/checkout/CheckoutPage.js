@@ -17,6 +17,7 @@ import { useAlojamientos } from '../../context/Alojamientos';
 import { useAlojamiento } from '../alojamiento/hooks/useAlojamiento';
 import { moneda } from '../../components/alojamientos/AlojamientoCard';
 import { useAuth } from '../../context/Auth';
+import { useToast } from '../../context/Toast';
 
 export default function CheckoutPage() {
   const { id } = useParams();
@@ -31,8 +32,13 @@ export default function CheckoutPage() {
   const startStr = searchParams.get("start");
   const endStr = searchParams.get("end");
   const guests = searchParams.get("guests");
-  const { isLoggedIn } = useAuth();
+  const { isAuthenticated } = useAuth();
 
+  function handleCloseAutenticacion() {
+    setShowAuth(false)
+  }
+
+  const addToast = useToast()
 
   useEffect(() => {
     // redirige si no hay alojamiento o faltan datos clave
@@ -57,14 +63,23 @@ export default function CheckoutPage() {
 
 
   const handleContinue = () => {
-  if (!isLoggedIn) {
-    setShowAuth(true);
-  } else {
+    if (!isAuthenticated) {
+      setShowAuth(true);
+    } else {
 
-    console.log('Reservando:', alojamiento.id, selectedPayment, startStr, endStr, guests);
+      addToast({
+        title: "Reserva exitosa",
+        content: "Se ha procesado el pago exitosamente!",
+        type: "success",
+        durationMs: 5000
+      })
+      setTimeout(() => {
+        navigate('/mis-reservas', { replace: true });
+      }, 5000)
+      // console.log('Reservando:', alojamiento.id, selectedPayment, startStr, endStr, guests);
 
-  }
-};
+    }
+  };
   return (
     <>
       <Container className="checkout-container">
@@ -129,7 +144,7 @@ export default function CheckoutPage() {
 
             {/* Continuar */}
             <section>
-              {!isLoggedIn && (
+              {!isAuthenticated && (
                 <p className="text-center text-muted mb-3">
                   Iniciá sesión o registrate para reservar
                 </p>
@@ -149,13 +164,13 @@ export default function CheckoutPage() {
             <Card className="checkout-summary-card shadow-sm">
               <Card.Img
                 variant="top"
-                src={alojamiento?.data?.fotos[0]?.path?? "– sin foto –"}
-                alt={alojamiento?.data?.fotos[0]?.description?? "– sin nombre –"}
+                src={alojamiento?.data?.fotos[0]?.path ?? "– sin foto –"}
+                alt={alojamiento?.data?.fotos[0]?.description ?? "– sin nombre –"}
                 className="summary-image"
               />
               <Card.Body>
                 <Card.Title className="mb-1 summary-title">
-                  {alojamiento?.data?.nombre?? "– sin nombre –"}
+                  {alojamiento?.data?.nombre ?? "– sin nombre –"}
                 </Card.Title>
 
                 <hr />
@@ -166,16 +181,16 @@ export default function CheckoutPage() {
                   <span>${precioTotal.toFixed(2)} {_moneda}</span>
                 </div>
                 <hr />
-                            {/* Fechas y huéspedes seleccionados */}
-            <section className="mb-4">
-              <h5>Detalles de la estadía</h5>
-              <ul className='li-detalles'>
-                <li><strong>Desde:</strong> {startStr}</li>
-                <li><strong>Hasta:</strong> {endStr}</li>
-                <li><strong>Huéspedes:</strong> {guests}</li>
-              </ul>
+                {/* Fechas y huéspedes seleccionados */}
+                <section className="mb-4">
+                  <h5>Detalles de la estadía</h5>
+                  <ul className='li-detalles'>
+                    <li><strong>Desde:</strong> {startStr}</li>
+                    <li><strong>Hasta:</strong> {endStr}</li>
+                    <li><strong>Huéspedes:</strong> {guests}</li>
+                  </ul>
 
-            </section>
+                </section>
 
               </Card.Body>
             </Card>
@@ -189,7 +204,10 @@ export default function CheckoutPage() {
           <Modal.Title>Iniciá sesión para reservar</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <Autenticacion />
+          <Autenticacion
+            show={showAuth}
+            onHide={handleCloseAutenticacion}
+          />
         </Modal.Body>
       </Modal>
     </>
