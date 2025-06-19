@@ -8,7 +8,6 @@ function Footer(){
                     <p>Contactanos:</p>
                     <p>info@birbnb.com</p>
                 </div>
-                    <p>© 2025 Birbnb, Inc</p>
             </div>
 
             <div className='footer-section center'>
@@ -42,10 +41,16 @@ function Footer(){
                 </div>
             </div>
 
-            <ul className='footer-section right'>
-            <li><p>Español (AR)</p></li>
-            <li><p>$ USD</p></li>
-            </ul>
+            <div className='footer-section right'>
+                <div className='language-currency'>
+                    <span>Español (AR)</span>
+                    <span>$ USD</span>
+                </div>
+            </div>
+
+            <div className='footer-copy'>
+                <p>© 2025 Birbnb, Inc</p>
+            </div>
         </footer>
     )
 }
