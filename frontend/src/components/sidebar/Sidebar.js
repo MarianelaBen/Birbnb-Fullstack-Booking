@@ -133,10 +133,10 @@ export function Sidebar({ alojamiento }) {
               <Form.Label>Huéspedes</Form.Label>
               <Form.Control
                 as="select"
-                value={huespedes}
+    
                 onChange={(e) => setHuespedes(+e.target.value)}
               >
-                {[...Array(alojamiento.capacidad).keys()].map((n) => (
+                {[...Array(alojamiento.cantHuespedesMax).keys()].map((n) => (
                   <option key={n + 1} value={n + 1}>
                     {n + 1}
                   </option>
