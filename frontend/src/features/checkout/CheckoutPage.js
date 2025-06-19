@@ -16,6 +16,7 @@ import { Autenticacion } from '../autenticacion/Autenticacion';
 import { useAlojamientos } from '../../context/Alojamientos';
 import { useAlojamiento } from '../alojamiento/hooks/useAlojamiento';
 import { moneda } from '../../components/alojamientos/AlojamientoCard';
+import { useAuth } from '../../context/Auth';
 
 export default function CheckoutPage() {
   const { id } = useParams();
@@ -30,6 +31,8 @@ export default function CheckoutPage() {
   const startStr = searchParams.get("start");
   const endStr = searchParams.get("end");
   const guests = searchParams.get("guests");
+  const { isLoggedIn } = useAuth();
+
 
   useEffect(() => {
     // redirige si no hay alojamiento o faltan datos clave
@@ -51,14 +54,17 @@ export default function CheckoutPage() {
   const precioTotal = precioPorNoche * noches;
   const _moneda = moneda[(alojamiento.data?.moneda) ?? "DOLAR_USA"]
 
-  // mock auth
-  const isLoggedIn = false; // después reemplazamos con useAuth()
+
 
   const handleContinue = () => {
-    if (!isLoggedIn) setShowAuth(true);
-    else console.log('Reservando:', alojamiento.id, selectedPayment, startStr, endStr, guests);
-  };
+  if (!isLoggedIn) {
+    setShowAuth(true);
+  } else {
 
+    console.log('Reservando:', alojamiento.id, selectedPayment, startStr, endStr, guests);
+
+  }
+};
   return (
     <>
       <Container className="checkout-container">
@@ -67,13 +73,7 @@ export default function CheckoutPage() {
           <Col lg={7}>
             <h4 className="checkout-title">Solicitá una reserva</h4>
 
-            {/* Fechas y huéspedes seleccionados */}
-            <section className="mb-4">
-              <h5>Detalles de la estadía</h5>
-              <p><strong>Desde:</strong> {startStr}</p>
-              <p><strong>Hasta:</strong> {endStr}</p>
-              <p><strong>Huéspedes:</strong> {guests}</p>
-            </section>
+
 
             {/* Pago */}
             <section className="mb-4">
@@ -166,11 +166,17 @@ export default function CheckoutPage() {
                   <span>${precioTotal.toFixed(2)} {_moneda}</span>
                 </div>
                 <hr />
-                <div className="text-end">
-                  <a href="#desglose" className="small">
-                    Desglose del precio
-                  </a>
-                </div>
+                            {/* Fechas y huéspedes seleccionados */}
+            <section className="mb-4">
+              <h5>Detalles de la estadía</h5>
+              <ul className='li-detalles'>
+                <li><strong>Desde:</strong> {startStr}</li>
+                <li><strong>Hasta:</strong> {endStr}</li>
+                <li><strong>Huéspedes:</strong> {guests}</li>
+              </ul>
+
+            </section>
+
               </Card.Body>
             </Card>
           </Col>

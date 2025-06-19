@@ -9,6 +9,10 @@
   font-weight: 500;
 }
 
+.li-detalles{
+  list-style: none;
+}
+
 .payment-card {
   cursor: pointer;
   border: 1px solid #ddd;
