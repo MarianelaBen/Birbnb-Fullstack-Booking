@@ -5,6 +5,7 @@ import { createContext, useContext, useState } from "react";
 
 export const AlojamientosContext = createContext({
     alojamientos: [],
+    totalPages: 1,
     startFetchingAlojamientos: () => { },
     receiveAlojamientos: () => { },
     setAlojamientosError: () => { },
@@ -14,6 +15,7 @@ export const AlojamientosContext = createContext({
 
 export const AlojamientosContextProvider = ({ children }) => {
 
+    const [totalPages, setTotalPages] = useState(1)
     const [state, setState] = useState([])
     const [filters, setFilters] = useState({})
 
@@ -25,7 +27,8 @@ export const AlojamientosContextProvider = ({ children }) => {
         })
     }
 
-    function receiveAlojamientos(data, page) {
+    function receiveAlojamientos(data, page, totalPages = 1) {
+        setTotalPages(totalPages)
         setState((prev) => {
             const newPrev = JSON.parse(JSON.stringify(prev))
             newPrev[page] = { data: data, error: null, loading: false }
@@ -56,6 +59,7 @@ export const AlojamientosContextProvider = ({ children }) => {
         setAlojamientosError,
         getAlojamientoStateByPage,
         resetAlojamientos,
+        totalPages,
         filters, setFilters
     }}>
         {children}
@@ -64,6 +68,11 @@ export const AlojamientosContextProvider = ({ children }) => {
 
 export function useAlojamientos() {
     return useContext(AlojamientosContext)
+}
+
+export function useAlojamientosTotalPages() {
+    const { totalPages } = useContext(AlojamientosContext)
+    return totalPages
 }
 
 /**

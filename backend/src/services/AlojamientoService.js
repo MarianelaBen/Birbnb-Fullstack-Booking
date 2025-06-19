@@ -70,11 +70,12 @@ export class AlojamientoService {
       );
     }
 
+    const total = alojamientos?.length ?? 0;
+    const total_pages = Math.ceil(total / limitNum);
+
     const offset = (pageNum - 1) * limitNum;
     alojamientos = (alojamientos ?? []).slice(offset, offset + limitNum)
 
-    const total = alojamientos?.length ?? 0;
-    const total_pages = Math.ceil(total / limitNum);
 
     return {
       page: pageNum,

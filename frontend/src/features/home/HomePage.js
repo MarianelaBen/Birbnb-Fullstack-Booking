@@ -5,6 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { getAlojamientosPaginated } from "./api/getAlojamientosPaginated";
 import { useAlojamientos, useAlojamientosFilters } from "../../context/Alojamientos";
 import { MenuAccesible } from "../../components/MenuAccesible";
+import { Pager } from "../../components/Pager";
 
 export function HomePage() {
   const [params, setParams] = useSearchParams()
@@ -40,7 +41,7 @@ export function HomePage() {
         page,
         limit
       }, { signal }).then(res => {
-        alojamientosState.receiveAlojamientos(res.data.data ?? [], _page)
+        alojamientosState.receiveAlojamientos(res.data.data ?? [], _page, res.data.total_pages)
       }).catch(() => { })
     }
     return () => {
@@ -88,6 +89,7 @@ export function HomePage() {
         }
 
       </main>
+      <Pager />
     </div>
   );
 }
