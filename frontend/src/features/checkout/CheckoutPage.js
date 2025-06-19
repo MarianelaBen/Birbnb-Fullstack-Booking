@@ -199,17 +199,17 @@ export default function CheckoutPage() {
       </Container>
 
       {/* === MODAL LOGIN === */}
-      <Modal show={showAuth} onHide={() => setShowAuth(false)} centered>
+      {/* <Modal show={showAuth} onHide={() => setShowAuth(false)} centered>
         <Modal.Header closeButton>
           <Modal.Title>Iniciá sesión para reservar</Modal.Title>
         </Modal.Header>
-        <Modal.Body>
-          <Autenticacion
-            show={showAuth}
-            onHide={handleCloseAutenticacion}
-          />
-        </Modal.Body>
-      </Modal>
+        <Modal.Body> */}
+      <Autenticacion
+        show={showAuth}
+        onHide={handleCloseAutenticacion}
+      />
+      {/* </Modal.Body>
+      </Modal> */}
     </>
   );
 }
