@@ -27,7 +27,7 @@ export function Sidebar({ alojamiento }) {
   const handleStartDateChange = (e) => {
     const selectedStartDate = e.target.value;
     setStartDate(selectedStartDate);
-    
+
     // Si la fecha de salida es anterior a la nueva fecha de llegada, resetearla
     if (endDate && endDate <= selectedStartDate) {
       setEndDate("");
@@ -39,7 +39,7 @@ export function Sidebar({ alojamiento }) {
   };
 
   const handleReserve = () => {
-    
+
     setErrorMessage("");
     setShowError(false);
 
@@ -96,7 +96,7 @@ export function Sidebar({ alojamiento }) {
   return (
     <>
       <Col md={4} className="sidebar-col">
-        <div className="sidebar">
+        <div id="alojamiento_form" className="sidebar">
           {/* Precio y huéspedes */}
           <div className="price-box mb-4">
             <div className="price">
@@ -105,7 +105,7 @@ export function Sidebar({ alojamiento }) {
               <small className="per-night">/noche</small>
             </div>
           </div>
-          
+
           <div>
             {/* Fechas de reserva */}
             <Form.Group controlId="fechaStart" className="mb-3">
@@ -117,7 +117,7 @@ export function Sidebar({ alojamiento }) {
                 onChange={handleStartDateChange}
               />
             </Form.Group>
-            
+
             <Form.Group controlId="fechaEnd" className="mb-3">
               <Form.Label>Fecha de salida</Form.Label>
               <Form.Control
@@ -127,13 +127,13 @@ export function Sidebar({ alojamiento }) {
                 onChange={handleEndDateChange}
               />
             </Form.Group>
-            
+
             {/* Cantidad de huéspedes */}
             <Form.Group controlId="huespedesSelect" className="mb-3">
               <Form.Label>Huéspedes</Form.Label>
               <Form.Control
                 as="select"
-    
+
                 onChange={(e) => setHuespedes(+e.target.value)}
               >
                 {[...Array(alojamiento.cantHuespedesMax).keys()].map((n) => (
@@ -143,7 +143,7 @@ export function Sidebar({ alojamiento }) {
                 ))}
               </Form.Control>
             </Form.Group>
-            
+
             <button
               className="botonDeReservar"
               onClick={handleReserve}
@@ -152,14 +152,14 @@ export function Sidebar({ alojamiento }) {
             >
               Reservar ahora
             </button>
-            
+
             {/* Mensaje de error */}
             {(errorMessage || showError) && (
               <div className={`error-message ${showError ? 'error-message-show' : ''}`}>
                 {errorMessage}
               </div>
             )}
-            
+
             <Amenities alojamiento={alojamiento} />
             <Host alojamiento={alojamiento} />
           </div>

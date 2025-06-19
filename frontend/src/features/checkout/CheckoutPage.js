@@ -18,6 +18,7 @@ import { useAlojamiento } from '../alojamiento/hooks/useAlojamiento';
 import { moneda } from '../../components/alojamientos/AlojamientoCard';
 import { useAuth } from '../../context/Auth';
 import { useToast } from '../../context/Toast';
+import { MenuAccesible } from '../../components/MenuAccesible';
 
 export default function CheckoutPage() {
   const { id } = useParams();
@@ -82,6 +83,21 @@ export default function CheckoutPage() {
   };
   return (
     <>
+      <MenuAccesible items={[
+        { label: "ir a sección de pagar", anchor: 'checkout_form' },
+        {
+          label: "Volver al home", onClick: () => {
+            navigate("/")
+          }
+        },
+        {
+          label: "Abrir menu de perfil", onClick: () => {
+            const menu = document.getElementById("dropdown-basic")
+            menu.click()
+            menu.focus()
+          }
+        },
+      ]} />
       <Container className="checkout-container">
         <Row className="gx-5">
           {/* === COLUMNA IZQUIERDA === */}
@@ -93,7 +109,6 @@ export default function CheckoutPage() {
             {/* Pago */}
             <section className="mb-4">
               <h5>Elegí cómo pagar</h5>
-
               <Card
                 className={`payment-card mb-3 ${selectedPayment === 'full' ? 'selected' : ''
                   }`}
@@ -101,12 +116,12 @@ export default function CheckoutPage() {
               >
                 <Card.Body className="d-flex align-items-center">
                   <Form.Check
+                    tabIndex={0}
                     type="radio"
                     id="full"
                     name="payment"
                     className="me-3"
                     checked={selectedPayment === 'full'}
-                    readOnly
                   />
                   <div>
                     <strong>Pagá {precioTotal.toFixed(2)} {_moneda} ahora</strong>
@@ -121,12 +136,12 @@ export default function CheckoutPage() {
               >
                 <Card.Body>
                   <Form.Check
+                    tabIndex={0}
                     type="radio"
                     id="partial"
-                    name="payment"
+                    name="payment_partial"
                     className="me-3"
                     checked={selectedPayment === 'partial'}
-                    readOnly
                   />
                   <div>
                     <strong>Pagá una parte ahora y otra más adelante</strong>

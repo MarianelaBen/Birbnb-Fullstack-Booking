@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import "./alojamientoDetailPage.css";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
@@ -10,6 +10,7 @@ import { Gallery } from "../../components/alojamientos/Gallery";
 import { Sidebar } from "../../components/sidebar/Sidebar";
 import { useAlojamiento } from "./hooks/useAlojamiento";
 import { AlojamientoSkeleton } from "./Skeleton";
+import { MenuAccesible } from "../../components/MenuAccesible";
 
 
 export function AlojamientoDetailPage() {
@@ -18,11 +19,29 @@ export function AlojamientoDetailPage() {
   const [selectedImage, setSelectedImage] = useState("");
   const [huespedes, setHuespedes] = useState(1);
 
+  const navigate = useNavigate()
+
   const alojamiento = useAlojamiento()
 
 
   return (
     <>
+      <MenuAccesible items={[
+        { label: "ir a fotos", anchor: 'alojamiento_fotos' },
+        { label: "ir al formulario", anchor: 'alojamiento_form' },
+        {
+          label: "Volver al inicio", onClick: () => {
+            navigate("/")
+          }
+        },
+        {
+          label: "Abrir menu de perfil", onClick: () => {
+            const menu = document.getElementById("dropdown-basic")
+            menu.click()
+            menu.focus()
+          }
+        }
+      ]} />
       <Container className=".container-sm detail-aloj">
         <h3 className="mt-4">{alojamiento?.data?.nombre ?? "– sin nombre –"}</h3>
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../../context/Auth";
 import { Button, Form, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { Loader } from "../../components/shared/Loader";
+import { clickOnEnterKeyDown } from "../../utils/clickOnEnterKeyDown";
 
 export const RegisterForm = ({ onHide }) => {
 
@@ -97,6 +98,7 @@ export const RegisterForm = ({ onHide }) => {
                 label={<span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
                     Quiero ser anfitrión
                     <OverlayTrigger
+                        trigger={["hover", "click"]}
                         placement="top"
                         delay={{ show: 250, hide: 250 }}
                         overlay={(props) => (
@@ -105,7 +107,7 @@ export const RegisterForm = ({ onHide }) => {
                             </Tooltip>
                         )}
                     >
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "100%", border: "2px solid #555", width: '22px', height: '22px', padding: '2px' }}>
+                        <div tabIndex={0} onKeyDown={clickOnEnterKeyDown} onClick={(e) => e.preventDefault()} style={{ display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "100%", border: "2px solid #555", width: '22px', height: '22px', padding: '2px' }}>
                             <svg xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" version="1.1" width="24" height="24" viewBox="0 0 256 256" xmlSpace="preserve">
                                 <g style={{ stroke: 'none', strokeWidth: 0, strokeDasharray: 'none', strokeLinecap: 'butt', strokeLinejoin: 'miter', strokeMiterlimit: 10, fill: 'none', fillRule: 'nonzero', opacity: 1 }} transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)">
                                     <path d="M 49.083 71.489 l 5.776 -21.96 l 4.186 -15.247 c 3.497 -16.18 -32.704 -2.439 -38.002 1.695 l 0.425 4.853 c 4.824 -3.395 23.091 -7.744 19.449 4.275 l -1.634 6.135 l 0 0 l -8.329 31.071 c -3.497 16.18 32.704 2.439 38.002 -1.695 l -0.425 -4.853 C 63.708 79.159 45.441 83.508 49.083 71.489 z" style={{ stroke: 'none', strokeWidth: 1, strokeDasharray: 'none', strokeLinecap: 'butt', strokeLinejoin: 'miter', strokeMiterlimit: 10, fill: '#555', fillRule: 'nonzero', opacity: 1 }} transform=" matrix(1 0 0 1 0 0) " strokeLinecap="round" />

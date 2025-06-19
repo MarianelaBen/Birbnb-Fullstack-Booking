@@ -4,6 +4,7 @@ import "./HomePage.css"
 import { useSearchParams } from "react-router-dom";
 import { getAlojamientosPaginated } from "./api/getAlojamientosPaginated";
 import { useAlojamientos, useAlojamientosFilters } from "../../context/Alojamientos";
+import { MenuAccesible } from "../../components/MenuAccesible";
 
 export function HomePage() {
   const [params, setParams] = useSearchParams()
@@ -59,12 +60,21 @@ export function HomePage() {
     alojamientosState.resetAlojamientos()
   }, [filters])
 
-  console.log({ alojamientosByPage })
   return (
     <div className="App">
       {/* Usamos Header con logo + navbar */}
-
-      <main className="alojamientos-container">
+      <MenuAccesible items={[
+        { label: "ir a filtros", anchor: 'filtros' },
+        { label: "ir a contenido", anchor: 'alojamientos' },
+        {
+          label: "Abrir menu de perfil", onClick: () => {
+            const menu = document.getElementById("dropdown-basic")
+            menu.click()
+            menu.focus()
+          }
+        },
+      ]} />
+      <main className="alojamientos-container" id="alojamientos">
 
         {alojamientosByPage == null
           ? null

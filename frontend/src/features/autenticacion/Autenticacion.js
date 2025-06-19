@@ -4,6 +4,7 @@ import './Autenticacion.css';
 import { useAuth } from '../../context/Auth';
 import { LoginForm } from './LoginForm';
 import { RegisterForm } from './RegisterForm';
+import { clickOnEnterKeyDown } from '../../utils/clickOnEnterKeyDown';
 
 export function Autenticacion({ show, onHide }) {
   const [isLogin, setIsLogin] = useState(true);
@@ -151,14 +152,14 @@ export function Autenticacion({ show, onHide }) {
           {isLogin ? (
             <p className="auth-switch-text">
               ¿Todavía no tienes cuenta?{' '}
-              <span className="auth-switch-link" onClick={switchToRegister}>
+              <span tabIndex={0} onKeyDown={clickOnEnterKeyDown} className="auth-switch-link" onClick={switchToRegister}>
                 Regístrate
               </span>
             </p>
           ) : (
             <p className="auth-switch-text">
               ¿Ya tienes cuenta?{' '}
-              <span className="auth-switch-link" onClick={switchToLogin}>
+              <span tabIndex={0} onKeyDown={clickOnEnterKeyDown} className="auth-switch-link" onClick={switchToLogin}>
                 Inicia sesión
               </span>
             </p>

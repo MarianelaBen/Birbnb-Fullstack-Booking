@@ -47,16 +47,16 @@ function Navbar({ onSearch }) {
     };
     //para limpiaar los filtros
     const handleClearFilters = () => {
-    setLugar('');
-    setViajeros('');
-    setMin('');
-    setMax('');
-    setCaracteristicas('');
-    setSearchParams({}); 
-  };
+        setLugar('');
+        setViajeros('');
+        setMin('');
+        setMax('');
+        setCaracteristicas('');
+        setSearchParams({});
+    };
 
     return (
-        <nav className="navbar">
+        <nav className="navbar" id='filtros'>
             <ul className='lista-desordenada'>
                 <li className='nav-li'>
                     <p className='nav-seccion'>Lugar</p>
