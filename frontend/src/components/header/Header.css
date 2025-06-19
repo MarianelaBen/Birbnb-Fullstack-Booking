@@ -67,3 +67,12 @@
   .d-mobile  { display: none; }
   .d-desktop { display: block; }
 }
+
+.botonFiltros{
+  background-color: transparent !important;
+  border: none;
+}
+
+.lupaFiltros{
+  color: var(--azulito) !important;
+}

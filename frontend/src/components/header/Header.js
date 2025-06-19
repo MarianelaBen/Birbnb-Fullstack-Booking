@@ -34,6 +34,7 @@ function Header({ onSearch, filters }) {
             style={{ cursor: "pointer" }}
           />
         </div>
+        
         {/* -- Escritorio: muestro Navbar -- */}
         {filters && (
           <div className="header-section center d-desktop">
@@ -45,12 +46,21 @@ function Header({ onSearch, filters }) {
         {filters && (
           <div className="header-section center d-mobile">
             <Button
-              variant="outline-primary"
+              className="botonFiltros"
               onClick={() => setShowFilters(true)}
             >
-              🔍 Filtros
+                <svg className="lupaFiltros"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="#1B4079"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z" />
+                </svg>
             </Button>
-          </div>
+
+            </div>
         )}
         <div className="header-section right">
           <Dropdown>
