@@ -17,6 +17,16 @@
     align-items: center;
 }
 
+.call-to-action-button{
+  background-color: var(--rosita);
+  border: none;
+  transition: 1s;
+}
+
+.call-to-action-button :hover{
+  background-color: #1B4079;
+  transition: 1s;
+}
 
 
 .right{
