@@ -20,7 +20,7 @@ function App() {
           <Route path="" element={<FormularioReserva />} />
           <Route path=":id" element={<CheckoutPage />} />
         </Route>
-        <Route path="/alojamiento" element={<Layout filters={false} />}>
+        <Route path="/alojamientos" element={<Layout filters={false} />}>
           <Route path=":id" element={<AlojamientoDetailPage />} />
         </Route>
         <Route path="/mis-reservas" element={<Layout filters={false} />}>

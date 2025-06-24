@@ -1,8 +1,8 @@
-import './Navbar.css';
+import './Filters.css';
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
-function Navbar({ onSearch }) {
+function Filters({ onSearch }) {
 
     const [searchParams, setSearchParams] = useSearchParams();
     // estado de los inputs
@@ -127,4 +127,4 @@ function Navbar({ onSearch }) {
     );
 }
 
-export default Navbar;
+export default Filters;

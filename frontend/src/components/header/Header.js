@@ -1,6 +1,6 @@
 import "./Header.css";
 import logo from "../../logo.svg";
-import Navbar from "../navbar/Navbar";
+import Filters from "../filters/Filters";
 import { useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import Dropdown from "react-bootstrap/Dropdown";
@@ -35,10 +35,10 @@ function Header({ onSearch, filters }) {
           />
         </div>
 
-        {/* -- Escritorio: muestro Navbar -- */}
+        {/* -- Escritorio: muestro Filters -- */}
         {filters && (
           <div className="header-section center d-desktop">
-            <Navbar onSearch={onSearch} />
+            <Filters onSearch={onSearch} />
           </div>
         )}
 
@@ -93,9 +93,9 @@ function Header({ onSearch, filters }) {
           <Modal.Title>Filtros de búsqueda</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          {/* Reutilizo tu componente Navbar: pasándole onSearch y 
+          {/* Reutilizo tu componente Filters: pasándole onSearch y 
               un callback para cerrar el modal tras buscar */}
-          <Navbar
+          <Filters
             onSearch={(filtroValues) => {
               onSearch && onSearch(filtroValues);
               setShowFilters(false);

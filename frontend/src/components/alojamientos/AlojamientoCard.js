@@ -10,7 +10,7 @@ export const moneda = {
 export default function AlojamientoCard({ aAlojamiento }) {
   return (
     <>
-      <Link className="link-card" to={`/alojamiento/${aAlojamiento.id}`}>
+      <Link className="link-card" to={`/alojamientos/${aAlojamiento.id}`}>
         <div className="card">
           <img
             src={aAlojamiento.fotos?.[0]?.path}
