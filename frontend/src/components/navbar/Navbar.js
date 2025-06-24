@@ -74,6 +74,7 @@ function Navbar({ onSearch }) {
                         type="number"
                         placeholder="¿Cuántos?"
                         value={viajeros}
+                        min={0}
                         onChange={(e) => setViajeros(e.target.value)}
                     />
                 </li>
@@ -83,6 +84,7 @@ function Navbar({ onSearch }) {
                         <input
                             className='nav-input'
                             type="number"
+                            min={0}
                             placeholder="Mín"
                             value={min}
                             onChange={(e) => setMin(e.target.value)}
@@ -91,6 +93,7 @@ function Navbar({ onSearch }) {
                         <input
                             className='nav-input'
                             type="number"
+                            min={0}
                             placeholder="Máx"
                             value={max}
                             onChange={(e) => setMax(e.target.value)}
