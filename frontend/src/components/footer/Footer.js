@@ -4,14 +4,14 @@ function Footer(){
     return(
         <footer className='footer'>
             <div className='footer-section left'>
-                <div className='contacto'>
-                    <p>Contactanos:</p>
-                    <p>info@birbnb.com</p>
+                <div className='contacto' >
+                    <strong>Contactanos</strong>
+                    <span>info@birbnb.com</span>
                 </div>
             </div>
 
             <div className='footer-section center'>
-                <p>Seguinos</p>
+                <strong>Seguinos</strong>
                 <div className='redes'>
         
                 <button className='facebook'>
@@ -42,10 +42,11 @@ function Footer(){
             </div>
 
             <div className='footer-section right'>
-                <div className='language-currency'>
-                    <span>Español (AR)</span>
-                    <span>$ USD</span>
-                </div>
+
+                    <strong>Ayuda</strong>
+                    <a href='#'>Centro de ayuda</a>
+                    <a href='#'>Sobre nosotros</a>
+
             </div>
 
             <div className='footer-copy'>

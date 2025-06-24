@@ -32,9 +32,23 @@
 }
 
 .footer-section.right {
-    align-items: flex-end;
-    text-align: right;
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
 }
+
+.footer-section.right a{
+    text-decoration: none;
+    color: white;
+    transition: 1s;
+}
+
+.footer-section.right a:hover{
+    text-decoration: none;
+    color: var(--rosita);
+    transition: 1s;
+}
+
 
 .footer-section .redes {
     display: flex;
@@ -44,6 +58,8 @@
 
 .footer-section .contacto {
     padding-bottom: 15px;
+    display: flex;
+    flex-direction: column;
 }
 
 .language-currency {

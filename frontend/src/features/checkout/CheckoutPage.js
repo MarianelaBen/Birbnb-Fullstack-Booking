@@ -72,7 +72,7 @@ export default function CheckoutPage() {
         title: "Reserva exitosa",
         content: "Se ha procesado el pago exitosamente!",
         type: "success",
-        durationMs: 5000
+        durationMs: 5000,
       })
       setTimeout(() => {
         navigate('/mis-reservas', { replace: true });
