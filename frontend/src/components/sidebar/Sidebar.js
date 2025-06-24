@@ -146,10 +146,7 @@ export function Sidebar({ alojamiento }) {
 
             <button
               className="botonDeReservar"
-              onClick={handleReserve}
-
-
-            >
+              onClick={handleReserve}>
               Reservar ahora
             </button>
 
@@ -160,8 +157,6 @@ export function Sidebar({ alojamiento }) {
               </div>
             )}
 
-            <Amenities alojamiento={alojamiento} />
-            <Host alojamiento={alojamiento} />
           </div>
         </div>
       </Col>
