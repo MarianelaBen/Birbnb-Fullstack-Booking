@@ -42,4 +42,10 @@
   to {
     transform: rotate(360deg);
   }
+
+}
+
+.bg-success {
+  background-color: #34d55a !important; /* verde más claro */
+  color: #1e4620 !important; /* texto más oscuro */
 }

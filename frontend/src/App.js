@@ -7,6 +7,7 @@ import { Layout } from "./features/layout/Layout";
 //import { LoginPage } from "./features/Login";
 import FormularioReserva from "./features/reserva/formularioReserva";
 import { ReservasUsuario } from "./features/reserva/ReservasUsuario";
+import { ReservaConfirmada } from './features/reserva/ReservaConfirmada';
 import CheckoutPage from "./features/checkout/CheckoutPage";
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
           <Route path="" element={<ReservasUsuario />} />
         </Route>
         <Route path="*" element={<Navigate to={"/"} />} />
+        <Route path="/reserva-confirmada/:id" element={<ReservaConfirmada />} />
       </Routes>
     </BrowserRouter>
   );

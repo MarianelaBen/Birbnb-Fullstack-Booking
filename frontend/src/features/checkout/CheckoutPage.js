@@ -42,7 +42,6 @@ export default function CheckoutPage() {
   const addToast = useToast()
 
   useEffect(() => {
-    // redirige si no hay alojamiento o faltan datos clave
     if ((alojamiento.data == null && alojamiento.loading === false) || !startStr || !endStr || !guests) {
       navigate('/', { replace: true });
     }
@@ -61,22 +60,23 @@ export default function CheckoutPage() {
   const precioTotal = precioPorNoche * noches;
   const _moneda = moneda[(alojamiento.data?.moneda) ?? "DOLAR_USA"]
 
-
-
   const handleContinue = () => {
     if (!isAuthenticated) {
       setShowAuth(true);
     } else {
 
-      addToast({
-        title: "Reserva exitosa",
-        content: "Se ha procesado el pago exitosamente!",
-        type: "success",
-        durationMs: 5000,
-      })
-      setTimeout(() => {
-        navigate('/mis-reservas', { replace: true });
-      }, 5000)
+    addToast({
+      title: "¡Reserva confirmada!",
+      content: `Tu anfitrión ${alojamiento?.data?.anfitrion?.nombre || 'te'} te contactará pronto.`,
+      type: "success",
+      durationMs: 4000,
+    });
+    setTimeout(() => {
+      navigate(
+        `/reserva-confirmada/${alojamiento.data.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
+          { replace: true }
+        );
+    }, 2000);
       // console.log('Reservando:', alojamiento.id, selectedPayment, startStr, endStr, guests);
 
     }
