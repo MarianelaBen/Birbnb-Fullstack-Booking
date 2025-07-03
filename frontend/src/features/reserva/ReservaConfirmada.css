@@ -1,33 +1,20 @@
+/* ===== CONTAINER PRINCIPAL ===== */
 .reserva-confirmada-container {
-  padding: 2rem 0;
+  padding: 1rem 0;
   min-height: 100vh;
   background: linear-gradient(135deg, #f8fffe 0%, #f0f9ff 100%);
 }
 
+/* ===== HEADER ===== */
 .reserva-confirmada-header {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 3rem ;
   padding: 2rem 0;
 }
 
 .check-icon {
-  margin-bottom: 1.5rem;
+  margin-bottom: .5rem;
   animation: checkmark-bounce 0.6s ease-out;
-}
-
-@keyframes checkmark-bounce {
-  0% {
-    transform: scale(0);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.2);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
 }
 
 .reserva-confirmada-title {
@@ -45,62 +32,59 @@
   animation: fadeInUp 0.8s ease-out 0.4s both;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* ===== CARD PRINCIPAL ===== */
 .reserva-confirmada-card {
   border: none;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  border-radius: 20px;
-  margin-bottom: 3rem;
-  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  border-radius: px;
+  margin-bottom: 10rem;
   animation: slideInUp 0.8s ease-out 0.6s both;
 }
 
-@keyframes slideInUp {
-  from {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .reserva-confirmada-card .card-body {
-  padding: 2.5rem;
-}
-
-/* NUEVO LAYOUT PARA DETALLES DE RESERVA */
-.reserva-confirmada-detalle {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  align-items: center;
+  max-width: 960px; /* Controlar el ancho total */
+  margin: 0 auto;
+}
+
+.reserva-confirmada-card:hover {
+  transform: translateY(-2px);
+  transition: transform 0.3s ease;
+}
+
+/* ===== LAYOUT CONTENIDO ===== */
+.reserva-confirmada-detalle {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  gap: 3rem;
   width: 100%;
 }
 
 .reserva-imagen-section {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.reserva-imagen-section img {
+  display: block;
   width: 100%;
-  text-align: center;
+  height: auto;
+  border-radius: px;
 }
 
 .reserva-confirmada-image {
   width: 100%;
   max-width: 400px;
-  height: 250px;
+  height: 280px;
   border-radius: 16px;
   object-fit: cover;
   box-shadow: 0 8px 24px rgba(0,0,0,0.12);
   transition: transform 0.3s ease;
+  display: block;
 }
 
 .reserva-confirmada-image:hover {
@@ -108,8 +92,12 @@
 }
 
 .reserva-info-section {
-  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
+
 
 .alojamiento-nombre {
   font-size: 1.75rem;
@@ -120,6 +108,7 @@
   line-height: 1.3;
 }
 
+/* ===== DETALLES RESERVA ===== */
 .detalle-reserva {
   display: grid;
   gap: 1rem;
@@ -158,18 +147,18 @@
   text-align: right;
 }
 
-/* PRECIO TOTAL CON DISEÑO ESPECIAL */
+/* Precio total destacado */
 .precio-total {
   background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-  color: white !important;
-  border-left: 4px solid #15803d !important;
+  color: white;
+  border-left: 4px solid #15803d;
   margin: 1rem 0;
   box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
 }
 
 .precio-total .detalle-label,
 .precio-total .detalle-valor {
-  color: white !important;
+  color: white;
   font-size: 1.1rem;
   font-weight: 700;
 }
@@ -179,7 +168,7 @@
   transform: translateX(0);
 }
 
-/* SECCIÓN DE ACCIONES */
+/* ===== BOTONES ===== */
 .reserva-confirmada-acciones {
   margin-bottom: 3rem;
   animation: fadeInUp 0.8s ease-out 0.8s both;
@@ -196,11 +185,18 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  width: 100%;
+  min-height: 55px;
 }
 
 .btn-accion:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.btn-accion:focus {
+  outline: 3px solid rgba(59, 130, 246, 0.5);
+  outline-offset: 2px;
 }
 
 .btn-accion.btn-primary {
@@ -232,7 +228,7 @@
   color: white;
 }
 
-/* FOOTER */
+/* ===== FOOTER ===== */
 .reserva-confirmada-footer {
   text-align: center;
   padding: 2rem 0;
@@ -257,21 +253,53 @@
   text-decoration: underline;
 }
 
-/* RESPONSIVE DESIGN */
+/* ===== ANIMACIONES ===== */
+@keyframes checkmark-bounce {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
 @media (min-width: 768px) {
   .reserva-confirmada-detalle {
     flex-direction: row;
-    align-items: flex-start;
     gap: 3rem;
   }
   
   .reserva-imagen-section {
     flex: 0 0 300px;
-    text-align: left;
-  }
-  
-  .reserva-info-section {
-    flex: 1;
   }
   
   .alojamiento-nombre {
@@ -290,7 +318,7 @@
   }
   
   .reserva-confirmada-image {
-    height: 240px;
+    height: 260px;
   }
   
   .detalle-item {
@@ -311,9 +339,13 @@
     font-size: 1.1rem;
   }
   
-  .reserva-confirmada-card .card-body {
-    padding: 1.5rem;
-  }
+.reserva-confirmada-card .card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 960px; /* Controlar el ancho total */
+  margin: 0 auto;
+}
   
   .alojamiento-nombre {
     font-size: 1.5rem;
@@ -336,44 +368,13 @@
     font-weight: 700;
   }
   
+  .reserva-confirmada-image {
+    height: 220px;
+  }
+  
   .btn-accion {
     padding: 0.75rem 1rem;
     font-size: 0.9rem;
-    margin-bottom: 0.75rem;
-  }
-  
-  .reserva-confirmada-image {
-    height: 200px;
-  }
-}
-
-/* EFECTOS ADICIONALES */
-.animate-in {
-  animation: fadeInUp 0.6s ease-out both;
-}
-
-.reserva-confirmada-card:hover {
-  transform: translateY(-2px);
-  transition: transform 0.3s ease;
-}
-
-.btn-accion:focus {
-  outline: 3px solid rgba(59, 130, 246, 0.5);
-  outline-offset: 2px;
-}
-
-/* SKELETON LOADING */
-.loading-skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
-}
-
-@keyframes loading {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
+    min-height: 50px;
   }
 }

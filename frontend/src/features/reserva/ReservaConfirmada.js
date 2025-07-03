@@ -75,7 +75,7 @@ export function ReservaConfirmada() {
               </div>
               <h1 className="reserva-confirmada-title">¡Reserva confirmada!</h1>
               <p className="reserva-confirmada-subtitle">
-                Te enviamos un comprobante por correo!
+                Te enviamos el comprobante por correo
               </p>
             </div>
 
@@ -85,7 +85,7 @@ export function ReservaConfirmada() {
                   <div className="reserva-imagen-section">
                     <img
                       src={alojamiento.data.fotos?.[0]?.path}
-                      alt={alojamiento.data.fotos?.[0]?.description}
+                      alt={alojamiento.data.fotos?.[0]?.description || 'Imagen del alojamiento'}
                       className="reserva-confirmada-image"
                     />
                   </div>
@@ -95,27 +95,27 @@ export function ReservaConfirmada() {
 
                     <div className="detalle-reserva">
                       <div className="detalle-item">
-                        <span className="detalle-label">👤 Anfitrión:</span>
+                        <span className="detalle-label"> Anfitrión:</span>
                         <span className="detalle-valor">{alojamiento.data.anfitrion?.nombre}</span>
                       </div>
 
                       <div className="detalle-item">
-                        <span className="detalle-label">📍 Dirección:</span>
+                        <span className="detalle-label"> Dirección:</span>
                         <span className="detalle-valor">{alojamiento.data.ubicacion || 'No especificada'}</span>
                       </div>
 
                       <div className="detalle-item">
-                        <span className="detalle-label">📅 Fechas:</span>
+                        <span className="detalle-label"> Fechas:</span>
                         <span className="detalle-valor">{startStr} - {endStr}</span>
                       </div>
 
                       <div className="detalle-item">
-                        <span className="detalle-label">👥 Huéspedes:</span>
+                        <span className="detalle-label"> Huéspedes:</span>
                         <span className="detalle-valor">{guests} {guests === '1' ? 'persona' : 'personas'}</span>
                       </div>
 
                       <div className="detalle-item">
-                        <span className="detalle-label">🌙 Noches:</span>
+                        <span className="detalle-label"> Noches:</span>
                         <span className="detalle-valor">{noches}</span>
                       </div>
 
@@ -130,32 +130,32 @@ export function ReservaConfirmada() {
             </Card>
 
             <div className="reserva-confirmada-acciones" id="acciones-reserva">
-              <Row className="g-3">
-                <Col md={4}>
+              <Row>
+                <Col xs={12} md={4} className="mb-3 mb-md-0">
                   <Button
                     variant="primary"
-                    className="w-100 btn-accion"
+                    className="btn-accion"
                     onClick={handleDescargarComprobante}
                   >
                     📄 Descargar comprobante
                   </Button>
                 </Col>
-                <Col md={4}>
+                <Col xs={12} md={4} className="mb-3 mb-md-0">
                   <Button
                     variant="outline-primary"
-                    className="w-100 btn-accion"
+                    className="btn-accion"
                     onClick={handleContactarAnfitrion}
                   >
                     💬 Contactar al anfitrión
                   </Button>
                 </Col>
-                <Col md={4}>
+                <Col xs={12} md={4} >
                   <Button
                     variant="outline-secondary"
-                    className="w-100 btn-accion"
+                    className="btn-accion"
                     onClick={handleIrAlInicio}
                   >
-                    🏠 Ir al inicio
+                    🏠 Ir al menú de inicio
                   </Button>
                 </Col>
               </Row>

@@ -39,7 +39,7 @@ export default function CheckoutPage() {
     setShowAuth(false)
   }
 
-  const addToast = useToast()
+  // const addToast = useToast()
 
   useEffect(() => {
     if ((alojamiento.data == null && alojamiento.loading === false) || !startStr || !endStr || !guests) {
@@ -65,12 +65,12 @@ export default function CheckoutPage() {
       setShowAuth(true);
     } else {
 
-    addToast({
+    /*addToast({
       title: "¡Reserva confirmada!",
       content: `Tu anfitrión ${alojamiento?.data?.anfitrion?.nombre || 'te'} te contactará pronto.`,
       type: "success",
       durationMs: 4000,
-    });
+    });*/
     setTimeout(() => {
       navigate(
         `/reserva-confirmada/${alojamiento.data.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
@@ -166,7 +166,7 @@ export default function CheckoutPage() {
               )}
               <Button
                 variant="primary"
-                className="w-100 btn-continue"
+                className="btn-accion"
                 onClick={handleContinue}
               >
                 Continuar
