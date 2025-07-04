@@ -17,3 +17,7 @@
 .info-col{
     margin-top: 30px;
 }
+
+.info-col h5 {
+  margin-bottom: 20px;
+}
