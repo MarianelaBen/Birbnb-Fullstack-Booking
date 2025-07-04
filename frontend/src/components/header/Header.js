@@ -8,6 +8,7 @@ import { Autenticacion } from "../../features/autenticacion/Autenticacion";
 import { useAuth } from "../../context/Auth";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
+import { Notificaciones } from "../notificaciones/Notificaciones.js";
 
 function Header({ onSearch, filters }) {
   const { isAuthenticated, signOut, user } = useAuth();
@@ -63,6 +64,11 @@ function Header({ onSearch, filters }) {
           </div>
         )}
         <div className="header-section right">
+          {isAuthenticated ? (
+            <Notificaciones></Notificaciones>
+          ) :
+            <></>
+          }
           {!isAuthenticated ? (
             <Button className="call-to-action-button" onClick={handleAuthClick}>
               ¡Inicia sesión o registrate!
