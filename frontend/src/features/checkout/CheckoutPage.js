@@ -1,14 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import {
-  Container,
-  Row,
-  Col,
-  Card,
-  Form,
-  Button,
-  Modal
-} from 'react-bootstrap';
+import {Container,Row,Col,Card,Form,Button,Modal} from 'react-bootstrap';
 import { alojamientos } from '../../mockData/alojamientos';
 import './checkoutPage.css';
 import Header from '../../components/header/Header';
@@ -19,6 +11,10 @@ import { moneda } from '../../components/alojamientos/AlojamientoCard';
 import { useAuth } from '../../context/Auth';
 import { useToast } from '../../context/Toast';
 import { MenuAccesible } from '../../components/MenuAccesible';
+import { postReserva } from '../reserva/api/postReserva';
+import { toast } from "react-toastify"; 
+import axios from "axios";
+
 
 export default function CheckoutPage() {
   const { id } = useParams();
@@ -60,27 +56,36 @@ export default function CheckoutPage() {
   const precioTotal = precioPorNoche * noches;
   const _moneda = moneda[(alojamiento.data?.moneda) ?? "DOLAR_USA"]
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
+    
     if (!isAuthenticated) {
       setShowAuth(true);
     } else {
+      try {
+        const reserva = {
+          alojamiento: alojamiento.data.id,
+          rangoFechas: {
+            desde: startStr,
+            hasta: endStr,
+          },
+        };
+        await postReserva(reserva);
 
-    /*addToast({
-      title: "¡Reserva confirmada!",
-      content: `Tu anfitrión ${alojamiento?.data?.anfitrion?.nombre || 'te'} te contactará pronto.`,
-      type: "success",
-      durationMs: 4000,
-    });*/
-    setTimeout(() => {
-      navigate(
-        `/reserva-confirmada/${alojamiento.data.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
-          { replace: true }
-        );
-    }, 2000);
-      // console.log('Reservando:', alojamiento.id, selectedPayment, startStr, endStr, guests);
-
+       // toast.success("Reserva exitosa");
+    
+        setTimeout(() => {
+          navigate(
+            `/reserva-confirmada/${alojamiento.data.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
+            { replace: true }
+          );
+        }, 2000);
+        // console.log('Reservando:', alojamiento.id, selectedPayment, startStr, endStr, guests);
+      } catch (error) {
+        toast.error("No se pudo completar la reserva");
+      }
     }
   };
+  
   return (
     <>
       <MenuAccesible items={[
