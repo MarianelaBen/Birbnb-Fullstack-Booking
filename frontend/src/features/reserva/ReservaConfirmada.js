@@ -5,40 +5,62 @@ import { useAlojamiento } from '../alojamiento/hooks/useAlojamiento';
 import { moneda } from '../../components/alojamientos/AlojamientoCard';
 import { MenuAccesible } from '../../components/MenuAccesible';
 import './ReservaConfirmada.css';
+import { useReserva } from './hooks/useReserva';
 
 export function ReservaConfirmada() {
   const { id } = useParams();
-  const [searchParams] = useSearchParams();
+  //const [searchParams] = useSearchParams(); ya no necesitamos
   const navigate = useNavigate();
-  const alojamiento = useAlojamiento(id);
+  //const alojamiento = useAlojamiento(id);
 
+  //AGREGO: usamos hook para traer esa reserva por id
+  const {loading, error, data: reserva} = useReserva(id);
+
+  if (loading) return <div>Cargando...</div>;
+  if (error || !reserva) return <div>Error al cargar la reserva.</div>;
+//SACO
   // Obtener datos de la URL
-  const startStr = searchParams.get("start");
+  /*const startStr = searchParams.get("start");
   const endStr = searchParams.get("end");
   const guests = searchParams.get("guests");
+*/
 
+//CAMBIO
   // Calcular noches
-  const startDate = new Date(startStr);
-  const endDate = new Date(endStr);
+  const startDate = new Date(reserva.fechaInicio);
+  const endDate = new Date(reserva.fechaFin);
   const diffInMs = endDate - startDate;
   const noches = Math.max(1, Math.ceil(diffInMs / (1000 * 60 * 60 * 24)));
 
-  const precioPorNoche = +alojamiento?.data?.precioPorNoche || 0;
+  //CAMBIO
+/*  const precioPorNoche = +alojamiento?.data?.precioPorNoche || 0;
   const precioTotal = precioPorNoche * noches;
   const _moneda = moneda[(alojamiento.data?.moneda) ?? "DOLAR_USA"];
+*/
+  const precioPorNoche = +reserva.alojamiento.precioPorNoche || 0;
+  const precioTotal = precioPorNoche * noches;
+  const _moneda = moneda[reserva.alojamiento.moneda ?? "DOLAR_USA"];
 
+
+//ACA CAMBIE COSAS
   const handleDescargarComprobante = () => {
     // Simular descarga de comprobante
     const link = document.createElement('a');
-    link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(
-      `COMPROBANTE DE RESERVA\n\nAlojamiento: ${alojamiento?.data?.nombre}\nAnfitrión: ${alojamiento?.data?.anfitrion?.nombre}\nFechas: ${startStr} - ${endStr}\nHuéspedes: ${guests}\nTotal: $${precioTotal.toFixed(2)} ${_moneda}`
-    );
+    link.href =  "data:text/plain;charset=utf-8," +
+      encodeURIComponent(
+        `COMPROBANTE DE RESERVA\n\n` +
+          `Alojamiento: ${reserva.alojamiento.nombre}\n` +
+          `Anfitrión: ${reserva.alojamiento.anfitrion.nombre}\n` +
+          `Fechas: ${reserva.fechaInicio} - ${reserva.fechaFin}\n` +
+          `Huéspedes: ${reserva.huespedes}\n` +
+          `Total: $${precioTotal.toFixed(2)} ${_moneda}`
+      );
     link.download = 'comprobante-reserva.txt';
     link.click();
   };
 
   const handleContactarAnfitrion = () => {
-    const mensaje = `Hola ${alojamiento?.data?.anfitrion?.nombre}, acabo de reservar tu alojamiento "${alojamiento?.data?.nombre}" para las fechas ${startStr} - ${endStr}. ¡Espero conocerte pronto!`;
+    const mensaje = `Hola ${reserva.alojamiento?.data?.anfitrion?.nombre}, acabo de reservar tu alojamiento "${reserva.alojamiento?.data?.nombre}" para las fechas ${reserva.fechaInicio} - ${reserva.fechaFin}. ¡Espero conocerte pronto!`;
     const mailtoLink = `mailto:anfitrion@ejemplo.com?subject=Consulta sobre reserva&body=${encodeURIComponent(mensaje)}`;
     window.open(mailtoLink, '_blank');
   };
@@ -47,9 +69,10 @@ export function ReservaConfirmada() {
     navigate('/');
   };
 
-  if (!alojamiento?.data) {
+  //SACO
+/*  if (!alojamiento?.data) {
     return <div>Cargando...</div>;
-  }
+  }*/
 
   return (
     <>
@@ -84,34 +107,34 @@ export function ReservaConfirmada() {
                 <div className="reserva-confirmada-detalle">
                   <div className="reserva-imagen-section">
                     <img
-                      src={alojamiento.data.fotos?.[0]?.path}
-                      alt={alojamiento.data.fotos?.[0]?.description || 'Imagen del alojamiento'}
+                      src={reserva.alojamiento.fotos?.[0]?.path}
+                      alt={reserva.alojamiento.fotos?.[0]?.description || 'Imagen del alojamiento'}
                       className="reserva-confirmada-image"
                     />
                   </div>
 
                   <div className="reserva-info-section">
-                    <h3 className="alojamiento-nombre">{alojamiento.data.nombre}</h3>
+                    <h3 className="alojamiento-nombre">{reserva.alojamiento.nombre}</h3>
 
                     <div className="detalle-reserva">
                       <div className="detalle-item">
                         <span className="detalle-label"> Anfitrión:</span>
-                        <span className="detalle-valor">{alojamiento.data.anfitrion?.nombre}</span>
+                        <span className="detalle-valor">{reserva.alojamiento.anfitrion?.nombre}</span>
                       </div>
 
                       <div className="detalle-item">
                         <span className="detalle-label"> Dirección:</span>
-                        <span className="detalle-valor">{alojamiento.data.ubicacion || 'No especificada'}</span>
+                        <span className="detalle-valor">{reserva.alojamiento.data.ubicacion || 'No especificada'}</span>
                       </div>
 
                       <div className="detalle-item">
                         <span className="detalle-label"> Fechas:</span>
-                        <span className="detalle-valor">{startStr} - {endStr}</span>
+                        <span className="detalle-valor">{reserva.fechaInicio} - {reserva.fechaFin}</span>
                       </div>
 
                       <div className="detalle-item">
                         <span className="detalle-label"> Huéspedes:</span>
-                        <span className="detalle-valor">{guests} {guests === '1' ? 'persona' : 'personas'}</span>
+                        <span className="detalle-valor">{reserva.huespedes} {reserva.huespedes === '1' ? 'persona' : 'personas'}</span>
                       </div>
 
                       <div className="detalle-item">
