@@ -69,13 +69,13 @@ export default function CheckoutPage() {
             hasta: endStr,
           },
         };
-        await postReserva(reserva);
+      const nuevaReserva = await postReserva(reserva);
 
-       // toast.success("Reserva exitosa");
+       toast.success("Reserva exitosa");
     
         setTimeout(() => {
           navigate(
-            `/reserva-confirmada/${alojamiento.data.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
+            `/reserva-confirmada/${nuevaReserva.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
             { replace: true }
           );
         }, 2000);

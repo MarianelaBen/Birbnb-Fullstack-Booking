@@ -17,7 +17,7 @@ export function ReservaConfirmada() {
   const {loading, error, data: reserva} = useReserva(id);
 
   if (loading) return <div>Cargando...</div>;
-  if (error || !reserva) return <div>Error al cargar la reserva.</div>;
+  if (error || !reserva) return <div>Error al cargar la reserva</div>;
 //SACO
   // Obtener datos de la URL
   /*const startStr = searchParams.get("start");
@@ -124,7 +124,7 @@ export function ReservaConfirmada() {
 
                       <div className="detalle-item">
                         <span className="detalle-label"> Dirección:</span>
-                        <span className="detalle-valor">{reserva.alojamiento.data.ubicacion || 'No especificada'}</span>
+                        <span className="detalle-valor">{reserva.alojamiento.ubicacion || 'No especificada'}</span>
                       </div>
 
                       <div className="detalle-item">
