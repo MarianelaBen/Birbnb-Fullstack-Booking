@@ -75,7 +75,7 @@ function Header({ onSearch, filters }) {
             </Button>
           ) : (
             <Dropdown>
-              <Dropdown.Toggle variant="success" id="dropdown-basic">
+              <Dropdown.Toggle variant="success" id="user-menu-dropdown-basic">
                 ☰
               </Dropdown.Toggle>
               <Dropdown.Menu>
