@@ -10,18 +10,18 @@ export class ReservaRepository {
   static reservasPath = path.join("data", "reservas.json"); //eliminé el constructor porque como ahora vamos a trabajar con archivos, no necesitamos el array.
 
   async findAll() {
-    const reserva = await AlojamientoModel.find().populate('alojamiento')
+    const reserva = await ReservaModel.find().populate('alojamiento')
     return reserva;
   }
 
   async findById(id) {
-    const reserva = await AlojamientoModel.findById(id).populate('alojamiento')
+    const reserva = await ReservaModel.findById(id).populate('alojamiento')
     if (!reserva) { throw new ReservaNotFoundError(id) }
     return reserva;
   }
 
   async findByIdPopulatedAlojamiento(id) {
-    const reserva = await AlojamientoModel.findById(id).populate({
+    const reserva = await ReservaModel.findById(id).populate({
       path: 'alojamiento',
       populate: {
         path: 'reservas',
@@ -33,7 +33,7 @@ export class ReservaRepository {
 
   async findByPage(pageNum, limitNum, userId) {
     const offset = (pageNum - 1) * limitNum;
-    const reservas = await AlojamientoModel
+    const reservas = await ReservaModel
       .find({
         huespedReservador: userId
       })
