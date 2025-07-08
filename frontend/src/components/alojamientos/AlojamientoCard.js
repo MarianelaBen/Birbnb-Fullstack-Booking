@@ -11,7 +11,7 @@ export default function AlojamientoCard({ aAlojamiento }) {
   return (
     <>
       <Link className="link-card" to={`/alojamientos/${aAlojamiento.id}`}>
-        <div className="card">
+        <div className="alojamiento__card">
           <img
             src={aAlojamiento.fotos?.[0]?.path}
             alt={aAlojamiento.fotos?.[0]?.description}

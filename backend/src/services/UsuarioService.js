@@ -46,6 +46,14 @@ export class UsuarioService {
         return this.toDto(user)
     }
 
+    async getAnfitrionById(userId) {
+        const user = await this.usersRepo.findById(userId)
+        if (user == null || user.tipo !== 'ANFITRION') {
+            throw new NotFoundUserException()
+        }
+        return this.toDto(user)
+    }
+
     /**
      * Retorna DTO de usuario.
      * @param {Usuario} user: instancia de User (modelo de dominio);

@@ -22,6 +22,14 @@ export default function usuarioRoutes(getController) {
         }
     })
 
+    router.get('/users/anfitrion/:anfitrionId', async (req, res, next) => {
+        try {
+            await getController(UsuarioController).getAnfitrion(req, res, next);
+        } catch (error) {
+            next(error);
+        }
+    })
+
     router.post('/users/login', async (req, res, next) => {
         try {
             await getController(UsuarioController).login(req, res, next);

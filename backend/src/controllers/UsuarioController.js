@@ -66,5 +66,15 @@ export class UsuarioController {
         }
     }
 
+    async getAnfitrion(req, res) {
+        const anfitrionId = req.params.anfitrionId
+
+        const user = await this.usuarioService.getAnfitrionById(anfitrionId)
+        if (user == null) {
+            throw new Error("usuario no encontrado")
+        }
+        res.send(user)
+    }
+
 
 }

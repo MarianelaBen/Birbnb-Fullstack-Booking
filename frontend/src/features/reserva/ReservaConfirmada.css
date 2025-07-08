@@ -1,6 +1,7 @@
 /* ===== CONTAINER PRINCIPAL ===== */
 .reserva-confirmada-container {
-  padding: 1rem 0;
+  /* padding: 1rem 0; */
+  max-width: 100vw;
   min-height: 100vh;
   background: linear-gradient(135deg, #f8fffe 0%, #f0f9ff 100%);
 }
@@ -8,7 +9,7 @@
 /* ===== HEADER ===== */
 .reserva-confirmada-header {
   text-align: center;
-  margin-bottom: 3rem ;
+  margin-bottom: 3rem;
   padding: 2rem 0;
 }
 
@@ -34,6 +35,7 @@
 
 /* ===== CARD PRINCIPAL ===== */
 .reserva-confirmada-card {
+  width: 90vw;
   border: none;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   border-radius: px;
@@ -45,7 +47,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 960px; /* Controlar el ancho total */
+  max-width: 960px;
+  /* Controlar el ancho total */
   margin: 0 auto;
 }
 
@@ -82,7 +85,7 @@
   height: 280px;
   border-radius: 16px;
   object-fit: cover;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   transition: transform 0.3s ease;
   display: block;
 }
@@ -259,10 +262,12 @@
     transform: scale(0);
     opacity: 0;
   }
+
   50% {
     transform: scale(1.2);
     opacity: 0.8;
   }
+
   100% {
     transform: scale(1);
     opacity: 1;
@@ -274,6 +279,7 @@
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -285,34 +291,35 @@
     opacity: 0;
     transform: translateY(50px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* ===== RESPONSIVE DESIGN ===== */
-@media (min-width: 768px) {
+/* =====RESPONSIVE DESIGN===== */
+/* @media (min-width: 768px) {
   .reserva-confirmada-detalle {
     flex-direction: row;
     gap: 3rem;
   }
-  
+
   .reserva-imagen-section {
     flex: 0 0 300px;
   }
-  
+
   .alojamiento-nombre {
     text-align: left;
     font-size: 2rem;
   }
-  
+
   .reserva-confirmada-image {
     height: 200px;
   }
-}
+} */
 
-@media (min-width: 992px) {
+/* @media (min-width: 992px) {
   .reserva-imagen-section {
     flex: 0 0 350px;
   }
@@ -324,57 +331,57 @@
   .detalle-item {
     padding: 1rem;
   }
-}
-
+} */
+/* 
 @media (max-width: 767px) {
   .reserva-confirmada-container {
     padding: 1rem 0;
   }
-  
+
   .reserva-confirmada-title {
     font-size: 2rem;
   }
-  
+
   .reserva-confirmada-subtitle {
     font-size: 1.1rem;
   }
-  
-.reserva-confirmada-card .card-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 960px; /* Controlar el ancho total */
-  margin: 0 auto;
-}
-  
+
+  .reserva-confirmada-card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
   .alojamiento-nombre {
     font-size: 1.5rem;
     margin-bottom: 1rem;
   }
-  
+
   .detalle-item {
     grid-template-columns: 1fr;
     gap: 0.5rem;
     text-align: center;
   }
-  
+
   .detalle-label {
     font-size: 0.9rem;
   }
-  
+
   .detalle-valor {
     font-size: 1.1rem;
     text-align: center;
     font-weight: 700;
   }
-  
+
   .reserva-confirmada-image {
     height: 220px;
   }
-  
+
   .btn-accion {
     padding: 0.75rem 1rem;
     font-size: 0.9rem;
     min-height: 50px;
   }
-}
+} */

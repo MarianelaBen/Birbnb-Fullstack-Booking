@@ -134,7 +134,7 @@ export class ReservaService {
         return {
             id: reserva.id,
             huesped: reserva.huespedReservador,
-            alojamiento: reserva.alojamiento.id,
+            alojamiento: reserva.alojamiento,
             rangoFechas: reserva.rangoFechas,
             estado: reserva.estado
         }
