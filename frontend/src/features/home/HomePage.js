@@ -12,7 +12,7 @@ import { Pager } from "../../components/Pager";
 import { SkeletonAlojamientos } from "./Skeleton";
 
 export function HomePage() {
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
 
   // useEffect(() => {
   //   setAlojamientos(alojamientosMock);
@@ -61,12 +61,12 @@ export function HomePage() {
             res.data.total_pages
           );
         })
-        .catch(() => {});
+        .catch(() => { });
     }
     return () => {
       // abortController.abort()
     };
-  }, [filters, page, alojamientosByPage == null]);
+  }, [filters, page, alojamientosByPage]);
 
   useEffect(() => {
     setFilters({
@@ -77,13 +77,11 @@ export function HomePage() {
       caracteristicasEspeciales,
       limit,
     });
-  }, [
-    `${ubicacion}${precioMaximo}${precioMinimo}${cantHuespedesPermitidos}${caracteristicasEspeciales}${limit}`,
-  ]);
+  }, [setFilters, ubicacion, precioMaximo, precioMinimo, cantHuespedesPermitidos, caracteristicasEspeciales, limit]);
 
   useEffect(() => {
     alojamientosState.resetAlojamientos();
-  }, [filters]);
+  }, [filters, alojamientosState]);
 
   return (
     <div className="App">

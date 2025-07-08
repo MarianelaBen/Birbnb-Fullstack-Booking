@@ -2,8 +2,6 @@ import Footer from "../../components/footer/Footer";
 import { Outlet } from "react-router";
 import Header from "../../components/header/Header";
 import './layout.css'
-import { useEffect, useRef, useState } from "react";
-import { Button } from "react-bootstrap";
 import { MenuAccesible } from "../../components/MenuAccesible";
 
 export function Layout({ filters = true }) {

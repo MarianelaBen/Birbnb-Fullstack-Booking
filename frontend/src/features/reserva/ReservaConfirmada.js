@@ -1,7 +1,6 @@
 import React from 'react';
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
-import { useAlojamiento } from '../alojamiento/hooks/useAlojamiento';
 import { moneda } from '../../components/alojamientos/AlojamientoCard';
 import { MenuAccesible } from '../../components/MenuAccesible';
 import './ReservaConfirmada.css';
@@ -9,9 +8,7 @@ import { useReserva } from './hooks/useReserva';
 
 export function ReservaConfirmada() {
   const { id } = useParams();
-  //const [searchParams] = useSearchParams(); ya no necesitamos
   const navigate = useNavigate();
-  //const alojamiento = useAlojamiento(id);
 
   const { loading, error, data: reserva, anfitrion } = useReserva(id);
 

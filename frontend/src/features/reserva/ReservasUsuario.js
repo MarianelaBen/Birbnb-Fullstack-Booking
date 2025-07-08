@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import "./reservasUsuario.css";
 import { Card, Button, Modal } from "react-bootstrap";
 import { reservas as reservasIniciales } from "../../mockData/reservas";
-import Header from "../../components/header/Header";
 import { useNavigate } from "react-router-dom";
 import { alojamientos } from "../../mockData/alojamientos";
 
@@ -54,9 +53,9 @@ export function ReservasUsuario() {
     }
   };
 
-  const handleTitleClick = (nombreReserva) => {
-    handleImageClick(nombreReserva);
-  };
+  // const handleTitleClick = (nombreReserva) => {
+  //   handleImageClick(nombreReserva);
+  // };
 
   return (
     <>

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react'
-import { Toast, ToastContainer } from 'react-bootstrap'
+import { Toast } from 'react-bootstrap'
 
 const ToastContext = createContext({
     addToast: () => { }
@@ -33,7 +33,7 @@ export const ToastContextProvider = ({ children }) => {
     return (
         <ToastContext.Provider value={{ addToast }}>
             {children}
-            <div style={{zIndex: 99999, position: "absolute", display: "flex", flexDirection: "column", right: "16px", top: "124px", gap: "8px" }}>
+            <div style={{ zIndex: 99999, position: "absolute", display: "flex", flexDirection: "column", right: "16px", top: "124px", gap: "8px" }}>
                 {/* <ToastContainer position="top-end" className="p-3" style={{ zIndex: 1 }}> */}
                 {toasts.map(el => (
                     <Toast

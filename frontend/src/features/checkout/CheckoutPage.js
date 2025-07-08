@@ -1,19 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import { Container, Row, Col, Card, Form, Button, Modal } from 'react-bootstrap';
-import { alojamientos } from '../../mockData/alojamientos';
+import { Container, Row, Col, Card, Form, Button } from 'react-bootstrap';
 import './checkoutPage.css';
-import Header from '../../components/header/Header';
 import { Autenticacion } from '../autenticacion/Autenticacion';
-import { useAlojamientos } from '../../context/Alojamientos';
 import { useAlojamiento } from '../alojamiento/hooks/useAlojamiento';
 import { moneda } from '../../components/alojamientos/AlojamientoCard';
 import { useAuth } from '../../context/Auth';
-import { useToast } from '../../context/Toast';
 import { MenuAccesible } from '../../components/MenuAccesible';
 import { postReserva } from '../reserva/api/postReserva';
 import { toast } from "react-toastify";
-import axios from "axios";
 
 
 export default function CheckoutPage() {
