@@ -32,7 +32,13 @@ export class ReservaController {
     }
 
     async create(req, res, next) {
-        const { alojamiento, rangoFechas } = req.body;
+        const { alojamiento, rangoFechas, huespedes } = req.body;
+
+        const guests = Number(huespedes)
+
+        if (Number.isNaN(guests)) {
+            return res.status(400).json({ error: "Huéspedes inválidos" });
+        }
 
         if (!alojamiento || !rangoFechas) {
             return res.status(400).json({ error: "Datos inválidos" });
@@ -42,7 +48,7 @@ export class ReservaController {
             return res.status(400).json({ error: "La fecha de inicio debe ser anterior a la de fecha de fin" });
         }
 
-        const nuevaReserva = await this.reservaService.create(req.user.id, alojamiento, rangoFechas)
+        const nuevaReserva = await this.reservaService.create(req.user.id, alojamiento, rangoFechas, guests)
 
         res.status(200).json(nuevaReserva); //si salio todo bien
     }

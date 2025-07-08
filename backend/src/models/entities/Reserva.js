@@ -8,7 +8,8 @@ import { RangoFechas } from "./RangoFechas.js";
 export class Reserva {
     // #id;
 
-    constructor(huespedReservador, alojamiento, rangoFechas) {
+    constructor(huespedReservador, alojamiento, rangoFechas, guests) {
+        this.huespedes = guests;
         this.fechaAlta = new Date();
         this.estado = EstadoReserva.PENDIENTE;
         this.huespedReservador = huespedReservador;

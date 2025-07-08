@@ -36,6 +36,11 @@ const reservaSchema = new mongoose.Schema({
         min: 0,
         required: true
     },
+    huespedes: {
+        type: Number,
+        min: 1,
+        required: true
+    },
     registroDeCambiosDeEstado: [cambioEstadoReservaSchema]
 })
 

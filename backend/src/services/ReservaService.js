@@ -26,13 +26,20 @@ export class ReservaService {
     }
 
 
-    async create(huesped, alojamiento, rangoFechas) {
+    async create(huesped, alojamiento, rangoFechas, huespedes) {
         const _alojamiento = await this.alojamientoRepository.findByIdPopulateReservas(alojamiento)
+
+        console.log(_alojamiento)
+
+        if (huespedes > _alojamiento.cantHuespedesMax) {
+            throw new Error('cantidad de huespedes excedida')
+        }
+
         const _rangoFechas = new RangoFechas(new Date(rangoFechas.desde), new Date(rangoFechas.hasta))
         const disponible = _alojamiento.estasDisponibleEn(_rangoFechas);
         if (!disponible) { throw new AlojamientoNotAvailableError(_alojamiento) }; //error se arroja aca porque se relaciona con nuestra logica de negocio
 
-        const reserva = new Reserva(huesped, _alojamiento, _rangoFechas)
+        const reserva = new Reserva(huesped, _alojamiento, _rangoFechas, huespedes)
 
         reserva.actualizarEstado(new CambioEstadoReserva(new Date(), EstadoReserva.PENDIENTE, huesped))
         const nuevaReserva = await this.reservaRepository.save(reserva)
@@ -133,6 +140,7 @@ export class ReservaService {
     toDTO(reserva) {
         return {
             id: reserva.id,
+            huespedes: reserva.huespedes,
             huesped: reserva.huespedReservador,
             alojamiento: reserva.alojamiento,
             rangoFechas: reserva.rangoFechas,

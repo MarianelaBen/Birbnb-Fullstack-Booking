@@ -45,6 +45,7 @@ export class ReservaRepository {
   }
 
   async save(reserva) {
+    console.log({ reserva })
     if (reserva.id) {
       await reserva.save()
     } else {

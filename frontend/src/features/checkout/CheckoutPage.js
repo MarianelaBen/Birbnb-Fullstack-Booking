@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import {Container,Row,Col,Card,Form,Button,Modal} from 'react-bootstrap';
+import { Container, Row, Col, Card, Form, Button, Modal } from 'react-bootstrap';
 import { alojamientos } from '../../mockData/alojamientos';
 import './checkoutPage.css';
 import Header from '../../components/header/Header';
@@ -12,7 +12,7 @@ import { useAuth } from '../../context/Auth';
 import { useToast } from '../../context/Toast';
 import { MenuAccesible } from '../../components/MenuAccesible';
 import { postReserva } from '../reserva/api/postReserva';
-import { toast } from "react-toastify"; 
+import { toast } from "react-toastify";
 import axios from "axios";
 
 
@@ -57,7 +57,7 @@ export default function CheckoutPage() {
   const _moneda = moneda[(alojamiento.data?.moneda) ?? "DOLAR_USA"]
 
   const handleContinue = async () => {
-    
+
     if (!isAuthenticated) {
       setShowAuth(true);
     } else {
@@ -68,11 +68,12 @@ export default function CheckoutPage() {
             desde: startStr,
             hasta: endStr,
           },
+          huespedes: guests
         };
-      const nuevaReserva = await postReserva(reserva);
+        const nuevaReserva = await postReserva(reserva);
 
-       toast.success("Reserva exitosa");
-    
+        toast.success("Reserva exitosa");
+
         setTimeout(() => {
           navigate(
             `/reserva-confirmada/${nuevaReserva.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
@@ -85,7 +86,7 @@ export default function CheckoutPage() {
       }
     }
   };
-  
+
   return (
     <>
       <MenuAccesible items={[
