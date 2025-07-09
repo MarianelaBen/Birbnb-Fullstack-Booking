@@ -66,7 +66,7 @@ export function HomePage() {
     return () => {
       // abortController.abort()
     };
-  }, [filters, page, alojamientosByPage]);
+  }, [filters, page, alojamientosByPage == null]);
 
   useEffect(() => {
     setFilters({
@@ -81,7 +81,7 @@ export function HomePage() {
 
   useEffect(() => {
     alojamientosState.resetAlojamientos();
-  }, [filters, alojamientosState]);
+  }, [filters]);
 
   return (
     <div className="App">

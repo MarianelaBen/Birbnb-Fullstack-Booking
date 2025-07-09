@@ -15,6 +15,11 @@ export class AlojamientoService {
     return this.toDto(_alojamiento)
   }
 
+  async getByUser(userId) {
+    const alojamientos = await this.alojamientoRepository.findByAnfitrion(userId)
+    return alojamientos.map((el) => this.toDto(el))
+  }
+
   async findAll({
     ubicacion,
     precioMinimo,

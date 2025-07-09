@@ -14,6 +14,14 @@ export default function alojamientoRoutes(getController) {
     }
   });
 
+  router.get("/alojamientos/me", validateJwt, validateAnfitrion, async (req, res, next) => {
+    try {
+      await getController(AlojamientoController).getOwn(req, res, next);
+    } catch (error) {
+      next(error);
+    }
+  });
+
   router.get("/alojamientos/:id", async (req, res, next) => {
     try {
       await getController(AlojamientoController).findById(req, res, next);

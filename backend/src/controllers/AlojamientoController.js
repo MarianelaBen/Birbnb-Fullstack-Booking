@@ -60,6 +60,15 @@ export class AlojamientoController {
     }
   }
 
+  async getOwn(req, res, next) {
+    try {
+      const alojamientos = await this.alojamientoService.getByUser(req.user.id)
+      res.send({ data: alojamientos })
+    } catch (error) {
+      next(error)
+    }
+  }
+
   async findById(req, res, next) {
     try {
       const id = req.params.id;

@@ -18,9 +18,12 @@ function Header({ onSearch, filters }) {
 
   const handleAuthClick = () => setShowAutenticacion(true);
   const handleCloseAutenticacion = () => setShowAutenticacion(false);
-  const handleMisReservas = () => navigate("/mis-reservas");
+  const handleMisReservas = () => navigate("/me/reservas");
+  const handleMisAlojamientos = () => navigate("/me/alojamientos");
 
   const handleClickLogo = () => navigate("/");
+
+  console.log({ user })
 
   return (
     <>
@@ -79,10 +82,15 @@ function Header({ onSearch, filters }) {
                 ☰
               </Dropdown.Toggle>
               <Dropdown.Menu>
-                <div style={{ padding: "0 16px", fontWeight: 600 }}>
-                  {user.nombre}
+                <div>
+                  <p style={{ padding: "0 16px", fontWeight: 600, margin: 0 }}>{user.nombre}</p>
+                  <p style={{ padding: "0 16px", fontWeight: 300, color: "#666", margin: 0 }}>{user.tipo?.toLowerCase()}</p>
                 </div>
                 <Dropdown.Divider />
+                {user.tipo === 'ANFITRION' && (
+                  <Dropdown.Item onClick={handleMisAlojamientos}>
+                    Mis alojamientos
+                  </Dropdown.Item>)}
                 <Dropdown.Item onClick={handleMisReservas}>
                   Mis reservas
                 </Dropdown.Item>
