@@ -1,6 +1,6 @@
 export class Foto {
     constructor(descripcion, path) {
-        this.descripcion = descripcion;
+        this.description = descripcion;
         this.path = path;
     }
 }

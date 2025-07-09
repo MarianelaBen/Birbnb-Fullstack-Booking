@@ -9,10 +9,25 @@ export class AlojamientoService {
   }
 
   async create(alojamiento, userId) {
-    const fotos = alojamiento.fotos.map(foto => new Foto(foto.descripcion, foto.path))
-    const direccion = new Direccion({ ...alojamiento.direccion })
-    const _alojamiento = await this.alojamientoRepository.save(new Alojamiento(userId, alojamiento.nombre, alojamiento.descripcion, alojamiento.precioPorNoche, alojamiento.moneda, alojamiento.horarioCheckIn, alojamiento.horarioCheckOut, direccion, alojamiento.cantHuespedesMax, alojamiento.caracteristicas, fotos))
+    const fotos = alojamiento.fotos.map(foto => new Foto(foto.originalname, foto.filename))
+    if (alojamiento.direccion == null || alojamiento.direccion === '') {
+      throw new Error("Direccion inválida")
+    }
+    const direccion = new Direccion(JSON.parse(alojamiento.direccion))
+    const caracteristicas = alojamiento.caracteristicas == null || alojamiento.caracteristicas === '' ? [] : JSON.parse(alojamiento.caracteristicas)
+    const _alojamiento = await this.alojamientoRepository.save(new Alojamiento(userId, alojamiento.nombre, alojamiento.descripcion, alojamiento.precioPorNoche, alojamiento.moneda, alojamiento.horarioCheckIn, alojamiento.horarioCheckOut, direccion, alojamiento.cantHuespedesMax, caracteristicas, fotos))
     return this.toDto(_alojamiento)
+  }
+
+  async update(alojamiento, userId) {
+
+    const _alojamiento = await this.alojamientoRepository.findById(alojamiento.id)
+
+    console.log({ alojamiento, _alojamiento })
+    // const fotos = alojamiento.fotos.map(foto => new Foto(foto.descripcion, foto.path))
+    // const direccion = new Direccion({ ...alojamiento.direccion })
+    // const _alojamiento = await this.alojamientoRepository.save(new Alojamiento(userId, alojamiento.nombre, alojamiento.descripcion, alojamiento.precioPorNoche, alojamiento.moneda, alojamiento.horarioCheckIn, alojamiento.horarioCheckOut, direccion, alojamiento.cantHuespedesMax, alojamiento.caracteristicas, fotos))
+    // return this.toDto(_alojamiento)
   }
 
   async getByUser(userId) {

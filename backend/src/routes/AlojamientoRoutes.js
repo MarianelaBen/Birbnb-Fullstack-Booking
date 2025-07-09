@@ -2,6 +2,7 @@ import { AlojamientoController } from "../controllers/AlojamientoController.js";
 import express, { urlencoded } from "express";
 import { alojamientoExceptionMiddleware } from "../middlewares/alojamientoExceptionMiddleware.js";
 import { validateAnfitrion, validateJwt } from "../middlewares/validateJwt.js";
+import { uploadFotosMiddleware } from "../middlewares/uploadFotosMiddleware.js";
 
 export default function alojamientoRoutes(getController) {
   const router = express.Router();
@@ -30,9 +31,17 @@ export default function alojamientoRoutes(getController) {
     }
   });
 
-  router.post('/alojamientos', validateJwt, validateAnfitrion, async (req, res, next) => {
+  router.post('/alojamientos', validateJwt, validateAnfitrion, uploadFotosMiddleware, async (req, res, next) => {
     try {
       await getController(AlojamientoController).create(req, res, next);
+    } catch (error) {
+      next(error);
+    }
+  })
+
+  router.post('/alojamientos/:id', validateJwt, validateAnfitrion, uploadFotosMiddleware, async (req, res, next) => {
+    try {
+      await getController(AlojamientoController).update(req, res, next);
     } catch (error) {
       next(error);
     }

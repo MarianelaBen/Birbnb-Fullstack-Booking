@@ -8,11 +8,13 @@ import {
     Card
 } from 'react-bootstrap';
 import { Select } from '../../../../components/shared/Select';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { postAlojamiento } from '../api/postAlojamiento';
 
 export const EditAlojamientoPage = () => {
 
     const params = useParams()
+    const navigate = useNavigate()
 
     const alojamientoId = params.id
 
@@ -61,7 +63,46 @@ export const EditAlojamientoPage = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log(formData, caracteriticasSeleccionadas, ciudadSeleccionada, images); // reemplazar con tu lógica
+
+        const _formData = new FormData()
+
+        _formData.append("nombre", formData.nombre)
+        _formData.append("descripcion", formData.descripcion)
+        _formData.append("precioPorNoche", formData.precio)
+        _formData.append("moneda", formData.moneda)
+        _formData.append("horarioCheckIn", formData.checkin)
+        _formData.append("horarioCheckOut", formData.checkout)
+        _formData.append("cantHuespedesMax", formData.huespedes)
+        _formData.append("caracteristicas", JSON.stringify(caracteriticasSeleccionadas))
+        _formData.append("direccion", JSON.stringify({
+            "calle": formData.calle, "altura": formData.altura,
+            ciudad: ciudadSeleccionada
+        }))
+        images.forEach(image => {
+            _formData.append("fotos", image)
+        })
+
+        // const payload = {
+        //     "nombre": formData.nombre,
+        //     "descripcion": formData.descripcion,
+        //     "precioPorNoche": formData.precio,
+        //     "moneda": formData.moneda,
+        //     "horarioCheckIn": formData.checkin,
+        //     "horarioCheckOut": formData.checkout,
+        //     "cantHuespedesMax": formData.huespedes,
+        //     "caracteristicas": caracteriticasSeleccionadas,
+        //     "direccion": {
+        //         "calle": formData.calle, "altura": formData.altura,
+        //         ciudad: ciudadSeleccionada
+        //     },
+        //     "fotos": images
+        // }
+
+        postAlojamiento(_formData, alojamientoId).then(() => {
+            navigate("/me/alojamientos")
+        })
+        // })
+
     };
 
 
@@ -229,13 +270,11 @@ export const EditAlojamientoPage = () => {
     </div>
 }
 
-function getFileDataUrl(file) {
-    var reader = new FileReader();
-    reader.onload = (e) => {
-        var image = document.createElement("img");
-        image.src = e.target.result;
-        document.body.appendChild(image);
-    }
-    // you have to declare the file loading
-    reader.readAsDataURL(file);
+function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
 }
