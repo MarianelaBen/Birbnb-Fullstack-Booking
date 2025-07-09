@@ -139,7 +139,6 @@ export const EditAlojamientoPage = () => {
                     }}>Subir imagen</Button>
                     <div style={{ display: "flex", flexWrap: "wrap", overflowY: "auto", flexBasis: 0, flexGrow: 1, justifyContent: "space-evenly", alignItems: "flex-start", alignContent: "flex-start" }}>
                         {images.map((el, index) => {
-                            console.log(el)
                             return (
                                 <div onClick={() => {
                                     setImages(prev => {

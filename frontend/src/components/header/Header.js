@@ -23,8 +23,6 @@ function Header({ onSearch, filters }) {
 
   const handleClickLogo = () => navigate("/");
 
-  console.log({ user })
-
   return (
     <>
       <header className="header">

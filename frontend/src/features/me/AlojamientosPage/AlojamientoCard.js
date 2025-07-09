@@ -2,7 +2,6 @@ import { Card, CardBody, CardFooter, } from "react-bootstrap"
 import { useNavigate } from "react-router-dom"
 
 export const AlojamientoCard = ({ alojamiento }) => {
-    console.log(alojamiento)
     const navigate = useNavigate()
 
     return <Card onClick={() => {

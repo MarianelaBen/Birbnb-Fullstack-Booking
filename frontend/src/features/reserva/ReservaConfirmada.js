@@ -51,7 +51,6 @@ export function ReservaConfirmada() {
   const handleIrAlInicio = () => {
     navigate('/');
   };
-  console.log({ reserva })
   return (
     <>
       <MenuAccesible items={[
