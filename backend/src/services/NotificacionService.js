@@ -6,7 +6,7 @@ export class NotificacionService {
         this.notificacionRepository = notificacionRepository;
     }
 
-    async findAll({ usuarioId = null, leidas = null, page = 1, limit = 10 }) {
+    async findAll({ usuarioId = null, leidas = null }) {
         // 1) Traer TODAS las notificaciones
         let lista = await this.notificacionRepository.findAll();
 
@@ -22,25 +22,10 @@ export class NotificacionService {
             lista = lista.filter(n => n.leida === leidas);
         }
 
-        // 4) Calcular total **tras** filtros
-        const total = lista.length;
-
-        // 5) Paginación
-        const pageNum = Math.max(Number(page), 1);
-        const limitNum = Math.min(Math.max(Number(limit), 1), 100);
-        const offset = (pageNum - 1) * limitNum;
-        const dataPage = lista.slice(offset, offset + limitNum);
-
-        const total_pages = Math.ceil(total / limitNum);
-
         // 6) DTO
-        const data = dataPage.map(n => this.toDTO(n));
+        const data = lista.map(n => this.toDTO(n));
 
         return {
-            page: pageNum,
-            per_page: limitNum,
-            total,
-            total_pages,
             data
         };
     }

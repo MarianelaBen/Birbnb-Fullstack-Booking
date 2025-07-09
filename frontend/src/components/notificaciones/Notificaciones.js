@@ -1,41 +1,79 @@
 import "./Notificaciones.css"
 import Dropdown from 'react-bootstrap/Dropdown';
 import icon from "./icon/icons8-campana-32.png"
-import { notificaciones as notificacionesMock } from "../../mockData/notificaciones"; 
-import { useState } from "react";
+// import { notificaciones as notificacionesMock } from "../../mockData/notificaciones"; 
+import { useEffect, useMemo, useState } from "react";
+import { getNotifications } from "./api/getNotifications";
+import { readNotification } from "./api/readNotification";
 
-export function Notificaciones(){
-  const [notificaciones, setNotificaciones] = useState(notificacionesMock);
+export function Notificaciones() {
+  const [notificaciones, setNotificaciones] = useState([]);
 
-  const marcarComoLeida = (id) => {
-    setNotificaciones((prev) => prev.filter(noti => noti.id != id));
-  };
+  useEffect(() => {
+    getNotifications().then(res => {
+      console.log({ res })
+      setNotificaciones(res.data)
+    })
+  }, [])
 
-    return(
+  function updateNotification(notification) {
+    setNotificaciones(prev => {
+      const newPrev = JSON.parse(JSON.stringify(notificaciones))
+      const index = newPrev.findIndex(el => el.id === notification.id)
+      if (index != -1) {
+        newPrev.splice(index, 1, notification)
+      }
+      return newPrev
+    })
+  }
+
+  const notificacionesNoLeídas = useMemo(() => notificaciones.filter(el => el.leida === false), [notificaciones])
+  const notificacionesLeidas = useMemo(() => notificaciones.filter(el => el.leida === true), [notificaciones])
+
+  const allNotificaciones = useMemo(() => [...notificacionesNoLeídas, ...notificacionesLeidas], [notificacionesNoLeídas, notificacionesLeidas])
+  return (
     <Dropdown>
       <Dropdown.Toggle variant="success" id="dropdown-basic" className="notificacion-toggle">
         <img
-        src={icon}
-        alt="Notificaciones"
-        className="icono-campana"
+          src={icon}
+          alt="Notificaciones"
+          className="icono-campana"
         >
         </img>
-        {notificaciones.length > 0 && (
-          <span className="badge">{notificaciones.length}</span>
+        {notificacionesNoLeídas.length > 0 && (
+          <span className="badge">{notificacionesNoLeídas.length}</span>
         )}
       </Dropdown.Toggle>
 
       <Dropdown.Menu>
-      {notificaciones.length > 0 ? (
-        notificaciones.map((n) => (
-          <Dropdown.Item key= {n.id} onClick={() => marcarComoLeida(n.id)}>
-            {n.mensaje}
-          </Dropdown.Item>
-        ))
-      ) : (
-        <Dropdown.Item disabled> Por ahora, no hay nada aquí.</Dropdown.Item>
-      )}
+        {allNotificaciones.length > 0 ? (
+          allNotificaciones.map((n) => (
+            <NotificacionItem key={n.id} data={n} updateNotification={updateNotification} />
+          ))
+        ) : (
+          <Dropdown.Item disabled> Por ahora, no hay nada aquí.</Dropdown.Item>
+        )}
       </Dropdown.Menu>
     </Dropdown>
-    );
+  );
+}
+
+const NotificacionItem = ({ data, updateNotification }) => {
+
+  const marcarComoLeida = (id) => {
+    readNotification(id).then(res => {
+      updateNotification(res)
+    })
+  };
+
+  console.log(data)
+  return <Dropdown.Item key={data.id} onClick={() => {
+    if (data.leida === false) {
+      marcarComoLeida(data.id)
+    }
+  }}>
+    <span style={{ fontWeight: data.leida === false ? 600 : 400 }}>
+      {data.mensaje}
+    </span>
+  </Dropdown.Item>
 }

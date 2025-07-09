@@ -127,7 +127,7 @@ export const EditAlojamientoPage = () => {
 
 
     return <div style={{ minHeight: "85vh", padding: "32px" }}>
-        <h1>Crear alojamiento</h1>
+        <h1>{alojamientoId == null ? 'Crear alojamiento' : 'Editar alojamiento'}</h1>
         <Row>
             <Col>
                 <Card style={{ height: "100%", display: "flex", flexDirection: "column" }}>

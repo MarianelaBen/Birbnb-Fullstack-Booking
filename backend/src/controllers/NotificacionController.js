@@ -11,17 +11,12 @@ export class NotificacionController {
   async findAll(req, res, next) {
     try {
       const usuarioId = req.user.id
-      let leidasParam = false;
+      let leidasParam = null;
       if (req.query.leidas === "true") leidasParam = true;
-
-      const page = req.query.page ?? 1;
-      const limit = req.query.limit ?? 10;
 
       const notificacionesPaginadas = await this.notificacionService.findAll({
         usuarioId,
-        leidas: leidasParam,
-        page,
-        limit,
+        leidas: leidasParam
       });
 
       //si no hay datos, lanzo Not Found
