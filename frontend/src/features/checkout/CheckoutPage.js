@@ -65,7 +65,7 @@ export default function CheckoutPage() {
           },
           huespedes: guests
         };
-        const nuevaReserva = await postReserva(reserva);
+       const nuevaReserva = await postReserva(reserva); 
 
         toast.success("Reserva exitosa");
 

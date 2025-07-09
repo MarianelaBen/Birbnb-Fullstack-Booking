@@ -2,9 +2,11 @@ import React, { useState } from "react";
 import "./reservasUsuario.css";
 import { Card, Button, Modal } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
+import { useReservaDelUsuario } from "./hooks/useReservaDelUsuario";
 
 export function ReservasUsuario() {
-  const [reservas, setReservas] = useState([]);
+  const { loading, error, data: reservas} = useReservaDelUsuario();
+  // const { loading, error, data: reserva, anfitrion } = useReserva(id);
   const [showModal, setShowModal] = useState(false);
   const [reservaSeleccionada, setReservaSeleccionada] = useState(null);
   const navigate = useNavigate();
@@ -20,13 +22,13 @@ export function ReservasUsuario() {
     setShowModal(true);
   };
 
-  const handleConfirmarCancel = () => {
+ /* const handleConfirmarCancel = () => {
     setReservas((prev) =>
       prev.filter((r) => r !== reservaSeleccionada)
     );
     setShowModal(false);
     setReservaSeleccionada(null);
-  };
+  };*/
 
   const handleCerrarModal = () => {
     setShowModal(false);
@@ -58,10 +60,11 @@ export function ReservasUsuario() {
   return (
     <>
       <div className="reservas-body">
-        {reservas.length > 0 ? (
+        {reservas  != null ? (
           reservas.map((reserva, idx) => {
             const { alojamiento, rangoFechas, estado } = reserva;
-            const noches = calcularNoches(rangoFechas.desde, rangoFechas.hasta);
+            if(!rangoFechas) {console.log(estado)};
+            const noches = calcularNoches(rangoFechas.fechaInicio, rangoFechas.fechaFin);
             const total = noches * alojamiento.precioPorNoche;
 
             return (
@@ -84,8 +87,8 @@ export function ReservasUsuario() {
                       <div className="info-fechas">
                         <div>
                           <strong>
-                            {new Date(rangoFechas.desde).toLocaleDateString()} –{" "}
-                            {new Date(rangoFechas.hasta).toLocaleDateString()}
+                            {new Date(rangoFechas.fechaInicio).toLocaleDateString()} –{" "}
+                            {new Date(rangoFechas.fechaFin).toLocaleDateString()}
                           </strong>
                         </div>
                         <div>
@@ -145,7 +148,7 @@ export function ReservasUsuario() {
           <Button variant="secondary" onClick={handleCerrarModal}>
             Volver
           </Button>
-          <Button variant="danger" onClick={handleConfirmarCancel}>
+          <Button variant="danger" /*onClick={handleConfirmarCancel}*/>
             Sí, cancelar reserva
           </Button>
         </Modal.Footer>
