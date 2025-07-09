@@ -11,10 +11,12 @@ import { Select } from '../../../../components/shared/Select';
 import { useNavigate, useParams } from 'react-router-dom';
 import { postAlojamiento } from '../api/postAlojamiento';
 import { getAlojamientoById } from '../../../alojamiento/api/getAlojamientoById';
+import { useToast } from '../../../../context/Toast';
 
 export const EditAlojamientoPage = () => {
 
     const params = useParams()
+    const toast = useToast()
     const navigate = useNavigate()
 
     const alojamientoId = params.id
@@ -112,25 +114,12 @@ export const EditAlojamientoPage = () => {
             _formData.append("keep", image.path)
         })
 
-        // const payload = {
-        //     "nombre": formData.nombre,
-        //     "descripcion": formData.descripcion,
-        //     "precioPorNoche": formData.precio,
-        //     "moneda": formData.moneda,
-        //     "horarioCheckIn": formData.checkin,
-        //     "horarioCheckOut": formData.checkout,
-        //     "cantHuespedesMax": formData.huespedes,
-        //     "caracteristicas": caracteriticasSeleccionadas,
-        //     "direccion": {
-        //         "calle": formData.calle, "altura": formData.altura,
-        //         ciudad: ciudadSeleccionada
-        //     },
-        //     "fotos": images
-        // }
-
         postAlojamiento(_formData, alojamientoId).then((res) => {
-            console.log(res)
-            // navigate("/me/alojamientos")
+            toast({
+                type: "success",
+                content: alojamientoId != null ? "Modificado con éxito" : "Creado con éxito"
+            })
+            navigate("/me/alojamientos")
         })
         // })
 
