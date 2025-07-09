@@ -10,6 +10,7 @@ import { ReservasUsuario } from "./features/reserva/ReservasUsuario";
 import { ReservaConfirmada } from './features/reserva/ReservaConfirmada';
 import CheckoutPage from "./features/checkout/CheckoutPage";
 import { AlojamientosPage } from "./features/me/AlojamientosPage";
+import { EditAlojamientoPage } from "./features/me/AlojamientosPage/New";
 
 function App() {
   return (
@@ -27,6 +28,8 @@ function App() {
         </Route>
         <Route path="/me" element={<Layout filters={false} />}>
           <Route path="alojamientos" element={<AlojamientosPage />} />
+          <Route path="alojamientos/new" element={<EditAlojamientoPage />} />
+          <Route path="alojamientos/:id" element={<EditAlojamientoPage />} />
           <Route path="reservas" element={<ReservasUsuario />} />
         </Route>
         <Route path="*" element={<Navigate to={"/"} />} />
