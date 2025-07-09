@@ -1,6 +1,7 @@
 import { Alojamiento } from "../models/entities/Alojamiento.js";
 import { Direccion } from "../models/entities/Direccion.js";
 import { Foto } from "../models/entities/Foto.js";
+import { deleteStaticFile } from "../utils/deleteStaticFile.js";
 
 export class AlojamientoService {
   constructor(alojamientoRepository, usuarioRepo) {
@@ -15,7 +16,19 @@ export class AlojamientoService {
     }
     const direccion = new Direccion(JSON.parse(alojamiento.direccion))
     const caracteristicas = alojamiento.caracteristicas == null || alojamiento.caracteristicas === '' ? [] : JSON.parse(alojamiento.caracteristicas)
-    const _alojamiento = await this.alojamientoRepository.save(new Alojamiento(userId, alojamiento.nombre, alojamiento.descripcion, alojamiento.precioPorNoche, alojamiento.moneda, alojamiento.horarioCheckIn, alojamiento.horarioCheckOut, direccion, alojamiento.cantHuespedesMax, caracteristicas, fotos))
+    const _alojamiento = await this.alojamientoRepository
+      .save(new Alojamiento(
+        userId,
+        alojamiento.nombre,
+        alojamiento.descripcion,
+        alojamiento.precioPorNoche,
+        alojamiento.moneda,
+        alojamiento.horarioCheckIn,
+        alojamiento.horarioCheckOut,
+        direccion,
+        alojamiento.cantHuespedesMax,
+        caracteristicas,
+        fotos))
     return this.toDto(_alojamiento)
   }
 
@@ -23,11 +36,35 @@ export class AlojamientoService {
 
     const _alojamiento = await this.alojamientoRepository.findById(alojamiento.id)
 
-    console.log({ alojamiento, _alojamiento })
-    // const fotos = alojamiento.fotos.map(foto => new Foto(foto.descripcion, foto.path))
-    // const direccion = new Direccion({ ...alojamiento.direccion })
-    // const _alojamiento = await this.alojamientoRepository.save(new Alojamiento(userId, alojamiento.nombre, alojamiento.descripcion, alojamiento.precioPorNoche, alojamiento.moneda, alojamiento.horarioCheckIn, alojamiento.horarioCheckOut, direccion, alojamiento.cantHuespedesMax, alojamiento.caracteristicas, fotos))
-    // return this.toDto(_alojamiento)
+    if (!_alojamiento.anfitrion.equals(userId)) {
+      throw new Error("INVALID OPERATION")
+    }
+    const newFotos = alojamiento.fotos.map(foto => new Foto(foto.originalname, foto.filename))
+    const keepPhotos = _alojamiento.fotos.filter(foto => alojamiento.keep?.includes(foto.path)).map(el => new Foto(el.description, el.path))
+    const deletePhotos = _alojamiento.fotos.filter(foto => !alojamiento.keep?.includes(foto.path))
+    if (alojamiento.direccion == null || alojamiento.direccion === '') {
+      throw new Error("Direccion inválida")
+    }
+    const direccion = new Direccion(JSON.parse(alojamiento.direccion))
+    const caracteristicas = alojamiento.caracteristicas == null || alojamiento.caracteristicas === '' ? [] : JSON.parse(alojamiento.caracteristicas)
+
+    _alojamiento.nombre = alojamiento.nombre;
+    _alojamiento.descripcion = alojamiento.descripcion;
+    _alojamiento.precioPorNoche = alojamiento.precioPorNoche;
+    _alojamiento.moneda = alojamiento.moneda;
+    _alojamiento.horarioCheckIn = alojamiento.horarioCheckIn;
+    _alojamiento.horarioCheckOut = alojamiento.horarioCheckOut;
+    _alojamiento.direccion = direccion;
+    _alojamiento.cantHuespedesMax = alojamiento.cantHuespedesMax;
+    _alojamiento.caracteristicas = caracteristicas;
+    _alojamiento.fotos = [...newFotos, ...keepPhotos];
+
+    _alojamiento.save()
+
+    deletePhotos.forEach(foto => {
+      deleteStaticFile(foto.path)
+    });
+    return this.toDto(_alojamiento)
   }
 
   async getByUser(userId) {

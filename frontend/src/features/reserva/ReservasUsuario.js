@@ -1,12 +1,10 @@
 import React, { useState } from "react";
 import "./reservasUsuario.css";
 import { Card, Button, Modal } from "react-bootstrap";
-import { reservas as reservasIniciales } from "../../mockData/reservas";
 import { useNavigate } from "react-router-dom";
-import { alojamientos } from "../../mockData/alojamientos";
 
 export function ReservasUsuario() {
-  const [reservas, setReservas] = useState(reservasIniciales);
+  const [reservas, setReservas] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [reservaSeleccionada, setReservaSeleccionada] = useState(null);
   const navigate = useNavigate();
@@ -38,19 +36,19 @@ export function ReservasUsuario() {
   // Función para encontrar el alojamiento correspondiente y navegar
   const handleImageClick = (nombreReserva) => {
     // Buscar el alojamiento que coincida con el nombre de la reserva
-    const alojamientoEncontrado = alojamientos.find(
-      (aloj) => aloj.title.toLowerCase().includes(nombreReserva.toLowerCase()) ||
-        nombreReserva.toLowerCase().includes(aloj.title.toLowerCase())
-    );
+    // const alojamientoEncontrado = alojamientos.find(
+    //   (aloj) => aloj.title.toLowerCase().includes(nombreReserva.toLowerCase()) ||
+    //     nombreReserva.toLowerCase().includes(aloj.title.toLowerCase())
+    // );
 
-    if (alojamientoEncontrado) {
-      // Navegar usando el title del alojamiento encontrado
-      navigate(`/alojamiento/${alojamientoEncontrado.title.toLowerCase()}`);
-    } else {
-      console.log("No se encontró el alojamiento correspondiente");
-      // Como fallback, intentar con el nombre original
-      navigate(`/alojamiento/${nombreReserva.toLowerCase()}`);
-    }
+    // if (alojamientoEncontrado) {
+    //   // Navegar usando el title del alojamiento encontrado
+    //   navigate(`/alojamiento/${alojamientoEncontrado.title.toLowerCase()}`);
+    // } else {
+    //   console.log("No se encontró el alojamiento correspondiente");
+    //   // Como fallback, intentar con el nombre original
+    //   navigate(`/alojamiento/${nombreReserva.toLowerCase()}`);
+    // }
   };
 
   // const handleTitleClick = (nombreReserva) => {

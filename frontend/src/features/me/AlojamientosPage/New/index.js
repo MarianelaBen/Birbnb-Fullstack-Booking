@@ -10,6 +10,7 @@ import {
 import { Select } from '../../../../components/shared/Select';
 import { useNavigate, useParams } from 'react-router-dom';
 import { postAlojamiento } from '../api/postAlojamiento';
+import { getAlojamientoById } from '../../../alojamiento/api/getAlojamientoById';
 
 export const EditAlojamientoPage = () => {
 
@@ -23,13 +24,6 @@ export const EditAlojamientoPage = () => {
     const [caracteriticasSeleccionadas, setCaracteristicasSeleccionadas] = useState([])
     const [ciudadSeleccionada, setCiudadSeleccionada] = useState()
 
-    useEffect(() => {
-        fetch("http://localhost:8080/generaldata/paises/6852c769e0971a3dc7ba4798/localidades").then(res => res.json())
-            .then(res => {
-                setCiudades(res.data)
-            })
-    }, [])
-
     const [formData, setFormData] = useState({
         nombre: '',
         descripcion: '',
@@ -41,6 +35,39 @@ export const EditAlojamientoPage = () => {
         calle: '',
         altura: '',
     });
+
+
+    useEffect(() => {
+        fetch("http://localhost:8080/generaldata/paises/6852c769e0971a3dc7ba4798/localidades").then(res => res.json())
+            .then(res => {
+                setCiudades(res.data)
+            })
+    }, [])
+
+    useEffect(() => {
+        if (alojamientoId != null) {
+            getAlojamientoById(alojamientoId).then(res => {
+                const alojamientoData = res.data
+                if (alojamientoData != null) {
+                    setFormData({
+                        nombre: alojamientoData.nombre,
+                        descripcion: alojamientoData.descripcion,
+                        precio: alojamientoData.precioPorNoche,
+                        moneda: alojamientoData.moneda,
+                        checkin: alojamientoData.checkin,
+                        checkout: alojamientoData.checkout,
+                        huespedes: alojamientoData.cantHuespedesMax,
+                        calle: alojamientoData.direccion?.calle,
+                        altura: alojamientoData.direccion?.altura,
+                    })
+                    setCaracteristicasSeleccionadas(alojamientoData.caracteristicas)
+                    setCiudadSeleccionada(alojamientoData.direccion.ciudad)
+                    setImages(alojamientoData.fotos)
+                }
+            })
+        }
+    }, [alojamientoId])
+
 
     const caracteristicasDisponibles = [
         "WIFI",
@@ -78,8 +105,11 @@ export const EditAlojamientoPage = () => {
             "calle": formData.calle, "altura": formData.altura,
             ciudad: ciudadSeleccionada
         }))
-        images.forEach(image => {
+        images.filter(el => el instanceof File).forEach(image => {
             _formData.append("fotos", image)
+        })
+        images.filter(el => typeof el === 'object' && 'path' in el).forEach(image => {
+            _formData.append("keep", image.path)
         })
 
         // const payload = {
@@ -98,8 +128,9 @@ export const EditAlojamientoPage = () => {
         //     "fotos": images
         // }
 
-        postAlojamiento(_formData, alojamientoId).then(() => {
-            navigate("/me/alojamientos")
+        postAlojamiento(_formData, alojamientoId).then((res) => {
+            console.log(res)
+            // navigate("/me/alojamientos")
         })
         // })
 
@@ -118,16 +149,22 @@ export const EditAlojamientoPage = () => {
                         document.getElementById("fileupload")?.click()
                     }}>Subir imagen</Button>
                     <div style={{ display: "flex", flexWrap: "wrap", overflowY: "auto", flexBasis: 0, flexGrow: 1, justifyContent: "space-evenly", alignItems: "flex-start", alignContent: "flex-start" }}>
-                        {images.map((el, index) =>
-                            <div onClick={() => {
-                                setImages(prev => {
-                                    const newPrev = [...prev]
-                                    newPrev.splice(index, 1)
-                                    return newPrev
-                                })
-                            }} style={{ borderRadius: "8px", overflow: "hidden", border: "1px solid lightgray", margin: "4px", width: "200px", height: "200px" }}>
-                                <img style={{ objectFit: "cover", width: "100%", height: "100%" }} src={URL.createObjectURL(el)}></img>
-                            </div>
+                        {images.map((el, index) => {
+                            console.log(el)
+                            return (
+                                <div onClick={() => {
+                                    setImages(prev => {
+                                        const newPrev = [...prev]
+                                        newPrev.splice(index, 1)
+                                        return newPrev
+                                    })
+                                }} style={{ borderRadius: "8px", overflow: "hidden", border: "1px solid lightgray", margin: "4px", width: "200px", height: "200px" }}>
+                                    {typeof el === 'object' && 'path' in el
+                                        ? <img style={{ objectFit: "cover", width: "100%", height: "100%" }} src={`http://localhost:8080/images/${el.path}`}></img>
+                                        : <img style={{ objectFit: "cover", width: "100%", height: "100%" }} src={URL.createObjectURL(el)}></img>}
+
+                                </div>)
+                        }
                         )}
                     </div>
                 </Card>

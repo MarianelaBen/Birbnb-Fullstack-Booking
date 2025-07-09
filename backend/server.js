@@ -1,6 +1,7 @@
 import cors from "cors"
 import cookieParser from "cookie-parser";
 import express from "express";
+import path from "path"
 
 export class Server {
   #controllers = {};
@@ -14,7 +15,14 @@ export class Server {
       origin: 'http://localhost:3000',
       credentials: true
     }));
+    this.#app.get("/healthcheck", (req, res) => {
+      res.json({
+        "status": "ok",
+        "version": "1.0.1"
+      })
+    })
     this.#app.use(express.json());
+    this.#app.use('/images', express.static(path.join(process.cwd(), 'uploads')));
     this.#app.use(cookieParser());
   }
 

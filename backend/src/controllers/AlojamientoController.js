@@ -7,8 +7,6 @@ export class AlojamientoController {
   }
 
   async create(req, res, next) {
-    console.log(req.files)
-    console.log(req.body)
     try {
       const alojamiento = await this.alojamientoService.create({ ...req.body, fotos: req.files }, req.user.id)
       res.send(alojamiento)
@@ -20,7 +18,7 @@ export class AlojamientoController {
 
   async update(req, res, next) {
     try {
-      const alojamiento = await this.alojamientoService.update({ ...req.body }, req.user.id)
+      const alojamiento = await this.alojamientoService.update({ ...req.body, fotos: req.files, id: req.params.id }, req.user.id)
       res.send(alojamiento)
 
     } catch (error) {
