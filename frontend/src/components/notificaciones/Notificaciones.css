@@ -18,3 +18,13 @@
     padding: 4px 6px;
     border-radius: 50%;
 }
+
+.notificacion-toggle{
+    background-color: transparent;
+    border: none;
+}
+
+.notificacion-toggle :hover{
+    background-color: transparent !important;
+    border: none !important;
+}

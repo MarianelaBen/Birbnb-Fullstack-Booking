@@ -32,6 +32,7 @@
 .right{
     display: flex;
     gap: 10px;
+    align-items: center;
 }
 
 .menu-icon{
@@ -50,9 +51,9 @@
     color: #264e8a;
 }
 
-#dropdown-basic{
+#user-menu-dropdown-basic{
     background-color: white;
-    color: var(--azulito);
+    color: var(--azulito) !important;
     font-weight: 700;
     border: none;
         font-size: 25px;

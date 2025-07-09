@@ -33,7 +33,7 @@ export function Notificaciones() {
   const allNotificaciones = useMemo(() => [...notificacionesNoLeídas, ...notificacionesLeidas], [notificacionesNoLeídas, notificacionesLeidas])
   return (
     <Dropdown>
-      <Dropdown.Toggle variant="success" id="dropdown-basic" className="notificacion-toggle">
+      <Dropdown.Toggle variant="none" id="dropdown-basic" className="notificacion-toggle">
         <img
           src={icon}
           alt="Notificaciones"

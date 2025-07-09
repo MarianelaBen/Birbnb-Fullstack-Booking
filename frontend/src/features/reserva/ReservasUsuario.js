@@ -3,10 +3,11 @@ import "./reservasUsuario.css";
 import { Card, Button, Modal } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { useReservaDelUsuario } from "./hooks/useReservaDelUsuario";
+import { deleteReservaById } from "./api/deleteReservaById";
+
 
 export function ReservasUsuario() {
   const { loading, error, data: reservas} = useReservaDelUsuario();
-  // const { loading, error, data: reserva, anfitrion } = useReserva(id);
   const [showModal, setShowModal] = useState(false);
   const [reservaSeleccionada, setReservaSeleccionada] = useState(null);
   const navigate = useNavigate();
@@ -22,40 +23,19 @@ export function ReservasUsuario() {
     setShowModal(true);
   };
 
- /* const handleConfirmarCancel = () => {
+/*  TIRA ERROR POR QUE NO ESTA DEFINIDO EL SET RESERVAS
+  const handleConfirmarCancel = () => {
     setReservas((prev) =>
       prev.filter((r) => r !== reservaSeleccionada)
     );
     setShowModal(false);
     setReservaSeleccionada(null);
-  };*/
-
+  };
+*/
   const handleCerrarModal = () => {
     setShowModal(false);
     setReservaSeleccionada(null);
   };
-
-  // Función para encontrar el alojamiento correspondiente y navegar
-  const handleImageClick = (nombreReserva) => {
-    // Buscar el alojamiento que coincida con el nombre de la reserva
-    // const alojamientoEncontrado = alojamientos.find(
-    //   (aloj) => aloj.title.toLowerCase().includes(nombreReserva.toLowerCase()) ||
-    //     nombreReserva.toLowerCase().includes(aloj.title.toLowerCase())
-    // );
-
-    // if (alojamientoEncontrado) {
-    //   // Navegar usando el title del alojamiento encontrado
-    //   navigate(`/alojamiento/${alojamientoEncontrado.title.toLowerCase()}`);
-    // } else {
-    //   console.log("No se encontró el alojamiento correspondiente");
-    //   // Como fallback, intentar con el nombre original
-    //   navigate(`/alojamiento/${nombreReserva.toLowerCase()}`);
-    // }
-  };
-
-  // const handleTitleClick = (nombreReserva) => {
-  //   handleImageClick(nombreReserva);
-  // };
 
   return (
     <>
@@ -72,11 +52,10 @@ export function ReservasUsuario() {
                 <div
                   className="clickable-card"
                   style={{ cursor: "pointer" }}
-                  onClick={() => handleImageClick(alojamiento.nombre)}
                 >
                   <Card.Img
                     className="card-image-reservas"
-                    src={alojamiento.fotos[0]}
+                    src={alojamiento.fotos[0].path}
                     alt={alojamiento.nombre}
                   />
                   <Card.ImgOverlay className="d-flex flex-column justify-content-between">
