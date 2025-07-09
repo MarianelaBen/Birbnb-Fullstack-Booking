@@ -1,4 +1,5 @@
 import alojamientoRoutes from "./AlojamientoRoutes.js"
+import generalRoutes from "./GeneralRoutes.js";
 import notificacionRoutes from "./NotificacionRoutes.js"
 import reservaRoutes from "./ReservaRoutes.js"
 import usuarioRoutes from "./UsuarioRoutes.js";
@@ -9,6 +10,7 @@ const routes = [
     notificacionRoutes,
     reservaRoutes,
     usuarioRoutes,
+    generalRoutes,
     swaggerRoutes
 ]
 
