@@ -15,7 +15,7 @@ export default function reservaRoutes(getController) {
   const router = express.Router();
 
   // retornamos solo las reservas del usuario. Sería un problema de seguridad si retornamos todas las reservas y filtramos por query param unicamente
-  router.get('/reservas', validateJwt, validateHuesped, async (req, res, next) => {
+  router.get('/reservas', validateJwt, async (req, res, next) => {
     try {
       await getController(ReservaController).findAll(req, res);
     } catch (err) {

@@ -5,7 +5,6 @@ import fs from 'fs';
 
 // Asegurate de que la carpeta 'uploads' exista
 const UPLOADS_DIR = path.join(process.cwd(), 'uploads');
-console.log({ UPLOADS_DIR })
 if (!fs.existsSync(UPLOADS_DIR)) {
     fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }

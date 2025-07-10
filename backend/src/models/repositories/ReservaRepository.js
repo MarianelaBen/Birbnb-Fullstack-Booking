@@ -14,6 +14,13 @@ export class ReservaRepository {
     return reserva;
   }
 
+  async findByUser(id) {
+    const reserva = await ReservaModel.find({
+      huespedReservador: id
+    }).populate('alojamiento')
+    return reserva;
+  }
+
   async findById(id) {
     const reserva = await ReservaModel.findById(id).populate('alojamiento')
     if (!reserva) { throw new ReservaNotFoundError(id) }

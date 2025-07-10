@@ -89,7 +89,7 @@ export class ReservaService {
         const limitNum = Math.max(Number(limit), 1);
 
         // 2) Traer la página correcta
-        const allReservas = await this.reservaRepository.findAll();
+        const allReservas = await this.reservaRepository.findByUser(user);
         let pageReservas = allReservas.slice(
             (pageNum - 1) * limitNum,
             (pageNum - 1) * limitNum + limitNum

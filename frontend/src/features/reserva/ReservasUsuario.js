@@ -4,10 +4,11 @@ import { Card, Button, Modal } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { useReservaDelUsuario } from "./hooks/useReservaDelUsuario";
 import { deleteReservaById } from "./api/deleteReservaById";
+import dayjs from "dayjs";
 
 
 export function ReservasUsuario() {
-  const { loading, error, data: reservas} = useReservaDelUsuario();
+  const { state: { loading, error, data: reservas }, actions: { cancelarReserva } } = useReservaDelUsuario();
   const [showModal, setShowModal] = useState(false);
   const [reservaSeleccionada, setReservaSeleccionada] = useState(null);
   const navigate = useNavigate();
@@ -23,30 +24,35 @@ export function ReservasUsuario() {
     setShowModal(true);
   };
 
-/*  TIRA ERROR POR QUE NO ESTA DEFINIDO EL SET RESERVAS
-  const handleConfirmarCancel = () => {
-    setReservas((prev) =>
-      prev.filter((r) => r !== reservaSeleccionada)
-    );
-    setShowModal(false);
-    setReservaSeleccionada(null);
+  function handleConfirmarCancel() {
+    deleteReservaById(reservaSeleccionada.id).then((res) => {
+      if (res === 204) {
+        cancelarReserva(reservaSeleccionada.id)
+      }
+      setShowModal(false);
+      setReservaSeleccionada(null);
+    })
   };
-*/
+
   const handleCerrarModal = () => {
     setShowModal(false);
     setReservaSeleccionada(null);
   };
 
+
+  console.log(reservaSeleccionada)
   return (
     <>
       <div className="reservas-body">
-        {reservas  != null ? (
+        {reservas != null ? (
           reservas.map((reserva, idx) => {
             const { alojamiento, rangoFechas, estado } = reserva;
-            if(!rangoFechas) {console.log(estado)};
+            if (!rangoFechas) { console.log(estado) };
             const noches = calcularNoches(rangoFechas.fechaInicio, rangoFechas.fechaFin);
-            const total = noches * alojamiento.precioPorNoche;
+            const total = noches * (alojamiento?.precioPorNoche ?? 0);
 
+            if (alojamiento == null) return null
+            const disabled = !dayjs(rangoFechas.fechaInicio).isAfter(dayjs()) || reserva.estado !== "PENDIENTE"
             return (
               <Card key={idx} className="card-reservas bg-dark text-white mb-4">
                 <div
@@ -79,11 +85,14 @@ export function ReservasUsuario() {
                           Total: ${total.toLocaleString()} {alojamiento.moneda}
                         </div>
                         <Button
-                          variant="danger"
+                          disabled={disabled}
+                          variant={!disabled ? "danger" : "dark"}
                           size="sm"
                           onClick={(e) => {
                             e.stopPropagation(); // Esto es para evitar que propague el click
-                            handleCancelarClick(reserva);
+                            if (!disabled) {
+                              handleCancelarClick(reserva);
+                            }
                           }}
                         >
                           Cancelar reserva
@@ -113,11 +122,11 @@ export function ReservasUsuario() {
               ¿Estás seguro que querés cancelar la reserva en{" "}
               <strong>{reservaSeleccionada.alojamiento.nombre}</strong> del{" "}
               {new Date(
-                reservaSeleccionada.rangoFechas.desde
+                reservaSeleccionada.rangoFechas.fechaInicio
               ).toLocaleDateString()}{" "}
               al{" "}
               {new Date(
-                reservaSeleccionada.rangoFechas.hasta
+                reservaSeleccionada.rangoFechas.fechaFin
               ).toLocaleDateString()}
               ?
             </>
@@ -127,7 +136,7 @@ export function ReservasUsuario() {
           <Button variant="secondary" onClick={handleCerrarModal}>
             Volver
           </Button>
-          <Button variant="danger" /*onClick={handleConfirmarCancel}*/>
+          <Button variant="danger" onClick={handleConfirmarCancel}>
             Sí, cancelar reserva
           </Button>
         </Modal.Footer>

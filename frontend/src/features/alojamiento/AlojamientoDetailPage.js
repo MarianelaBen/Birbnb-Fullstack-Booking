@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "./alojamientoDetailPage.css";
 import Container from "react-bootstrap/Container";
@@ -26,6 +26,25 @@ export function AlojamientoDetailPage() {
 
   const alojamiento = useAlojamiento()
 
+  const [ciudades, setCiudades] = useState([])
+
+  const [ciudadName, setCiudadName] = useState('')
+
+  useEffect(() => {
+    fetch("http://localhost:8080/generaldata/paises/6852c769e0971a3dc7ba4798/localidades").then(res => res.json())
+      .then(res => {
+        setCiudades(res.data)
+      })
+  }, [])
+
+  useEffect(() => {
+    if (alojamiento.data?.direccion?.ciudad != null) {
+      const nombre = ciudades.find(el => el.id === alojamiento.data?.direccion?.ciudad)?.nombre
+      setCiudadName(nombre ?? '')
+    }
+  }, [ciudades, alojamiento])
+
+  const direccionQuery = useMemo(() => encodeURIComponent(`${alojamiento.data?.direccion?.calle} ${alojamiento.data?.direccion?.altura}, ${ciudadName}`), [alojamiento.data, ciudadName])
 
   return (
     <>
@@ -51,26 +70,26 @@ export function AlojamientoDetailPage() {
         {alojamiento.loading && <AlojamientoSkeleton />}
         {alojamiento.data != null
           ?
-          <> 
-          <Row className="content-row">
-            <Gallery alojamiento={alojamiento.data} />
-            <Sidebar alojamiento={alojamiento.data} />
-          </Row>
-          <Row>
-          <Col md={7} className="info-col">
-            <Amenities alojamiento={alojamiento.data} />
-            <hr/>
-            <h5>Anfitrión</h5>
-            <Host alojamiento={alojamiento.data} />
-            <hr/>
-            <Comentarios/>
-          </Col>
-          <Col md={3} className="info-col mb-5">
-           <iframe title="mapa" src={`https://www.google.com/maps?q=${encodeURIComponent(alojamiento.data.direccion)}&output=embed`} width="500" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </Col>
-    
-          </Row>
- </>
+          <>
+            <Row className="content-row">
+              <Gallery alojamiento={alojamiento.data} />
+              <Sidebar alojamiento={alojamiento.data} />
+            </Row>
+            <Row>
+              <Col md={7} className="info-col">
+                <Amenities alojamiento={alojamiento.data} />
+                <hr />
+                <h5>Anfitrión</h5>
+                <Host alojamiento={alojamiento.data} />
+                <hr />
+                <Comentarios />
+              </Col>
+              <Col md={3} className="info-col mb-5">
+                <iframe title="mapa" src={`https://www.google.com/maps?q=${direccionQuery}&output=embed`} width="500" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </Col>
+
+            </Row>
+          </>
           : <div>Alojamiento no encontrado</div>}
       </Container>
 
