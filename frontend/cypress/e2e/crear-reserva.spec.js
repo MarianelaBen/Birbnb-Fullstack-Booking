@@ -1,5 +1,6 @@
 describe('E2E crear reserva Test', () => {
     it('Inicio sesion, creo reserva', () => {
+
         cy.visit('http://localhost:3000/?page=1')
 
         cy.contains('button.call-to-action-button', '¡Inicia sesión o registrate!').click()

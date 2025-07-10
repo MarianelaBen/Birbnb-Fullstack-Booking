@@ -19,11 +19,6 @@ export class NotificacionController {
         leidas: leidasParam
       });
 
-      //si no hay datos, lanzo Not Found
-      if (notificacionesPaginadas.data.length === 0) {
-        throw new NotificacionNotFoundError();
-      }
-
       res.json(notificacionesPaginadas);
     } catch (error) {
       next(error);
