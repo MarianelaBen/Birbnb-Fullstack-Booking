@@ -4,6 +4,7 @@ import { rangoFechasSchema } from './rangoFechasSchema.js'
 import { Reserva } from '../entities/Reserva.js'
 import { EstadoReserva } from '../enums/EstadoReserva.js'
 import { cambioEstadoReservaSchema } from './cambioEstadoReservaSchema.js'
+import { fotoSchema } from './fotoSchema.js'
 
 const reservaSchema = new mongoose.Schema({
     fechaAlta: {
@@ -26,6 +27,50 @@ const reservaSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: modelNames.alojamiento,
         required: true
+    },
+    alojamientoSnapshot: {
+        nombre: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        precioPorNoche: {
+            type: Number,
+            required: true,
+            min: 0
+        },
+        moneda: {
+            type: String,
+            required: true,
+            enum: Object.values(Moneda)
+        },
+        foto: fotoSchema,
+        horarioCheckIn: {
+            type: String,
+            required: true,
+            validate: {
+                validator: function (value) {
+                    return /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
+                },
+                message: props => `${props.value} no es una hora váida (hh:mm)`
+            }
+        },
+        horarioCheckOut: {
+            type: String,
+            required: true,
+            validate: {
+                validator: function (value) {
+                    return /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
+                },
+                message: props => `${props.value} no es una hora váida (hh:mm)`
+
+            }
+        },
+        caracteristicas: [{
+            type: String,
+            required: true,
+            enum: Object.values(Caracteristica)
+        }]
     },
     rangoFechas: {
         type: rangoFechasSchema,
