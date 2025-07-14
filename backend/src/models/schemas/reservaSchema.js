@@ -5,6 +5,8 @@ import { Reserva } from '../entities/Reserva.js'
 import { EstadoReserva } from '../enums/EstadoReserva.js'
 import { cambioEstadoReservaSchema } from './cambioEstadoReservaSchema.js'
 import { fotoSchema } from './fotoSchema.js'
+import { Moneda } from "../enums/Moneda.js"
+import { Caracteristica } from "../enums/Caracteristica.js"
 
 const reservaSchema = new mongoose.Schema({
     fechaAlta: {

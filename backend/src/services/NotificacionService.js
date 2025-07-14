@@ -7,15 +7,7 @@ export class NotificacionService {
     }
 
     async findAll({ usuarioId = null, leidas = null }) {
-        // 1) Traer TODAS las notificaciones
-        let lista = await this.notificacionRepository.findAll();
-
-        // 2) Filtrar por usuario, si lo pasaron
-        if (usuarioId != null) {
-            lista = lista.filter(n => {
-                return n.usuario.equals(usuarioId)
-            });
-        }
+        let lista = await this.notificacionRepository.findAllByUser(usuarioId);
 
         // 3) Filtrar por leídas/no leídas, si lo pasaron
         if (leidas != null) {

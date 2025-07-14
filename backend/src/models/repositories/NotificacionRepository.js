@@ -13,6 +13,14 @@ export class NotificacionRepository {
     return notificacion;
   }
 
+  async findAllByUser(userId) {
+    const notificacion = await NotificacionModel.find({
+      usuario: userId
+    });
+
+    return notificacion;
+  }
+
   async findByPage(pageNum, limitNum, userId) {
     const offset = (pageNum - 1) * limitNum;
     const notificaciones = await NotificacionModel

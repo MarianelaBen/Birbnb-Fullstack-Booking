@@ -24,14 +24,14 @@ export function Gallery({ alojamiento }) {
         <Row className="fila">
           {fotos.slice(0, 2).map((foto, i) => (
             <Col tabIndex={0} key={i} onKeyDown={clickOnEnterKeyDown} onClick={() => handleClick(foto.path)}>
-              <img src={foto.path} alt={`foto ${foto.description}`} />
+              <img src={`http://localhost:8080/images/${foto.path}`} alt={`foto ${foto.description}`} />
             </Col>
           ))}
         </Row>
         <Row className="fila">
           {fotos.slice(2).map((foto, i) => (
             <Col tabIndex={0} key={i} onKeyDown={clickOnEnterKeyDown} onClick={() => handleClick(foto.path)}>
-              <img src={foto.path} alt={`foto: ${foto.description}`} />
+              <img src={`http://localhost:8080/images/${foto.path}`} alt={`foto: ${foto.description}`} />
             </Col>
           ))}
         </Row>
@@ -46,7 +46,7 @@ export function Gallery({ alojamiento }) {
       >
         <Modal.Body className="p-0">
           <img
-            src={selectedImage}
+            src={`http://localhost:8080/images/${selectedImage}`}
             alt="ampliada"
             style={{
               width: "100%",

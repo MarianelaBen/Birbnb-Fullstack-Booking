@@ -95,7 +95,7 @@ export function Sidebar({ alojamiento }) {
 
   return (
     <>
-      <Col md={4} className="sidebar-col">
+      <Col md={4} style={{ paddingRight: "none" }} className="sidebar-col">
         <div id="alojamiento_form" className="sidebar">
           {/* Precio y huéspedes */}
           <div className="price-box mb-4">

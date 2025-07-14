@@ -15,7 +15,7 @@ export default function AlojamientoCard({ aAlojamiento }) {
           <div style={{ width: "100%", overflow: "hidden", borderRadius: "8px" }}>
             <img
               style={{ objectFit: "cover", width: "100%" }}
-              src={aAlojamiento.fotos?.[0]?.path}
+              src={`http://localhost:8080/images/${aAlojamiento.fotos?.[0]?.path}`}
               alt={aAlojamiento.fotos?.[0]?.description}
               className="card-image"
             />

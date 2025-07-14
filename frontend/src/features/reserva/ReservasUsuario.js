@@ -40,11 +40,11 @@ export function ReservasUsuario() {
   };
 
 
-  console.log(reservaSeleccionada)
+  console.log(reservas)
   return (
     <>
       <div className="reservas-body">
-        {reservas != null ? (
+        {reservas != null && reservas.length > 0 ? (
           reservas.map((reserva, idx) => {
             const { alojamiento, rangoFechas, estado } = reserva;
             if (!rangoFechas) { console.log(estado) };
@@ -106,7 +106,8 @@ export function ReservasUsuario() {
           })
         ) : (
           <div className="sin-reservas">
-            No tenés reservas.
+            <p>No tenés reservas.</p>
+            <Button style={{ maxWidth: "300px" }} onClick={() => { navigate("/") }}>Mirá los alojamientos disponibles y hacé una reserva</Button>
           </div>
         )}
       </div>

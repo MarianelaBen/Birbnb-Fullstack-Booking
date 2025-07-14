@@ -75,8 +75,8 @@ export function AlojamientoDetailPage() {
               <Gallery alojamiento={alojamiento.data} />
               <Sidebar alojamiento={alojamiento.data} />
             </Row>
-            <Row>
-              <Col md={7} className="info-col">
+            <Row className="alojamiento-detail-datarow">
+              <Col style={{ minWidth: "450px" }}>
                 <Amenities alojamiento={alojamiento.data} />
                 <hr />
                 <h5>Anfitrión</h5>
@@ -84,8 +84,8 @@ export function AlojamientoDetailPage() {
                 <hr />
                 <Comentarios />
               </Col>
-              <Col md={3} className="info-col mb-5">
-                <iframe title="mapa" src={`https://www.google.com/maps?q=${direccionQuery}&output=embed`} width="500" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <Col style={{ minWidth: "450px" }}>
+                <iframe style={{ width: "100%" }} title="mapa" src={`https://www.google.com/maps?q=${direccionQuery}&output=embed`} width="500" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
               </Col>
 
             </Row>

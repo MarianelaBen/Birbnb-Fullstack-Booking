@@ -1,13 +1,13 @@
 .carousel-item {
-    padding: 10px;
+  padding: 10px;
 }
 
 .carousel-item p {
-    font-style: italic;
+  font-style: italic;
 }
 
 .carousel-item a {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .carousel-control-prev,
@@ -16,16 +16,23 @@
   height: 50px;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgba(0, 0, 0, 0.5); /* Fondo redondo */
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Fondo redondo */
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 1; /* Asegurarte de que se vean */
+  opacity: 1;
+  /* Asegurarte de que se vean */
   z-index: 2;
 }
 
 .carousel-control-prev:hover,
 .carousel-control-next:hover {
   background-color: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-inner {
+  width: 80%;
+  margin: auto;
 }

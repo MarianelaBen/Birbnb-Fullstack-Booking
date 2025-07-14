@@ -32,7 +32,7 @@ export default function reservaRoutes(getController) {
   })
 
   // Detalle de una reserva por su ID
-  router.get('/reservas/:id', validateJwt, validateHuesped, async (req, res, next) => {
+  router.get('/reservas/:id', validateJwt, async (req, res, next) => {
     try {
       await getController(ReservaController).findById(req, res);
     } catch (err) {
@@ -41,7 +41,7 @@ export default function reservaRoutes(getController) {
   });
 
   // Crear una nueva reserva
-  router.post('/reservas', validateJwt, validateHuesped, async (req, res, next) => {
+  router.post('/reservas', validateJwt, async (req, res, next) => {
     try {
       await getController(ReservaController).create(req, res);
     } catch (err) {
@@ -59,7 +59,7 @@ export default function reservaRoutes(getController) {
   });
 
   // Actualizar fechas de una reserva existente
-  router.put('/reservas/:id', validateJwt, validateHuesped, async (req, res, next) => {
+  router.put('/reservas/:id', validateJwt, async (req, res, next) => {
     try {
       await getController(ReservaController).update(req, res);
     } catch (err) {
@@ -68,7 +68,7 @@ export default function reservaRoutes(getController) {
   });
 
   // Cancelar/eliminar una reserva
-  router.delete('/reservas/:id', validateJwt, validateHuesped, async (req, res, next) => {
+  router.delete('/reservas/:id', validateJwt, async (req, res, next) => {
     try {
       await getController(ReservaController).delete(req, res);
     } catch (err) {
