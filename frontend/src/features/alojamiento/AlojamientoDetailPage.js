@@ -85,7 +85,7 @@ export function AlojamientoDetailPage() {
                 <Comentarios />
               </Col>
               <Col style={{ minWidth: "450px" }}>
-                <iframe style={{ width: "100%" }} title="mapa" src={`https://www.google.com/maps?q=${direccionQuery}&output=embed`} width="500" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <iframe style={{ width: "100%" }} title="mapa" src={`https://www.google.com/maps?q=${direccionQuery}&output=embed`} width="500" height="450" allowFullscreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
               </Col>
 
             </Row>

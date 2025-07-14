@@ -16,7 +16,7 @@
 .sidebar {
   background-color: #ffffff;
   border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.5);
   padding: 24px 24px 24px 24px;
   display: flex;
   flex-direction: column;
