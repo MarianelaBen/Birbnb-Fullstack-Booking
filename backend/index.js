@@ -68,6 +68,8 @@ routes.forEach(r => {
 server.configureRoutes();
 server.launch();
 
+export {server};
+
 // nodeCron("* * * *", async () => {
 //     reservas = reservaRepo.findAll()
 //     reservas.forEach(reserva => {
