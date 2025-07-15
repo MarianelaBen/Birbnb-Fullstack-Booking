@@ -83,7 +83,7 @@ export function ReservaConfirmada() {
               <div className="reserva-confirmada-detalle">
                 <div className="reserva-imagen-section">
                   <img
-                    src={reserva.alojamiento.fotos?.[0]?.path}
+                    src={`http://localhost:8080/images/${reserva.alojamientoSnapshot.fotos?.[0]?.path}`}
                     alt={reserva.alojamiento.fotos?.[0]?.description || 'Imagen del alojamiento'}
                     className="reserva-confirmada-image"
                   />
@@ -100,7 +100,7 @@ export function ReservaConfirmada() {
 
                     <div className="detalle-item">
                       <span className="detalle-label"> Dirección:</span>
-                      <span className="detalle-valor">{`${reserva.alojamiento?.direccion?.calle} ${reserva.alojamiento?.direccion?.altura}` || 'No especificada'}</span>
+                      <span className="detalle-valor">{`${reserva.alojamientoSnapshot?.direccion?.calle} ${reserva.alojamientoSnapshot?.direccion?.altura}` || 'No especificada'}</span>
                     </div>
 
                     <div className="detalle-item">

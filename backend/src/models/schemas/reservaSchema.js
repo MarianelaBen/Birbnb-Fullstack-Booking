@@ -5,6 +5,7 @@ import { Reserva } from '../entities/Reserva.js'
 import { EstadoReserva } from '../enums/EstadoReserva.js'
 import { cambioEstadoReservaSchema } from './cambioEstadoReservaSchema.js'
 import { fotoSchema } from './fotoSchema.js'
+import { direccionSchema } from './direccionSchema.js'
 import { Moneda } from "../enums/Moneda.js"
 import { Caracteristica } from "../enums/Caracteristica.js"
 
@@ -47,6 +48,7 @@ const reservaSchema = new mongoose.Schema({
             enum: Object.values(Moneda)
         },
         fotos: [fotoSchema],
+        direccion: direccionSchema,
         anfitrion: {
             type: mongoose.Schema.Types.ObjectId,
             ref: modelNames.usuario,

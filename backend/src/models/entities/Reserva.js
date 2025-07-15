@@ -16,6 +16,7 @@ export class Reserva {
         this.alojamiento = alojamiento;
         this.alojamientoSnapshot = {
             horarioCheckOut: alojamiento.horarioCheckOut,
+            direccion: alojamiento.direccion,
             horarioCheckIn: alojamiento.horarioCheckIn,
             moneda: alojamiento.moneda,
             precioPorNoche: alojamiento.precioPorNoche,
