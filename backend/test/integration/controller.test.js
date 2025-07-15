@@ -7,6 +7,7 @@ import { ReservaModel } from '../../src/models/schemas/reservaSchema.js';
 
 const TEST_USER_ID = '685226d2e7ca1224326dd0bd';
 const TEST_ALOJAMIENTO_ID = '685260ebe0971a3dc7ba4793';
+const TEST_ALOJAMIENTO_ID2 = '685260ebe0971a3dc7ba4790';
 
 jest.unstable_mockModule('../../src/middlewares/validateJwt.js', () => ({
   validateJwt: (req, res, next) => {
@@ -34,6 +35,11 @@ beforeAll(async () => {
     await mongoose.connect(process.env.MONGODB_URI);
   }
 });
+
+afterEach(async () => {
+  await ReservaModel.deleteMany({});    //borro las reservas creadas en el test despues del mismo.
+});
+
 
 
 describe('POST /reservas - Crear una reserva', () => {
@@ -92,7 +98,36 @@ describe('POST /reservas - Crear una reserva', () => {
     expect(response.status).toBe(400);
     expect(response.body).toHaveProperty('error', 'Huéspedes inválidos');
   });
-  afterAll(async () => {
-    await mongoose.disconnect();
+  it('debería devolver 400 si el alojamiento ya está reservado en ese rango de fechas', async () => {
+    await request(server.app)
+      .post('/reservas')
+      .send({
+        alojamiento: TEST_ALOJAMIENTO_ID2,
+        rangoFechas: {
+          desde: '2025-07-20',
+          hasta: '2025-07-22'
+        },
+        huespedes: '2'
+      })
+      .expect(200);
+
+    const response = await request(server.app)
+      .post('/reservas')
+      .send({
+        alojamiento: TEST_ALOJAMIENTO_ID2,
+        rangoFechas: {
+          desde: '2025-07-21',
+          hasta: '2025-07-23'
+        },
+        huespedes: '2'
+      });
+
+    expect(response.status).toBe(400);
   });
+
+    afterAll(async () => {
+      await mongoose.disconnect();
+    });
+
+
 });
