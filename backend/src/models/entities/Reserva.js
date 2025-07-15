@@ -41,7 +41,7 @@ export class Reserva {
 
     reservaValida(nuevoRango) {
         return !(
-            this.estado === EstadoReserva.CONFIRMADA &&
+            (this.estado === EstadoReserva.CONFIRMADA || this.estado === EstadoReserva.PENDIENTE) &&
             new RangoFechas(this.rangoFechas.fechaInicio, this.rangoFechas.fechaFin).seSuperponeCon(nuevoRango)
         );
     }

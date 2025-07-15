@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useEffect } from "react";
 import "./sidebar.css";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
 import { Amenities } from "../alojamientos/Amenities";
 import { Host } from "../alojamientos/Host";
 import { moneda } from "../alojamientos/AlojamientoCard";
+//import { reservasExistentes } from "../../features/alojamiento/api/getReservasByAlojamiento"; 
 
 export function Sidebar({ alojamiento }) {
   const navigate = useNavigate();
@@ -15,8 +17,33 @@ export function Sidebar({ alojamiento }) {
   const [huespedes, setHuespedes] = useState(1);
   const [errorMessage, setErrorMessage] = useState("");
   const [showError, setShowError] = useState(false);
+  const [fechasOcupadas, setFechasOcupadas] = useState(new Set());
 
+     /* // Calcular fechas ocupadas cuando cambian las reservas
+  useEffect(() => {
+    const fechasOcupadasSet = new Set();
+    
+    reservasExistentes.forEach(reserva => {
+      // Usar la misma lógica que tu entidad de dominio
+      if (reserva.estado === 'CONFIRMADA' || reserva.estado === 'PENDIENTE') {
+        const fechaInicio = new Date(reserva.rangoFechas.fechaInicio);
+        const fechaFin = new Date(reserva.rangoFechas.fechaFin);
+        
+        // Agregar todas las fechas del rango a la lista de ocupadas
+        const fechaActual = new Date(fechaInicio);
+        while (fechaActual <= fechaFin) {
+          fechasOcupadasSet.add(fechaActual.toISOString().split('T')[0]);
+          fechaActual.setDate(fechaActual.getDate() + 1);
+        }
+      }
+    });
+    
+    setFechasOcupadas(fechasOcupadasSet);
+  }, [reservasExistentes]);
+*/
+  
   if (!alojamiento) return <div>Alojamiento no encontrado</div>;
+
 
   // Obtengo fecha actual
   const getTodayDate = () => {
@@ -92,6 +119,7 @@ export function Sidebar({ alojamiento }) {
       `/reserva/${alojamiento.id}?start=${startDate}&end=${endDate}&guests=${huespedes}`
     );
   };
+
 
   return (
     <>
