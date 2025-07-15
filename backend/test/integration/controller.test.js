@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 import { jest } from "@jest/globals"
 import mongoose from 'mongoose';
+import { ReservaModel } from '../../src/models/schemas/reservaSchema.js';
 
 
 const TEST_USER_ID = '685226d2e7ca1224326dd0bd';
@@ -24,7 +25,7 @@ let request, server;
 
 beforeAll(async () => {
   const supertest = await import('supertest');
-  const appModule = await import('../../index.js'); 
+  const appModule = await import('../../index.js');
 
   request = supertest.default;
   server = appModule.server;
@@ -66,7 +67,14 @@ describe('POST /reservas - Crear una reserva', () => {
       id: expect.any(String),
     });
 
+    const reservaEnMongo = await ReservaModel.findById(response.body.id);
 
+
+    expect(reservaEnMongo).toBeDefined();
+    expect(reservaEnMongo.huespedReservador.toString()).toBe(TEST_USER_ID);
+    expect(reservaEnMongo.alojamiento.toString()).toBe(TEST_ALOJAMIENTO_ID);
+    expect(reservaEnMongo.estado).toBe("PENDIENTE");
+    expect(reservaEnMongo.huespedes).toBe(2);
   });
 
   it('debería devolver 400 si la cantidad de huéspedes no es válida', async () => {
@@ -84,7 +92,6 @@ describe('POST /reservas - Crear una reserva', () => {
     expect(response.status).toBe(400);
     expect(response.body).toHaveProperty('error', 'Huéspedes inválidos');
   });
-
   afterAll(async () => {
     await mongoose.disconnect();
   });
