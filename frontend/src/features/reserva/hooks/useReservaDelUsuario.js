@@ -1,8 +1,8 @@
 import { useEffect, useState, setState } from "react";
 import { getReservas } from "../api/getReservas";
 
-export function useReservaDelUsuario() {
-  const [state, setState] = useState({ loading: true, error: false, data: [] })
+export function useReservaDelUsuario(page) {
+  const [state, setState] = useState({ loading: true, error: false, data: null })
 
 
   function cancelarReserva(reservaID) {
@@ -19,16 +19,15 @@ export function useReservaDelUsuario() {
   useEffect(() => {
     setState({ loading: true, error: false, data: [] });
 
-    getReservas()
+    getReservas(page)
       .then(reservas => {
-        setState({ loading: false, error: false, data: reservas || [] });
-        console.log(reservas);
+        setState({ loading: false, error: false, data: reservas });
       })
       .catch(err => {
         console.error(err);
         setState({ loading: false, error: true, data: [] });
       });
-  }, []);
+  }, [page]);
 
   return { state, actions };
 }

@@ -6,6 +6,7 @@ import { getAlojamientosPaginated } from "./api/getAlojamientosPaginated";
 import {
   useAlojamientos,
   useAlojamientosFilters,
+  useAlojamientosTotalPages,
 } from "../../context/Alojamientos";
 import { MenuAccesible } from "../../components/MenuAccesible";
 import { Pager } from "../../components/Pager";
@@ -14,9 +15,7 @@ import { SkeletonAlojamientos } from "./Skeleton";
 export function HomePage() {
   const [params] = useSearchParams();
 
-  // useEffect(() => {
-  //   setAlojamientos(alojamientosMock);
-  // }, []);
+  const totalPages = useAlojamientosTotalPages()
 
   const alojamientosState = useAlojamientos();
   const [filters, setFilters] = useAlojamientosFilters();
@@ -111,7 +110,7 @@ export function HomePage() {
           <Carousel alojamientos={alojamientosByPage.data} />
         )}
       </main>
-      <Pager />
+      <Pager totalPages={totalPages} />
     </div>
   );
 }
