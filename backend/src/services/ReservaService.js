@@ -29,8 +29,6 @@ export class ReservaService {
     async create(huesped, alojamiento, rangoFechas, huespedes) {
         const _alojamiento = await this.alojamientoRepository.findByIdPopulateReservas(alojamiento)
 
-        console.log(_alojamiento)
-
         if (huespedes > _alojamiento.cantHuespedesMax) {
             throw new Error('cantidad de huespedes excedida')
         }
@@ -61,9 +59,12 @@ export class ReservaService {
             return 'reserva_iniciada';
         }
 
+        const cambioEstado = new CambioEstadoReserva(new Date(), EstadoReserva.CANCELADA, huespedId)
         // Cambio de estado en lugar de borrado
-        reserva.actualizarEstado(new CambioEstadoReserva(new Date(), EstadoReserva.CANCELADA, huespedId))
+        reserva.actualizarEstado(cambioEstado)
+
         await this.reservaRepository.save(reserva);
+
         const newNotification = FactoryNotificacion.crearSegunReserva(reserva)
         this.notificationRepository.save(newNotification)
 
@@ -143,6 +144,7 @@ export class ReservaService {
             huespedes: reserva.huespedes,
             huesped: reserva.huespedReservador,
             alojamiento: reserva.alojamiento,
+            alojamientoSnapshot: reserva.alojamientoSnapshot,
             rangoFechas: reserva.rangoFechas,
             estado: reserva.estado
         }

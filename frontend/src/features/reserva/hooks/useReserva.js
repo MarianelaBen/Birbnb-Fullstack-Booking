@@ -12,7 +12,7 @@ export function useReserva() {
 
     getReservaById(id)
       .then(reserva => {
-        getAnfitrionById(reserva.alojamiento.anfitrion).then(res => {
+        getAnfitrionById(reserva.alojamientoSnapshot.anfitrion).then(res => {
           setState({ loading: false, error: false, data: reserva, anfitrion: res });
         })
       })

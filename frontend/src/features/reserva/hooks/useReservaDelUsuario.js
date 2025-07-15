@@ -6,10 +6,10 @@ export function useReservaDelUsuario() {
 
 
   function cancelarReserva(reservaID) {
-    console.log(reservaID, state.data)
     setState(prev => {
       const newPrev = JSON.parse(JSON.stringify(prev))
-      newPrev.data.find(el => el.id !== reservaID).estado = "CANCELADA"
+      console.log(reservaID, newPrev)
+      newPrev.data.find(el => el.id === reservaID).estado = "CANCELADA"
       return newPrev
     })
   }

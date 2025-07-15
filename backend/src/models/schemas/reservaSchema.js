@@ -46,7 +46,12 @@ const reservaSchema = new mongoose.Schema({
             required: true,
             enum: Object.values(Moneda)
         },
-        foto: fotoSchema,
+        fotos: [fotoSchema],
+        anfitrion: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: modelNames.usuario,
+            required: true
+        },
         horarioCheckIn: {
             type: String,
             required: true,

@@ -46,7 +46,7 @@ export function ReservasUsuario() {
       <div className="reservas-body">
         {reservas != null && reservas.length > 0 ? (
           reservas.map((reserva, idx) => {
-            const { alojamiento, rangoFechas, estado } = reserva;
+            const { alojamientoSnapshot: alojamiento, rangoFechas, estado } = reserva;
             if (!rangoFechas) { console.log(estado) };
             const noches = calcularNoches(rangoFechas.fechaInicio, rangoFechas.fechaFin);
             const total = noches * (alojamiento?.precioPorNoche ?? 0);
@@ -61,7 +61,7 @@ export function ReservasUsuario() {
                 >
                   <Card.Img
                     className="card-image-reservas"
-                    src={alojamiento.fotos[0].path}
+                    src={alojamiento.fotos?.[0]?.path}
                     alt={alojamiento.nombre}
                   />
                   <Card.ImgOverlay className="d-flex flex-column justify-content-between">

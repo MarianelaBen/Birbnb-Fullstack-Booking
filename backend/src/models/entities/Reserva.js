@@ -14,6 +14,16 @@ export class Reserva {
         this.estado = EstadoReserva.PENDIENTE;
         this.huespedReservador = huespedReservador;
         this.alojamiento = alojamiento;
+        this.alojamientoSnapshot = {
+            horarioCheckOut: alojamiento.horarioCheckOut,
+            horarioCheckIn: alojamiento.horarioCheckIn,
+            moneda: alojamiento.moneda,
+            precioPorNoche: alojamiento.precioPorNoche,
+            nombre: alojamiento.nombre,
+            anfitrion: alojamiento.anfitrion,
+            caracteristicas: alojamiento.caracteristicas,
+            fotos: alojamiento.fotos
+        };
         this.rangoFechas = rangoFechas;
         this.precioPorNoche = alojamiento.getPrecioPorNoche();
         this.registroDeCambiosDeEstado = [];
