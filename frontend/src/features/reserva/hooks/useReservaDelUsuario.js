@@ -6,13 +6,21 @@ export function useReservaDelUsuario(page) {
 
 
   function cancelarReserva(reservaID) {
-    setState(prev => {
-      const newPrev = JSON.parse(JSON.stringify(prev))
-      console.log(reservaID, newPrev)
-      newPrev.data.find(el => el.id === reservaID).estado = "CANCELADA"
-      return newPrev
-    })
-  }
+  setState(prev => {
+    const newPrev = JSON.parse(JSON.stringify(prev));
+    const reservasArray = newPrev.data?.data;
+
+    if (Array.isArray(reservasArray)) {
+      const reserva = reservasArray.find(el => el.id === reservaID);
+      if (reserva) {
+        reserva.estado = "CANCELADA";
+      }
+    }
+
+    return newPrev;
+  });
+}
+
 
   const actions = { cancelarReserva }
 

@@ -6,7 +6,7 @@ describe('E2E Login Modal Test', () => {
 
     cy.get('.modal').should('be.visible')
 
-    cy.get('input[name="email"]').type('valen@gmail.com')
+    cy.get('input[name="email"]').type('valen111@gmail.com')
     cy.get('input[name="password"]').type('test')
 
 

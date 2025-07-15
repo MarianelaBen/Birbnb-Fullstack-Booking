@@ -6,7 +6,7 @@ describe('E2E crear reserva Test', () => {
         cy.contains('button.call-to-action-button', '¡Inicia sesión o registrate!').click()
         cy.get('.modal').should('be.visible')
 
-        cy.get('input[name="email"]').type('valen111@gmail.com')
+        cy.get('input[name="email"]').type('valen111@gmail.com') 
         cy.get('input[name="password"]').type('test')
 
 
@@ -33,12 +33,12 @@ describe('E2E crear reserva Test', () => {
 
         cy.get('#fechaStart')
             .click()
-            .type('2025-07-10')
+            .type('2025-07-24')
 
 
         cy.get('#fechaEnd')
             .click()
-            .type('2025-07-20')
+            .type('2025-07-25')
 
 
         cy.get('.botonDeReservar').should('be.visible').click()
