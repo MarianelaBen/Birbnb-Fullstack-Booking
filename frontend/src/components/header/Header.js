@@ -65,12 +65,12 @@ function Header({ onSearch, filters }) {
           </div>
         )}
         <div className="header-section right">
-          {isAuthenticated ? (
+          {isAuthenticated && !!user ? (
             <Notificaciones></Notificaciones>
           ) :
             <></>
           }
-          {!isAuthenticated ? (
+          {!user ? (
             <Button className="call-to-action-button" onClick={handleAuthClick}>
               ¡Inicia sesión o registrate!
             </Button>

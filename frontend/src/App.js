@@ -11,8 +11,11 @@ import { ReservaConfirmada } from './features/reserva/ReservaConfirmada';
 import CheckoutPage from "./features/checkout/CheckoutPage";
 import { AlojamientosPage } from "./features/me/AlojamientosPage";
 import { EditAlojamientoPage } from "./features/me/AlojamientosPage/New";
+import { useAuth } from "./context/Auth";
 
 function App() {
+
+  const { isAuthenticated } = useAuth()
   return (
     <BrowserRouter>
       <Routes>
@@ -20,20 +23,23 @@ function App() {
           <Route index element={<HomePage />} />
         </Route>
         <Route path="/reserva" element={<Layout filters={false} />}>
-          <Route path="" element={<FormularioReserva />} />
+          {/* <Route path="" element={<FormularioReserva />} /> */}
           <Route path=":id" element={<CheckoutPage />} />
         </Route>
         <Route path="/alojamientos" element={<Layout filters={false} />}>
           <Route path=":id" element={<AlojamientoDetailPage />} />
         </Route>
-        <Route path="/me" element={<Layout filters={false} />}>
-          <Route path="alojamientos" element={<AlojamientosPage />} />
-          <Route path="alojamientos/new" element={<EditAlojamientoPage />} />
-          <Route path="alojamientos/:id" element={<EditAlojamientoPage />} />
-          <Route path="reservas" element={<ReservasUsuario />} />
-        </Route>
+        {isAuthenticated && (<>
+          <Route path="/me" element={<Layout filters={false} />}>
+            <Route path="alojamientos" element={<AlojamientosPage />} />
+            <Route path="alojamientos/new" element={<EditAlojamientoPage />} />
+            <Route path="alojamientos/:id" element={<EditAlojamientoPage />} />
+            <Route path="reservas" element={<ReservasUsuario />} />
+          </Route>
+          <Route path="/reserva-confirmada/:id" element={<ReservaConfirmada />} />
+        </>
+        )}
         <Route path="*" element={<Navigate to={"/"} />} />
-        <Route path="/reserva-confirmada/:id" element={<ReservaConfirmada />} />
       </Routes>
     </BrowserRouter>
   );

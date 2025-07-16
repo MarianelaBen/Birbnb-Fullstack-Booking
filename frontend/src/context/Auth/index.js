@@ -14,6 +14,7 @@ export function AuthProvider({ children }) {
   // user = null | { nombre, email, tipo }
   const addToast = useToast()
   const [user, setUser] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(typeof getCookie("com.birbnb.auth") === "string")
 
   useEffect(() => {
     const controller = new AbortController()
@@ -23,11 +24,17 @@ export function AuthProvider({ children }) {
       getuserdata({ signal })
         .then(res => {
           setUser(res.data)
+          setIsAuthenticated(true)
         })
         .catch(err => {
-          if (err.name !== 'ERR_CANCELED') { setUser(null) }
+          if (err.code !== 'ERR_CANCELED') {
+            setUser(null);
+            setIsAuthenticated(false);
+          }
           console.error(err)
         })
+    } else {
+      setIsAuthenticated(false)
     }
     return () => {
       controller.abort()
@@ -60,6 +67,7 @@ export function AuthProvider({ children }) {
         tipo: res.data.tipo,
         id: res.data.id,
       })
+      setIsAuthenticated(true)
     }).catch((err) => {
       addToast({
         title: "Error",
@@ -67,6 +75,7 @@ export function AuthProvider({ children }) {
         durationMs: 3000,
         type: "danger"
       })
+      setIsAuthenticated(false)
       setUser(null)
       callback(false)
     })
@@ -78,6 +87,7 @@ export function AuthProvider({ children }) {
     logoutUser().then((res) => {
       if (res.status === 200) {
         setUser(null);
+        setIsAuthenticated(false)
         addToast({
           title: "",
           content: "Sesión cerrada exitosamente",
@@ -102,6 +112,7 @@ export function AuthProvider({ children }) {
       if (callback != null) {
         callback(true)
       }
+      setIsAuthenticated(true)
       setUser({
         nombre: res.data.nombre,
         email: res.data.email,
@@ -115,6 +126,7 @@ export function AuthProvider({ children }) {
         durationMs: 3000,
         type: "danger"
       })
+      setIsAuthenticated(false)
       setUser(null)
       if (callback != null) {
         callback(false)
@@ -127,7 +139,7 @@ export function AuthProvider({ children }) {
       signUp,
       login,
       user,
-      isAuthenticated: !!user,
+      isAuthenticated,
       signOut
     }}>
       {children}
