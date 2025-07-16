@@ -57,6 +57,3 @@ export function useFetchState() {
 
     return { state, actions: { startError, startLoading, receiveData } }
 }
-
-
-useFetchState
