@@ -147,7 +147,6 @@ export class AlojamientoService {
   async getUnavailableDates(id) {
     const reservas = await this.reservaRepository.findByAlojamientoId(id)
 
-    console.log(reservas.map(el => el.rangoFechas))
     if (Array.isArray(reservas)) {
       return reservas.map(el => [el.rangoFechas.fechaInicio, el.rangoFechas.fechaFin])
     } else {

@@ -99,8 +99,6 @@ export class AlojamientoController {
     }
     const dates = await this.alojamientoService.getUnavailableDates(id)
 
-    console.log(dates)
-
     res.send({ res: "ok", data: dates })
   }
 }
