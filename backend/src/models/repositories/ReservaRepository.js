@@ -27,6 +27,14 @@ export class ReservaRepository {
     return reserva;
   }
 
+  async findByAlojamientoId(alojamientoId) {
+    const reservas = await ReservaModel.find({
+      alojamiento: alojamientoId
+    })
+
+    return reservas
+  }
+
   async findByIdPopulatedAlojamiento(id) {
     const reserva = await ReservaModel.findById(id).populate({
       path: 'alojamiento',

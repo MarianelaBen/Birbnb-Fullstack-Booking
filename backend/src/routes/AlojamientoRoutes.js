@@ -31,6 +31,14 @@ export default function alojamientoRoutes(getController) {
     }
   });
 
+  router.get("/alojamientos/:id/unavailable-dates", async (req, res, next) => {
+    try {
+      await getController(AlojamientoController).getAlreadyRentedDatesIntervals(req, res, next);
+    } catch (error) {
+      next(error);
+    }
+  });
+
   router.post('/alojamientos', validateJwt, validateAnfitrion, uploadFotosMiddleware, async (req, res, next) => {
     try {
       await getController(AlojamientoController).create(req, res, next);

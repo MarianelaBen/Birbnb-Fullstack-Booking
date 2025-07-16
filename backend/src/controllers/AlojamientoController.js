@@ -91,4 +91,16 @@ export class AlojamientoController {
       next(error);
     }
   }
+
+  async getAlreadyRentedDatesIntervals(req, res, next) {
+    const id = req.params.id;
+    if (!id) {
+      return res.status(400).send({ res: "err", code: "MISSING_PARAMS" })
+    }
+    const dates = await this.alojamientoService.getUnavailableDates(id)
+
+    console.log(dates)
+
+    res.send({ res: "ok", data: dates })
+  }
 }

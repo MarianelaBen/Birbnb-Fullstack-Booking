@@ -4,9 +4,10 @@ import { Foto } from "../models/entities/Foto.js";
 import { deleteStaticFile } from "../utils/deleteStaticFile.js";
 
 export class AlojamientoService {
-  constructor(alojamientoRepository, usuarioRepo) {
+  constructor(alojamientoRepository, usuarioRepo, reservaRepo) {
     this.alojamientoRepository = alojamientoRepository;
     this.usuarioRepository = usuarioRepo;
+    this.reservaRepository = reservaRepo;
   }
 
   async create(alojamiento, userId) {
@@ -141,6 +142,17 @@ export class AlojamientoService {
       total_pages,
       data: alojamientos.map((a) => this.toDto(a)),
     };
+  }
+
+  async getUnavailableDates(id) {
+    const reservas = await this.reservaRepository.findByAlojamientoId(id)
+
+    console.log(reservas.map(el => el.rangoFechas))
+    if (Array.isArray(reservas)) {
+      return reservas.map(el => [el.rangoFechas.fechaInicio, el.rangoFechas.fechaFin])
+    } else {
+      return []
+    }
   }
 
   toDto(alojamiento, anfitrion = null) {

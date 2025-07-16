@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect } from "react";
 import "./sidebar.css";
@@ -8,47 +8,35 @@ import { Amenities } from "../alojamientos/Amenities";
 import { Host } from "../alojamientos/Host";
 import { moneda } from "../alojamientos/AlojamientoCard";
 import { useFetchState } from "../../hooks/useFetchState.js";
+import DatePicker from "../DatePicker.js";
+import DateRangePicker from "../DateRangePicker.js";
+import dayjs from "dayjs";
+import axios from "axios";
 //import { reservasExistentes } from "../../features/alojamiento/api/getReservasByAlojamiento"; 
 
 
 
 export function Sidebar({ alojamiento }) {
   const navigate = useNavigate();
-  const { title } = useParams();
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [huespedes, setHuespedes] = useState(1);
   const [errorMessage, setErrorMessage] = useState("");
   const [showError, setShowError] = useState(false);
-  const [fechasOcupadas, setFechasOcupadas] = useState(new Set());
+  const [fechasOcupadas, setFechasOcupadas] = useState([]);
   const { state: fetchState, actions } = useFetchState();
   const { loading } = fetchState;
 
-  /* // Calcular fechas ocupadas cuando cambian las reservas
-useEffect(() => {
- const fechasOcupadasSet = new Set();
- 
- reservasExistentes.forEach(reserva => {
-   // Usar la misma lógica que tu entidad de dominio
-   if (reserva.estado === 'CONFIRMADA' || reserva.estado === 'PENDIENTE') {
-     const fechaInicio = new Date(reserva.rangoFechas.fechaInicio);
-     const fechaFin = new Date(reserva.rangoFechas.fechaFin);
-     
-     // Agregar todas las fechas del rango a la lista de ocupadas
-     const fechaActual = new Date(fechaInicio);
-     while (fechaActual <= fechaFin) {
-       fechasOcupadasSet.add(fechaActual.toISOString().split('T')[0]);
-       fechaActual.setDate(fechaActual.getDate() + 1);
-     }
-   }
- });
- 
- setFechasOcupadas(fechasOcupadasSet);
-}, [reservasExistentes]);
-*/
 
-  if (!alojamiento) return <div>Alojamiento no encontrado</div>;
-
+  useEffect(() => {
+    axios.get(`http://localhost:8080/alojamientos/${alojamiento.id}/unavailable-dates`).then(res => {
+      if (res.status === 200) {
+        setFechasOcupadas(res.data.data);
+      }
+    }).catch(function (error) {
+      console.error(error);
+    });
+  }, [alojamiento])
 
   // Obtengo fecha actual
   const getTodayDate = () => {
@@ -57,17 +45,13 @@ useEffect(() => {
   };
 
   const handleStartDateChange = (e) => {
-    const selectedStartDate = e.target.value;
+    const selectedStartDate = e;
     setStartDate(selectedStartDate);
-
-    // Si la fecha de salida es anterior a la nueva fecha de llegada, resetearla
-    if (endDate && endDate <= selectedStartDate) {
-      setEndDate("");
-    }
+    setEndDate("");
   };
 
   const handleEndDateChange = (e) => {
-    setEndDate(e.target.value);
+    setEndDate(e);
   };
 
   const handleReserve = () => {
@@ -125,6 +109,18 @@ useEffect(() => {
     );
   };
 
+  const rangoFechasOcupadas = useMemo(() => (
+    fechasOcupadas?.map(el => ({ start: new Date(el[0].split("T")[0]), end: new Date(el[1].split("T")[0]) })) ?? []
+  ), [fechasOcupadas])
+
+  const maxDate = useMemo(() => startDate != null
+    ? rangoFechasOcupadas.reduce((prev, rango) => {
+      if (prev == null && new Date(startDate).getTime() < rango.start.getTime()) return rango.start
+      if (prev != null && rango.start.getTime() < prev.getTime() && new Date(startDate).getTime() < rango.start.getTime()) return rango.start
+    }, null)
+    : undefined, [startDate, rangoFechasOcupadas])
+
+  if (!alojamiento) return <div>Alojamiento no encontrado</div>;
 
   return (
     <>
@@ -143,21 +139,16 @@ useEffect(() => {
             {/* Fechas de reserva */}
             <Form.Group controlId="fechaStart" className="mb-3">
               <Form.Label>Fecha de llegada</Form.Label>
-              <Form.Control
-                type="date"
-                value={startDate}
-                min={getTodayDate()} // No puede ser anterior a hoy
-                onChange={handleStartDateChange}
-              />
+              <DatePicker disabledDatesIntervals={rangoFechasOcupadas} value={startDate} minDate={getTodayDate()} setValue={handleStartDateChange} />
             </Form.Group>
 
             <Form.Group controlId="fechaEnd" className="mb-3">
               <Form.Label>Fecha de salida</Form.Label>
-              <Form.Control
-                type="date"
+              <DateRangePicker
+                fechaInicio={startDate}
+                fechaMaxima={maxDate}
+                setValue={handleEndDateChange}
                 value={endDate}
-                min={startDate || getTodayDate()} // No puede ser anterior a la fecha de llegada (o hoy si no hay fecha de llegada)
-                onChange={handleEndDateChange}
               />
             </Form.Group>
 

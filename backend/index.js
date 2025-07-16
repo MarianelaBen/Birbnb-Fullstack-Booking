@@ -41,7 +41,7 @@ const reservaRepo = new ReservaRepository();
 const usuarioRepo = new UsuariosRepository();
 const generalRepo = new GeneralDataRepository();
 
-const alojamientoService = new AlojamientoService(alojamientoRepo, usuarioRepo);
+const alojamientoService = new AlojamientoService(alojamientoRepo, usuarioRepo, reservaRepo);
 const notificacionService = new NotificacionService(notificacionRepo);
 const reservaService = new ReservaService(reservaRepo, alojamientoRepo, notificacionRepo);
 const usuarioService = new UsuarioService(usuarioRepo);
@@ -68,7 +68,7 @@ routes.forEach(r => {
 server.configureRoutes();
 server.launch();
 
-export {server};
+export { server };
 
 // nodeCron("* * * *", async () => {
 //     reservas = reservaRepo.findAll()
