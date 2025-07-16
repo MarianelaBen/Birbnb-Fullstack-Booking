@@ -11,7 +11,6 @@ export function Notificaciones() {
 
   useEffect(() => {
     getNotifications().then(res => {
-      console.log({ res })
       setNotificaciones(res.data)
     })
   }, [])
@@ -66,7 +65,6 @@ const NotificacionItem = ({ data, updateNotification }) => {
     })
   };
 
-  console.log(data)
   return <Dropdown.Item key={data.id} onClick={() => {
     if (data.leida === false) {
       marcarComoLeida(data.id)

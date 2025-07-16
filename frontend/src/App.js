@@ -12,6 +12,8 @@ import CheckoutPage from "./features/checkout/CheckoutPage";
 import { AlojamientosPage } from "./features/me/AlojamientosPage";
 import { EditAlojamientoPage } from "./features/me/AlojamientosPage/New";
 import { useAuth } from "./context/Auth";
+import { AdminLayout } from "./features/admin/pages/AdminLayout";
+import { AdminReservasPage } from "./features/admin/pages/AdminReservas";
 
 function App() {
 
@@ -31,9 +33,13 @@ function App() {
         </Route>
         {isAuthenticated && (<>
           <Route path="/me" element={<Layout filters={false} />}>
-            <Route path="alojamientos" element={<AlojamientosPage />} />
-            <Route path="alojamientos/new" element={<EditAlojamientoPage />} />
-            <Route path="alojamientos/:id" element={<EditAlojamientoPage />} />
+            <Route path="admin" element={<AdminLayout />}>
+              <Route path="dashboard" element={<AlojamientosPage />} />
+              <Route path="reservas" element={<AdminReservasPage />} />
+              <Route path="alojamientos" element={<AlojamientosPage />} />
+              <Route path="alojamientos/new" element={<EditAlojamientoPage />} />
+              <Route path="alojamientos/:id" element={<EditAlojamientoPage />} />
+            </Route>
             <Route path="reservas" element={<ReservasUsuario />} />
           </Route>
           <Route path="/reserva-confirmada/:id" element={<ReservaConfirmada />} />

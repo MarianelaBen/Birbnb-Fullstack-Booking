@@ -13,7 +13,6 @@ export const MenuAccesible = ({
     useEffect(() => {
         if (menu != null) {
             window.addEventListener('keydown', (e) => {
-                // console.log(e.target, menu, menu.contains(e.target))
                 if (menu.contains(e.target)) {
                     if (e.key === 'ArrowDown') {
                         e.preventDefault();

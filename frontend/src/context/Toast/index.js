@@ -42,7 +42,10 @@ export const ToastContextProvider = ({ children }) => {
                         bg={(el.type ?? "primary").toLowerCase()}
                         key={el.id}
                     >
-                        <Toast.Body>
+                        {el.title && <Toast.Header>
+                            {el.title}
+                        </Toast.Header>}
+                        <Toast.Body className='text-white'>
                             {el.content}
                         </Toast.Body>
                     </Toast>

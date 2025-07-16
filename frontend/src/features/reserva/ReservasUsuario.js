@@ -62,7 +62,6 @@ export function ReservasUsuario() {
           <>
             {reservas.map((reserva, idx) => {
               const { alojamientoSnapshot: alojamiento, rangoFechas, estado } = reserva;
-              if (!rangoFechas) { console.log(estado) };
               const noches = calcularNoches(rangoFechas.fechaInicio, rangoFechas.fechaFin);
               const total = noches * (alojamiento?.precioPorNoche ?? 0);
 

@@ -8,9 +8,9 @@ import { moneda } from '../../components/alojamientos/AlojamientoCard';
 import { useAuth } from '../../context/Auth';
 import { MenuAccesible } from '../../components/MenuAccesible';
 import { postReserva } from '../reserva/api/postReserva';
-import { toast } from "react-toastify";
 
 import { useFetchState } from "../../hooks/useFetchState.js";
+import { useToast } from '../../context/Toast/index.js';
 
 
 
@@ -38,7 +38,7 @@ export default function CheckoutPage() {
     setShowAuth(false)
   }
 
-  // const addToast = useToast()
+  const addToast = useToast()
 
 
   useEffect(() => {
@@ -81,18 +81,20 @@ export default function CheckoutPage() {
 
       const nuevaReserva = await postReserva(reserva);
       actions.receiveData(nuevaReserva);
-
-      toast.success("Reserva exitosa");
-
-      setTimeout(() => {
-        navigate(
-          `/reserva-confirmada/${nuevaReserva.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
-          { replace: true }
-        );
-      }, 2000);
+      // addToast({
+      //   type: "success",
+      //   title: "Reserva exitosa"
+      // });
+      navigate(
+        `/reserva-confirmada/${nuevaReserva.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
+        { replace: true }
+      );
     } catch (error) {
       actions.startError();
-      toast.error("No se pudo completar la reserva");
+      addToast({
+        type: "danger",
+        content: "No se pudo completar la reserva"
+      })
     }
   };
 

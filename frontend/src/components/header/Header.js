@@ -19,7 +19,7 @@ function Header({ onSearch, filters }) {
   const handleAuthClick = () => setShowAutenticacion(true);
   const handleCloseAutenticacion = () => setShowAutenticacion(false);
   const handleMisReservas = () => navigate("/me/reservas");
-  const handleMisAlojamientos = () => navigate("/me/alojamientos");
+  const handleMisAlojamientos = () => navigate("/me/admin/alojamientos");
 
   const handleClickLogo = () => navigate("/");
 
