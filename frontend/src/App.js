@@ -14,6 +14,7 @@ import { EditAlojamientoPage } from "./features/me/AlojamientosPage/New";
 import { useAuth } from "./context/Auth";
 import { AdminLayout } from "./features/admin/pages/AdminLayout";
 import { AdminReservasPage } from "./features/admin/pages/AdminReservas";
+import { AdminDashboard } from "./features/admin/pages/AdminDashboard";
 
 function App() {
 
@@ -34,7 +35,7 @@ function App() {
         {isAuthenticated && (<>
           <Route path="/me" element={<Layout filters={false} />}>
             <Route path="admin" element={<AdminLayout />}>
-              <Route path="dashboard" element={<AlojamientosPage />} />
+              <Route path="dashboard" element={<AdminDashboard />} />
               <Route path="reservas" element={<AdminReservasPage />} />
               <Route path="alojamientos" element={<AlojamientosPage />} />
               <Route path="alojamientos/new" element={<EditAlojamientoPage />} />

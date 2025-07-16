@@ -19,7 +19,7 @@ function Header({ onSearch, filters }) {
   const handleAuthClick = () => setShowAutenticacion(true);
   const handleCloseAutenticacion = () => setShowAutenticacion(false);
   const handleMisReservas = () => navigate("/me/reservas");
-  const handleMisAlojamientos = () => navigate("/me/admin/alojamientos");
+  const handleDashboard = () => navigate("/me/admin/dashboard");
 
   const handleClickLogo = () => navigate("/");
 
@@ -86,8 +86,8 @@ function Header({ onSearch, filters }) {
                 </div>
                 <Dropdown.Divider />
                 {user.tipo === 'ANFITRION' && (
-                  <Dropdown.Item onClick={handleMisAlojamientos}>
-                    Mis alojamientos
+                  <Dropdown.Item onClick={handleDashboard}>
+                    Dashboard de anfitrión
                   </Dropdown.Item>)}
                 <Dropdown.Item onClick={handleMisReservas}>
                   Mis reservas

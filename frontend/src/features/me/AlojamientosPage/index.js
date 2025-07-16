@@ -2,26 +2,13 @@ import React, { useEffect, useState } from "react"
 import { getMyAlojamientos } from "./api/getMyAlojamientos"
 import { Button, Spinner } from "react-bootstrap"
 import { AlojamientoCard } from "./AlojamientoCard"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useOutletContext } from "react-router-dom"
 
 export const AlojamientosPage = () => {
 
+    const { alojamientosState: state } = useOutletContext()
+
     const navigate = useNavigate()
-
-    const [state, setState] = useState({
-        loading: false,
-        data: null,
-        error: null
-    })
-
-    useEffect(() => {
-        setState(prev => ({ ...prev, loading: true }))
-        getMyAlojamientos().then((res) => {
-            setState(() => ({ loading: false, error: null, data: res.data }))
-        }).catch(() => {
-            setState(() => ({ loading: false, error: true, data: null }))
-        })
-    }, [])
 
     return (
         <>

@@ -4,25 +4,13 @@ import { useFetchState } from "../../../hooks/useFetchState"
 import { Loader } from "../../../components/shared/Loader"
 import { Button, Modal, ModalBody, Spinner } from "react-bootstrap"
 import dayjs from "dayjs"
+import { useOutletContext } from "react-router-dom"
 
 export const AdminReservasPage = () => {
 
-    const {
-        actions, state
-    } = useFetchState()
+    const { reservasState: state, reservasActions: actions, controllers: { getReservas } } = useOutletContext()
 
     const [openReserva, setOpenReserva] = useState(null)
-
-    function fetchData() {
-        actions.startLoading()
-        axios.get("http://localhost:8080/reservas/admin?page=2", { withCredentials: true }).then(res => {
-            if (res.status === 200) {
-                actions.receiveData(res.data)
-            } else {
-                actions.startError()
-            }
-        })
-    }
 
     function confirmReserva(reservaId) {
         const newState = JSON.parse(JSON.stringify(state.data ?? []))
@@ -32,10 +20,6 @@ export const AdminReservasPage = () => {
         }
         actions.receiveData(newState)
     }
-
-    useEffect(() => {
-        fetchData()
-    }, [])
 
     const openReservaData = useMemo(() => state.data?.find(reserva => reserva._id === openReserva), [openReserva, state.data])
 
@@ -47,7 +31,7 @@ export const AdminReservasPage = () => {
             {state.loading && <Loader />}
             {state.error && <div>
                 Ups! Ocurrió un error...
-                <Button onClick={fetchData}>Intente nuevamente</Button>
+                <Button onClick={getReservas}>Intente nuevamente</Button>
             </div>}
             {!state.error && !state.loading && state.data != null && (
                 <table style={{ verticalAlign: "middle" }} className="table">
@@ -87,6 +71,9 @@ export const AdminReservasPage = () => {
             {openReservaData != null && <Modal show={openReserva} onHide={() => { setOpenReserva(null) }} centered>
                 <Modal.Header>
                     <span className="fw-bold">{openReservaData.alojamientoSnapshot.nombre}</span>
+                    <Button onClick={() => {
+                        getReservas()
+                    }}>Actualizar</Button>
                     {/* <span>{dayjs(openReservaData.rangoFechas.fechaInicio).format("DD/MM/YYYY")} - {dayjs(openReservaData.rangoFechas.fechaFin).format("DD/MM/YYYY")}</span> */}
                 </Modal.Header>
                 <ModalBody>
@@ -118,7 +105,7 @@ const ConfirmButton = ({ reservaId, confirmStatusReserva }) => {
         })
     }
 
-    return (<Button onClick={() => confirmReserva}>
+    return (<Button onClick={() => confirmReserva()}>
         {loading ? <Spinner></Spinner> : "Confirmar"}
     </Button>)
 }

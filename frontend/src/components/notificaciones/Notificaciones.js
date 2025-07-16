@@ -5,6 +5,7 @@ import icon from "./icon/icons8-campana-32.png"
 import { useEffect, useMemo, useState } from "react";
 import { getNotifications } from "./api/getNotifications";
 import { readNotification } from "./api/readNotification";
+import { useNavigate } from "react-router-dom";
 
 export function Notificaciones() {
   const [notificaciones, setNotificaciones] = useState([]);
@@ -44,7 +45,7 @@ export function Notificaciones() {
         )}
       </Dropdown.Toggle>
 
-      <Dropdown.Menu>
+      <Dropdown.Menu style={{ maxHeight: '250px', overflowY: 'auto', overflowX: "hidden" }}>
         {allNotificaciones.length > 0 ? (
           allNotificaciones.map((n) => (
             <NotificacionItem key={n.id} data={n} updateNotification={updateNotification} />
@@ -59,6 +60,8 @@ export function Notificaciones() {
 
 const NotificacionItem = ({ data, updateNotification }) => {
 
+  const navigate = useNavigate()
+
   const marcarComoLeida = (id) => {
     readNotification(id).then(res => {
       updateNotification(res)
@@ -68,6 +71,11 @@ const NotificacionItem = ({ data, updateNotification }) => {
   return <Dropdown.Item key={data.id} onClick={() => {
     if (data.leida === false) {
       marcarComoLeida(data.id)
+    }
+    if (data.mensaje === "Reserva confirmada") {
+      navigate("/me/reservas")
+    } else {
+      navigate("/me/admin/dashboard")
     }
   }}>
     <span style={{ fontWeight: data.leida === false ? 600 : 400 }}>
