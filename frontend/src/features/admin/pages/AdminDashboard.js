@@ -62,7 +62,15 @@ export const AdminDashboard = () => {
             </div>
             <div class="div5 card p-2" style={{ display: "flex", flexDirection: "column" }}>
                 <span className='fw-bold'>Alojamientos con foto</span>
-                {(aljamientosFotosData == null && alojamientosState.data != null) ? <Spinner></Spinner> : <PieChartCustom data={aljamientosFotosData} alojamientosTotales={alojamientosState.data.length} />}
+                {(aljamientosFotosData == null || !alojamientosState?.data) ? (
+                    <Spinner />
+                ) : (
+                    <PieChartCustom
+                        data={aljamientosFotosData}
+                        alojamientosTotales={alojamientosState.data.length}
+                    />
+                )}
+
             </div>
             <div class="div6 card p-2">
                 <span className='fw-bold'>Ticket Promedio (por moneda)</span>
