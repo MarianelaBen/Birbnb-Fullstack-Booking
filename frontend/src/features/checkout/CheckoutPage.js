@@ -10,6 +10,9 @@ import { MenuAccesible } from '../../components/MenuAccesible';
 import { postReserva } from '../reserva/api/postReserva';
 import { toast } from "react-toastify";
 
+import { useFetchState } from "../../hooks/useFetchState.js";
+
+
 
 export default function CheckoutPage() {
   const { id } = useParams();
@@ -19,6 +22,11 @@ export default function CheckoutPage() {
 
   const [selectedPayment, setSelectedPayment] = useState('full');
   const [showAuth, setShowAuth] = useState(false);
+
+
+  const { state: fetchState, actions } = useFetchState();
+  const { loading } = fetchState;
+
 
   // obtenemos fechas y huéspedes desde la URL
   const startStr = searchParams.get("start");
@@ -31,6 +39,7 @@ export default function CheckoutPage() {
   }
 
   // const addToast = useToast()
+
 
   useEffect(() => {
     if ((alojamiento.data == null && alojamiento.loading === false) || !startStr || !endStr || !guests) {
@@ -51,36 +60,42 @@ export default function CheckoutPage() {
   const precioTotal = precioPorNoche * noches;
   const _moneda = moneda[(alojamiento.data?.moneda) ?? "DOLAR_USA"]
 
-  const handleContinue = async () => {
 
+  const handleContinue = async () => {
     if (!isAuthenticated) {
       setShowAuth(true);
-    } else {
-      try {
-        const reserva = {
-          alojamiento: alojamiento.data.id,
-          rangoFechas: {
-            desde: startStr,
-            hasta: endStr,
-          },
-          huespedes: guests
-        };
-       const nuevaReserva = await postReserva(reserva); 
+      return;
+    }
 
-        toast.success("Reserva exitosa");
+    actions.startLoading();
 
-        setTimeout(() => {
-          navigate(
-            `/reserva-confirmada/${nuevaReserva.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
-            { replace: true }
-          );
-        }, 2000);
-        // console.log('Reservando:', alojamiento.id, selectedPayment, startStr, endStr, guests);
-      } catch (error) {
-        toast.error("No se pudo completar la reserva");
-      }
+    try {
+      const reserva = {
+        alojamiento: alojamiento.data.id,
+        rangoFechas: {
+          desde: startStr,
+          hasta: endStr,
+        },
+        huespedes: guests
+      };
+
+      const nuevaReserva = await postReserva(reserva);
+      actions.receiveData(nuevaReserva);
+
+      toast.success("Reserva exitosa");
+
+      setTimeout(() => {
+        navigate(
+          `/reserva-confirmada/${nuevaReserva.id}?start=${startStr}&end=${endStr}&guests=${guests}`,
+          { replace: true }
+        );
+      }, 2000);
+    } catch (error) {
+      actions.startError();
+      toast.error("No se pudo completar la reserva");
     }
   };
+
 
   return (
     <>
@@ -169,8 +184,16 @@ export default function CheckoutPage() {
                 variant="primary"
                 className="btn-accion"
                 onClick={handleContinue}
+                disabled={loading}
               >
-                Continuar
+                {loading ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Procesando...
+                  </>
+                ) : (
+                  "Continuar"
+                )}
               </Button>
             </section>
           </Col>

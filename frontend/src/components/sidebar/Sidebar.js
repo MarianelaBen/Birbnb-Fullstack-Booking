@@ -7,7 +7,10 @@ import Form from "react-bootstrap/Form";
 import { Amenities } from "../alojamientos/Amenities";
 import { Host } from "../alojamientos/Host";
 import { moneda } from "../alojamientos/AlojamientoCard";
+import { useFetchState } from "../../hooks/useFetchState.js";
 //import { reservasExistentes } from "../../features/alojamiento/api/getReservasByAlojamiento"; 
+
+
 
 export function Sidebar({ alojamiento }) {
   const navigate = useNavigate();
@@ -18,30 +21,32 @@ export function Sidebar({ alojamiento }) {
   const [errorMessage, setErrorMessage] = useState("");
   const [showError, setShowError] = useState(false);
   const [fechasOcupadas, setFechasOcupadas] = useState(new Set());
+  const { state: fetchState, actions } = useFetchState();
+  const { loading } = fetchState;
 
-     /* // Calcular fechas ocupadas cuando cambian las reservas
-  useEffect(() => {
-    const fechasOcupadasSet = new Set();
-    
-    reservasExistentes.forEach(reserva => {
-      // Usar la misma lógica que tu entidad de dominio
-      if (reserva.estado === 'CONFIRMADA' || reserva.estado === 'PENDIENTE') {
-        const fechaInicio = new Date(reserva.rangoFechas.fechaInicio);
-        const fechaFin = new Date(reserva.rangoFechas.fechaFin);
-        
-        // Agregar todas las fechas del rango a la lista de ocupadas
-        const fechaActual = new Date(fechaInicio);
-        while (fechaActual <= fechaFin) {
-          fechasOcupadasSet.add(fechaActual.toISOString().split('T')[0]);
-          fechaActual.setDate(fechaActual.getDate() + 1);
-        }
-      }
-    });
-    
-    setFechasOcupadas(fechasOcupadasSet);
-  }, [reservasExistentes]);
+  /* // Calcular fechas ocupadas cuando cambian las reservas
+useEffect(() => {
+ const fechasOcupadasSet = new Set();
+ 
+ reservasExistentes.forEach(reserva => {
+   // Usar la misma lógica que tu entidad de dominio
+   if (reserva.estado === 'CONFIRMADA' || reserva.estado === 'PENDIENTE') {
+     const fechaInicio = new Date(reserva.rangoFechas.fechaInicio);
+     const fechaFin = new Date(reserva.rangoFechas.fechaFin);
+     
+     // Agregar todas las fechas del rango a la lista de ocupadas
+     const fechaActual = new Date(fechaInicio);
+     while (fechaActual <= fechaFin) {
+       fechasOcupadasSet.add(fechaActual.toISOString().split('T')[0]);
+       fechaActual.setDate(fechaActual.getDate() + 1);
+     }
+   }
+ });
+ 
+ setFechasOcupadas(fechasOcupadasSet);
+}, [reservasExistentes]);
 */
-  
+
   if (!alojamiento) return <div>Alojamiento no encontrado</div>;
 
 
@@ -174,8 +179,10 @@ export function Sidebar({ alojamiento }) {
 
             <button
               className="botonDeReservar"
-              onClick={handleReserve}>
-              Reservar ahora
+              onClick={handleReserve}
+              disabled={loading}
+            >
+              {loading ? "Procesando..." : "Reservar ahora"}
             </button>
 
             {/* Mensaje de error */}
