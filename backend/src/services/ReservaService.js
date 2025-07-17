@@ -126,7 +126,10 @@ export class ReservaService {
         if (!disponible) { throw new AlojamientoNotAvailableError(alojamiento) };
 
         reserva.rangoFechas = _nuevasFechas;
-        await this.reservaRepository.save(reserva);
+        reserva.actualizarEstado(new CambioEstadoReserva(new Date(), EstadoReserva.PENDIENTE, userId))
+        await this.reservaRepository.save(reserva)
+        const newNotification = FactoryNotificacion.crearSegunReserva(reserva)
+        this.notificationRepository.save(newNotification)
         return this.toDTO(reserva);
     }
 

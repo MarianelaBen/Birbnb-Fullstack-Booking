@@ -1,11 +1,16 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import "./reservasUsuario.css";
-import { Card, Button, Modal } from "react-bootstrap";
+import { Card, Button, Modal, Form } from "react-bootstrap";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useReservaDelUsuario } from "./hooks/useReservaDelUsuario";
 import { deleteReservaById } from "./api/deleteReservaById";
 import dayjs from "dayjs";
 import { Pager } from "../../components/Pager";
+import DatePicker from "../../components/DatePicker";
+import { useFetchState } from "../../hooks/useFetchState";
+import axios from "axios";
+import DateRangePicker from "../../components/DateRangePicker";
+import { useToast } from "../../context/Toast";
 
 
 export function ReservasUsuario() {
@@ -17,12 +22,13 @@ export function ReservasUsuario() {
     : Number(params.get("page"));
 
   // ======== REQUEST Y DATOS ===========
-  const { state: { loading, error, data }, actions: { cancelarReserva } } = useReservaDelUsuario(page);
+  const { state: { loading, error, data }, actions: { cancelarReserva, updateReserva } } = useReservaDelUsuario(page);
   const reservas = data?.data
   const totalPages = data?.total_pages ?? 1
 
   const [showModal, setShowModal] = useState(false);
   const [reservaSeleccionada, setReservaSeleccionada] = useState(null);
+  const [openEditReserva, setOpenEditReserva] = useState(null);
 
   const navigate = useNavigate();
 
@@ -67,6 +73,7 @@ export function ReservasUsuario() {
 
               if (alojamiento == null) return null
               const disabled = !dayjs(rangoFechas.fechaInicio).isAfter(dayjs()) || reserva.estado !== "PENDIENTE"
+              const disabledModificar = !dayjs(rangoFechas.fechaInicio).isAfter(dayjs()) || reserva.estado === "CANCELADA"
               return (
                 <Card key={idx} className="card-reservas bg-dark text-white mb-4">
                   <div
@@ -98,6 +105,20 @@ export function ReservasUsuario() {
                           <div className="total">
                             Total: ${total.toLocaleString()} {alojamiento.moneda}
                           </div>
+                          <Button
+                            disabled={disabledModificar}
+                            className="me-2"
+                            variant={disabledModificar ? "dark" : "success"}
+                            size="sm"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              if (!disabledModificar) {
+                                setOpenEditReserva(reserva)
+                              }
+                            }}
+                          >
+                            Modificar reserva
+                          </Button>
                           <Button
                             disabled={disabled}
                             variant={!disabled ? "danger" : "dark"}
@@ -158,6 +179,126 @@ export function ReservasUsuario() {
           </Button>
         </Modal.Footer>
       </Modal>
+      {openEditReserva != null &&
+        <EditFechasReservaModal open={openEditReserva} setOpen={setOpenEditReserva} reserva={openEditReserva} updateReserva={updateReserva} />
+      }
+
     </>
   );
+}
+
+
+const EditFechasReservaModal = ({ open, setOpen, reserva, updateReserva }) => {
+
+
+  const [startDate, setStartDate] = useState(dayjs(reserva.rangoFechas.fechaInicio).toDate());
+  const [endDate, setEndDate] = useState(dayjs(reserva.rangoFechas.fechaFin).toDate());
+  const [fechasOcupadas, setFechasOcupadas] = useState([]);
+  const { state: fetchState, actions } = useFetchState();
+
+  const addToast = useToast()
+
+  useEffect(() => {
+    setFechasOcupadas([])
+    axios.get(`http://localhost:8080/alojamientos/${reserva.alojamiento}/unavailable-dates`).then(res => {
+      if (res.status === 200) {
+        setFechasOcupadas(res.data.data.filter(el => el[0] !== reserva.rangoFechas.fechaInicio || el[1] !== reserva.rangoFechas.fechaFin));
+      }
+    }).catch(function (error) {
+      console.error(error);
+    });
+  }, [reserva.alojamientoSnapshot.id])
+  // Obtengo fecha actual
+  const getTodayDate = () => {
+    const today = new Date();
+    return today.toISOString().split('T')[0];
+  };
+
+  const handleStartDateChange = (e) => {
+    const selectedStartDate = e;
+    setStartDate(selectedStartDate);
+    setEndDate("");
+  };
+
+  const handleEndDateChange = (e) => {
+    setEndDate(e);
+  };
+
+  const rangoFechasOcupadas = useMemo(() => (
+    fechasOcupadas?.map(el => ({ start: new Date(el[0].split("T")[0]), end: new Date(el[1].split("T")[0]) })) ?? []
+  ), [fechasOcupadas])
+
+  const maxDate = useMemo(() => startDate != null
+    ? rangoFechasOcupadas.reduce((prev, rango) => {
+      if (prev == null && new Date(startDate).getTime() < rango.start.getTime()) return rango.start
+      if (prev != null && rango.start.getTime() < prev.getTime() && new Date(startDate).getTime() < rango.start.getTime()) return rango.start
+    }, null)
+    : undefined, [startDate, rangoFechasOcupadas])
+
+
+  function handlePostEdit() {
+    actions.startLoading()
+    axios.put("http://localhost:8080/reservas/" + reserva.id, ({
+      desde: startDate.toISOString(),
+      hasta: endDate.toISOString(),
+    }), { withCredentials: true }).then((res) => {
+      if (res.status === 200) {
+        actions.receiveData(null)
+        addToast({
+          content: "Reserva modificada con éxito",
+          type: "success"
+        })
+        updateReserva(res.data)
+      } else {
+        addToast({
+          content: "Fallo al modificar la reserva",
+          type: "danger"
+        })
+        actions.startError()
+      }
+    }).catch(() => {
+      addToast({
+        title: "Fallo al modificar la reserva",
+        type: "danger"
+      })
+      actions.startError()
+    })
+  }
+
+  return <Modal show={open} onHide={() => setOpen(null)} centered>
+    <Modal.Header closeButton>
+      <Modal.Title>Modificar reserva</Modal.Title>
+    </Modal.Header>
+    <Modal.Body>
+      {reserva && (
+        <>
+          <div>
+            ¿Desea modificar la reserva de{" "} <strong>{reserva.alojamientoSnapshot.nombre}</strong>
+          </div>
+          <Form.Group controlId="fechaStart" className="mb-3">
+            <Form.Label>Fecha de llegada</Form.Label>
+            <DatePicker disabledDatesIntervals={rangoFechasOcupadas} value={startDate} minDate={getTodayDate()} setValue={handleStartDateChange} />
+          </Form.Group>
+
+          <Form.Group controlId="fechaEnd" className="mb-3">
+            <Form.Label>Fecha de salida</Form.Label>
+            <DateRangePicker
+              fechaInicio={startDate}
+              fechaMaxima={maxDate}
+              setValue={handleEndDateChange}
+              value={endDate}
+            />
+          </Form.Group>
+        </>
+      )}
+    </Modal.Body>
+    <Modal.Footer>
+      <Button variant="outline-secondary" onClick={() => setOpen(null)}>
+        Volver
+      </Button>
+      <Button variant="success" onClick={handlePostEdit}>
+        Sí, cancelar reserva
+      </Button>
+    </Modal.Footer>
+  </Modal>
 }
