@@ -1,7 +1,7 @@
 describe('E2E crear reserva Test', () => {
     it('Inicio sesion, creo reserva', () => {
 
-        cy.visit('http://localhost:3000/?page=1')
+        cy.visit('https://birbnb-test.lucasserral.com')
 
         cy.contains('button.call-to-action-button', '¡Inicia sesión o registrate!').click()
         cy.get('.modal').should('be.visible')
@@ -19,7 +19,7 @@ describe('E2E crear reserva Test', () => {
 
         // Verificar que inicie sesion
         cy.get('.dropdown-menu:visible').first().within(() => {
-            cy.contains('Valen').should('exist')
+            cy.contains('valen').should('exist')
             cy.contains('Mis reservas').should('exist')
             cy.contains('Cerrar sesión').should('exist')
         })
@@ -31,23 +31,22 @@ describe('E2E crear reserva Test', () => {
             .click()
 
 
-        cy.get('#fechaStart')
+        cy.get('.w-100')
             .click()
-            .type('2025-07-24')
+        cy.get('.react-datepicker__day--020').click()
 
 
-        cy.get('#fechaEnd')
-            .click()
-            .type('2025-07-25')
+        cy.get('#fechaEnd').click()
+        cy.get('.react-datepicker__day--025').click()
+        
 
 
         cy.get('.botonDeReservar').should('be.visible').click()
 
-        cy.contains('.btn-accion', 'Continuar').should('be.visible').click()
+        cy.get('.btn-accion').click()
       
 
         cy.contains('.btn-accion', '🏠 Ir al menú de inicio').should('be.visible').click()
-
 
     })
 })

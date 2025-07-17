@@ -20,29 +20,29 @@ describe('E2E Login Modal Test', () => {
 
     // Verificar opciones en menú desplegado
     cy.get('.dropdown-menu:visible').first().within(() => {
-      cy.contains('Valen').should('exist')
+      cy.contains('valen').should('exist')
       cy.contains('Mis reservas').should('exist')
       cy.contains('Cerrar sesión').should('exist')
     })
   })
   it('Muestra toast de error si las credenciales son incorrectas', () => {
-  cy.visit('http://localhost:3000/?page=1')
+    cy.visit('https://birbnb-test.lucasserral.com')
 
-  cy.contains('button.call-to-action-button', '¡Inicia sesión o registrate!').click()
+    cy.contains('button.call-to-action-button', '¡Inicia sesión o registrate!').click()
 
-  cy.get('.modal').should('be.visible')
+    cy.get('.modal').should('be.visible')
 
-  cy.get('input[name="email"]').type('usuario_incorrecto@gmail.com')
-  cy.get('input[name="password"]').type('mal')
+    cy.get('input[name="email"]').type('usuario_incorrecto@gmail.com')
+    cy.get('input[name="password"]').type('mal')
 
-  cy.contains('button', 'Iniciar sesión').click()
+    cy.contains('button', 'Iniciar sesión').click()
 
-  cy.get('.toast')  
-    .should('be.visible')
-    .and('contain.text', 'Ocurrió un error al crear un usuario')
+    cy.get('.toast')
+      .should('be.visible')
+      .and('contain.text', 'Ocurrió un error al crear un usuario')
 
-  cy.get('.modal').should('be.visible') // y el modal sigue abierto
-})
+    cy.get('.modal').should('be.visible') // y el modal sigue abierto
+  })
 
 })
 
