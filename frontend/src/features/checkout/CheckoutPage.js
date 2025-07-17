@@ -71,7 +71,7 @@ export default function CheckoutPage() {
 
     try {
       const reserva = {
-        alojamiento: alojamiento.data.id,
+        alojamiento: alojamiento?.data?.id ?? id,
         rangoFechas: {
           desde: startStr,
           hasta: endStr,
