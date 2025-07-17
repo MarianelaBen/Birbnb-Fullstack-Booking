@@ -2,7 +2,7 @@ import { AlojamientoNotAvailableError } from "../exceptions/alojamientoNotAvaila
 import { ReservaNotFoundError } from "../exceptions/reservaNotFound.js";
 
 export function reservasErrorHandler(err, req, res, next) {
-    console.error(err)
+
 
     if (err.constructor.name == ReservaNotFoundError.name) {
         res.status(404).json({ res: 'err', code: 'NOT_FOUND', msg: `Booking with id ${err.reservaId} not found` })

@@ -41,7 +41,7 @@ describe('E2E crear reserva Test', () => {
         
 
 
-        cy.get('.botonDeReservar').should('be.visible').click()
+        cy.get('.botonDeReservar').click()
 
         cy.get('.btn-accion').click()
       

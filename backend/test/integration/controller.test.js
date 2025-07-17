@@ -1,8 +1,10 @@
+import { join } from 'path';
 import dotenv from 'dotenv';
-dotenv.config();
+dotenv.config({ path: join(process.cwd(), '/.test.env') });
 import { jest } from "@jest/globals"
 import mongoose from 'mongoose';
 import { ReservaModel } from '../../src/models/schemas/reservaSchema.js';
+
 
 
 const TEST_USER_ID = '685226d2e7ca1224326dd0bd';
@@ -32,7 +34,11 @@ beforeAll(async () => {
   server = appModule.server;
 
   if (mongoose.connection.readyState === 0) {
-    await mongoose.connect(process.env.MONGODB_URI);
+    
+    const uri = `${process.env.MONGODB_URI}/${process.env.MONGODB_NAME}?authSource=admin`
+    
+    await mongoose.connect(uri)
+   
   }
 });
 
@@ -125,9 +131,9 @@ describe('POST /reservas - Crear una reserva', () => {
     expect(response.status).toBe(400);
   });
 
-    afterAll(async () => {
-      await mongoose.disconnect();
-    });
+  afterAll(async () => {
+    await mongoose.disconnect();
+  });
 
 
 });
