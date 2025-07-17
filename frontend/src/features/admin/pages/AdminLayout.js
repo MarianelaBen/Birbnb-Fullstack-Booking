@@ -47,7 +47,7 @@ export const AdminLayout = () => {
     }, [])
 
     return (
-        <Row className="w-100" style={{ height: 'calc(100vh - 130px)' }}>
+        <Row className="w-100" style={{ minHeight: 'calc(100vh - 130px)' }}>
             <Col xs="auto" style={{ position: "sticky", top: 0 }}>
                 <AdminSidebar />
             </Col>

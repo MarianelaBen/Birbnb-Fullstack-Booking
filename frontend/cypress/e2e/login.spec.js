@@ -1,6 +1,6 @@
 describe('E2E Login Modal Test', () => {
   it('Abre el modal, completa el formulario y se cierra al enviar', () => {
-    cy.visit('http://localhost:3000/?page=1')
+    cy.visit('https://birbnb-test.lucasserral.com')
 
     cy.contains('button.call-to-action-button', '¡Inicia sesión o registrate!').click()
 
